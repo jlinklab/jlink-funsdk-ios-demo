@@ -1,0 +1,10 @@
+# 忽略目录
+Pods/
+Podfile.lock
+
+# 忽略文件
+*.log
+.DS_Store
+*.local
+Breakpoints_v2.xcbkptlist
+UserInterfaceState.xcuserstate
