@@ -842,5 +842,9 @@
 	<string>EE_AS_PHONE_CODE</string>
 	<key>-1729001</key>
 	<string>EE_SYS_ALREADY_BOUND</string>
+	<key>-1728002</key>
+	<string>EE_Service_Unavailable</string>
+	<key>-1728007</key>
+	<string>EE_Service_Parameter_exception</string>
 </dict>
 </plist>

@@ -1110,3 +1110,5 @@ Download_Failure=Downloading failed
 TR_Photo_Save_Tip=You need to obtain your album permission to save the picture, do you want to open it?
 Share Management=Share Management
 EE_SYS_ALREADY_BOUND=The device has been bound to another developer account
+EE_Service_Unavailable=Platform service is unavailable. Please contact customer support for assistance.
+EE_Service_Parameter_exception=Request parameter exception. Please contact customer service for assistance.

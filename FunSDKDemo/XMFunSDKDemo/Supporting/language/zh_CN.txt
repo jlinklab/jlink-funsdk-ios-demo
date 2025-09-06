@@ -1155,3 +1155,5 @@ Download_Failure=下载失败
 TR_Photo_Save_Tip=保存图片需要获取您相册权限，是否前往开启？
 Share Management=分享管理
 EE_SYS_ALREADY_BOUND=设备已被其他开发者账号绑定
+EE_Service_Unavailable=平台服务不可用，请联系客服处理
+EE_Service_Parameter_exception=请求参数异常，请联系客服处理
