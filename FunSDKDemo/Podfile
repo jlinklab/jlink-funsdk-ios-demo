@@ -1,0 +1,12 @@
+# Uncomment the next line to define a global platform for your project
+# platform :ios, '9.0'
+
+target "FunSDKDemo" do
+  # Comment the next line if you don't want to use dynamic frameworks
+  # use_frameworks!
+  pod "FunSDK", '1.0.33' 
+  pod 'SSZipArchive' # 文件压缩
+
+  # Pods for FunSDKDemo
+
+end
