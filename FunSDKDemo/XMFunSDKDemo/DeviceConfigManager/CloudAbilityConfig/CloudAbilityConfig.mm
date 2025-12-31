@@ -132,6 +132,23 @@
     return dataSource.chipOemId;
 }
 
+- (SIMCardType)getCellularCardType{ //获取设备流量卡类型
+    if(dataSource.cellularCardType != -1){
+        return dataSource.cellularCardType;
+    }else if(dataSource.cellularCardType2nd != -1){
+        return dataSource.cellularCardType2nd;
+    }
+    return SIMCard_NO;
+}
+
+- (int)getCellularCardIsLifetime{ //获取设备是否是终身流量卡
+    return dataSource.cellularCardIsLifetime;
+}
+
+- (BOOL)getCellularSupport{ //获取设备是否支持4G流量
+    return dataSource.cellularSupport;
+}
+
 
 //  "xmc.css.pic.support"  云服务图片支持
 //  "xmc.css.pic.enable"   云服务图片开通
@@ -263,6 +280,28 @@
                     NSString *imei = [tempDictCaps objectForKey:@"net.cellular.imei"];
                     dataSource.IMEI = imei;
                 }
+                
+                if ([[tempDictCaps allKeys] containsObject:@"net.cellular.support"]) {
+                    dataSource.cellularSupport = [[tempDictCaps objectForKey:@"net.cellular.support"] boolValue];
+                }
+                
+                if ([[tempDictCaps allKeys] containsObject:@"net.cellular.timetype"]) {
+                    dataSource.cellularCardIsLifetime = [[tempDictCaps objectForKey:@"net.cellular.timetype"] intValue];
+                }
+                
+                if ([[tempDictCaps allKeys] containsObject:@"net.cellular.provider"]) {
+                    dataSource.cellularCardType = (SIMCardType)[[tempDictCaps objectForKey:@"net.cellular.provider"] intValue];
+                }
+                
+                if ([[tempDictCaps allKeys] containsObject:@"net.cellular.2ndiccid"]) {
+                    dataSource.ICCID2nd = [tempDictCaps objectForKey:@"net.cellular.2ndiccid"];
+                
+                }
+                
+                if ([[tempDictCaps allKeys] containsObject:@"net.cellular.2ndprovider"]) {
+                    dataSource.cellularCardType2nd = (SIMCardType)[[tempDictCaps objectForKey:@"net.cellular.2ndprovider"] intValue];
+                }
+                
                 
                 if ([self.delegate respondsToSelector:@selector(getCloudAbilityResult:)]) {
                     [self.delegate getCloudAbilityResult:msg->param1];

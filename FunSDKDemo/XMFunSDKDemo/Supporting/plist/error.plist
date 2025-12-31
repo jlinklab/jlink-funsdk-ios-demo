@@ -84,6 +84,10 @@
 	<string>EE_DVR_CONNECT_FULL</string>
 	<key>-11700</key>
 	<string>EE_DVR_PIRATESOFTWARE</string>
+	<key>-70220</key>
+	<string>TR_answer_error</string>
+	<key>-70219</key>
+	<string>TR_pls_dev_Restart</string>
 	<key>-1239510</key>
 	<string>EE_OBJ_NOT_EXIST</string>
 	<key>-1239511</key>
@@ -842,9 +846,5 @@
 	<string>EE_AS_PHONE_CODE</string>
 	<key>-1729001</key>
 	<string>EE_SYS_ALREADY_BOUND</string>
-	<key>-1728002</key>
-	<string>EE_Service_Unavailable</string>
-	<key>-1728007</key>
-	<string>EE_Service_Parameter_exception</string>
 </dict>
 </plist>

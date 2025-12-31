@@ -298,9 +298,11 @@
     }
     strncpy(devInfo.loginName, CSTR(username), 16);
     strncpy(devInfo.loginPsw, CSTR(pwd), 64);
-        Fun_Log((char *)"快速配置流程：不是门铃 直接添加 \n");
-        self.bindManager.devID = sID;
-        __weak typeof(self) weakSelf = self;
+    Fun_Log((char *)"快速配置流程：不是门铃 直接添加 \n");
+    self.bindManager.devID = sID;
+    __weak typeof(self) weakSelf = self;
+    
+    
     [self.bindManager getBindConfig:^(AddDeviceStyle style) {
             if (style == AddDeviceStyleNormal) {
                 [weakSelf addDeviceNormal:devInfo];
@@ -332,6 +334,7 @@
 
 -(void)addDeviceNormal:(SDBDeviceInfo)devInfo{
     Fun_Log((char *)"快速配置流程: FUN_SysAdd_Device \n");
+
     if([[LoginShowControl getInstance] getLoginType] == loginTypeNone){
         [self AddDeviceByTypeLoginNone: devInfo];
     }else{
@@ -348,11 +351,11 @@ NSString *exInfo = @"";
      delOth=true：是否删除其他账号下的设备
      */
     NSString *param = @"ma=true&ext=just_test_ext&delOth=true";
-    if ([self.dicCloudCryNum objectForKey:OCSTR(wifiDevInfo.Devmac)]) {
-        param = [NSString stringWithFormat:@"%@&cryNum=%@",param,[self.dicCloudCryNum objectForKey:OCSTR(wifiDevInfo.Devmac)]];
+    if ([self.dicCloudCryNum objectForKey:OCSTR(devInfo.Devmac)]) {
+        param = [NSString stringWithFormat:@"%@&cryNum=%@",param,[self.dicCloudCryNum objectForKey:OCSTR(devInfo.Devmac)]];
         [self.dicCloudCryNum removeAllObjects];
     }
-    DeviceObject *devDB = [[DeviceControl getInstance] GetDeviceObjectBySN: OCSTR(wifiDevInfo.Devmac)];
+    DeviceObject *devDB = [[DeviceControl getInstance] GetDeviceObjectBySN: OCSTR(devInfo.Devmac)];
     if (devDB.sPid.length > 0){
         param = [NSString stringWithFormat:@"%@%@pid=%@",param,param.length > 0 ? @"&" : @"",devDB.sPid];
     }
@@ -361,30 +364,30 @@ NSString *exInfo = @"";
         //配网方式并且未确认设备类型，需要先确认下设备是否支持低功耗状态（）
         //添加设备成功之后，额外请求一下设备是否为低功耗设备
         NSString *sn = [NSString stringWithUTF8String:(devInfo.Devmac)];
+        __block SDBDeviceInfo mutableDevInfo = devInfo;
         __weak typeof(self) weakSelf = self;
         [self requestDeviceTypeFromCfgWithSN:sn completed:^(int result,NSDictionary * _Nullable info) {
-            
             if ([[info allKeys]containsObject:@"serverType"]) {
                 NSArray *array = [info objectForKey:@"serverType"];
                 NSString *sn = [info objectForKey:@"sn"];
                 //支持低功耗状态
                 if (sn && array && [array containsObject:@"wps"]) {
-                    wifiDevInfo.nType = EE_DEV_LOW_POWER;
+                    mutableDevInfo.nType = EE_DEV_LOW_POWER;
                 }
             }
-            NSString *loginTokenJsonStr = [NSString convertToJSONData:@{@"AdminToken":self.loginToken.length==0?@"":weakSelf.loginToken}];
-            if (self.loginToken.length > 0) {
-                [self changeDeviceLocal:OCSTR(wifiDevInfo.Devmac) loginToken:self.loginToken];
+            NSString *loginTokenJsonStr = [NSString convertToJSONData:@{@"AdminToken":weakSelf.loginToken.length==0?@"":weakSelf.loginToken}];
+            if (weakSelf.loginToken.length > 0) {
+                [self changeDeviceLocal:OCSTR(mutableDevInfo.Devmac) loginToken:weakSelf.loginToken];
             }
-            FUN_SysAdd_Device(self.msgHandle, &wifiDevInfo ,exInfo.UTF8String,(weakSelf.loginToken.length > 0 && loginTokenJsonStr) ? loginTokenJsonStr.UTF8String : "");
+            FUN_SysAdd_Device(weakSelf.msgHandle, &mutableDevInfo ,exInfo.UTF8String,(weakSelf.loginToken.length > 0 && loginTokenJsonStr) ? loginTokenJsonStr.UTF8String : "");
         }];
     }else {
         NSString *loginTokenJsonStr = [NSString convertToJSONData:@{@"AdminToken":self.loginToken.length==0?@"":self.loginToken}];
         NSLog(@"FUN_SysAdd_Device : ",param,loginTokenJsonStr);
         if (self.loginToken.length > 0) {
-            [self changeDeviceLocal:OCSTR(wifiDevInfo.Devmac) loginToken:self.loginToken];
+            [self changeDeviceLocal:OCSTR(devInfo.Devmac) loginToken:self.loginToken];
         }
-        FUN_SysAdd_Device(self.msgHandle, &wifiDevInfo ,exInfo.UTF8String,(self.loginToken.length > 0 && loginTokenJsonStr) ? loginTokenJsonStr.UTF8String : "");
+        FUN_SysAdd_Device(self.msgHandle, &devInfo ,exInfo.UTF8String,(self.loginToken.length > 0 && loginTokenJsonStr) ? loginTokenJsonStr.UTF8String : "");
     }
 }
 
@@ -621,6 +624,21 @@ NSString *exInfo = @"";
             devObject.nType =[[dicInfo objectForKey:@"type"] integerValue];
             devObject.ret = [[dicInfo objectForKey:@"ret"] intValue];
             
+            //解析分享权限
+            NSArray *arrayPermission = [dicInfo objectForKey:@"permissions"];
+            NSString *permissions = @"";
+            if (arrayPermission) {
+                for (int i = 0; i < arrayPermission.count; i++) {
+                    NSDictionary *dicP = [arrayPermission objectAtIndex:i];
+                    NSString *param = [dicP objectForKey:@"label"];
+                    if ([[dicP objectForKey:@"enabled"] boolValue] && param) {
+                        permissions = [permissions stringByAppendingFormat:@",%@",param];
+                    }
+                }
+                
+                [devObject analyseShareAbility:permissions];
+            }
+            
             SDBDeviceInfo devInfo = {0};
             strncpy(devInfo.Devmac, CSTR(devObject.deviceMac), 64);
             strncpy(devInfo.Devname, CSTR(devObject.deviceName), 128);
@@ -639,6 +657,8 @@ NSString *exInfo = @"";
         }
     }];
 }
+
+
 
 - (void)addDeviceToList:(NSMessage *)msg {
     SDBDeviceInfo *pDevInfo = (SDBDeviceInfo *)[msg obj];

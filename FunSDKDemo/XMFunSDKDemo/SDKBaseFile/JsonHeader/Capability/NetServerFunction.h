@@ -55,6 +55,8 @@ public:
 	JBoolObj		XMHeartBeat;
     JBoolObj        WifiRouteSignalLevel;
     JBoolObj        WifiModeSwitch;   // 是否支持网络设置
+    JBoolObj        Net4GSignalLevel;   // 获取4G信号强度能力
+    JBoolObj        Net4GDualSim;   // 4G设备支持双卡
 
 public:
     NetServerFunction(JObject *pParent = NULL, const char *szName = JK_NetServerFunction):
@@ -108,7 +110,9 @@ public:
 	PlatFormGBeyes(this, "PlatFormGBeyes"),
 	XMHeartBeat(this, "XMHeartBeat"),
     WifiRouteSignalLevel(this, "WifiRouteSignalLevel"),
-    WifiModeSwitch(this, "WifiModeSwitch"){
+    WifiModeSwitch(this, "WifiModeSwitch"),
+    Net4GSignalLevel(this,"Net4GSignalLevel"),
+    Net4GDualSim(this,"Net4GDualSim"){
 	};
 
     ~NetServerFunction(void){};

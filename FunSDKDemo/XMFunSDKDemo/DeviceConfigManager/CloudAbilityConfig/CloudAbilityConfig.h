@@ -51,5 +51,9 @@
 - (NSString*)getIMEI; //获取设备流量卡IMEI
 - (NSString*)getchipOemId; //获取设备chipOemId
 
+- (SIMCardType)getCellularCardType;//获取设备流量卡类型
+- (int)getCellularCardIsLifetime; //获取设备是否是终身流量卡
+- (BOOL)getCellularSupport; //获取设备是否支持4G流量
+
 @end
 

@@ -119,7 +119,7 @@
     [super viewWillAppear:animated];
     ChannelObject *channel = [[DeviceControl getInstance] getSelectChannel];
     int link = MC_GetLinkState(CSTR(channel.deviceMac));
-    self.messageAvoidance = link == 1 ? YES : NO;
+    self.messageAvoidance = link == 1 ? NO : YES;
     
     [AlarmManager getInstance].delegate = self;
 }

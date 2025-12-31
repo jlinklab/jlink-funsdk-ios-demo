@@ -35,6 +35,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (instancetype)shareInstance;
 
+//MARK: 尝试检测是否支持找回密码能力
+- (void)tryCheckRetrievePasswordAbility:(NSString *)devID complete:(void(^)(void))complete;
 //MARK: 加入需要提示的错误信息
 - (void)addTipsInfo:(DeviceLoginTipsType)type devID:(NSString *)devID channel:(int)channnel changePwd:(BOOL)changePwd;;
 //MARK: 继续展示下一个提示

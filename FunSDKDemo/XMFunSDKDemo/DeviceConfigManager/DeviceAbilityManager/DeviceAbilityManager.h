@@ -78,6 +78,10 @@ typedef void(^GetDeviceAbilityCallBack)(int result);
 
 @property (nonatomic, assign) int iMusicPlay; //是否支持babymo  音乐播放
 
+@property (nonatomic,assign) BOOL supportPTZDirectionControl;   //是否支持云台能力
+
+@property (nonatomic,assign) BOOL supportNet4GDualSim;   //4G设备支持双卡
+
 //MARK:获取设备能力集
 - (void)getSystemFunctionConfig:(GetDeviceAbilityCallBack)callBack;
 

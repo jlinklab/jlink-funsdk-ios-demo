@@ -42,7 +42,31 @@ typedef enum device_type {
 @property (nonatomic) int nID;      //扩展
 
 @property (nonatomic) int ret;      //是否是被分享设备 0为未处理 1为已接受 2为拒绝
-
+/*
+ 设备分享权限
+ */
+//是否支持云台
+@property (nonatomic,assign) BOOL shareSupportPTZ;
+//是否支持推送
+@property (nonatomic,assign) BOOL shareSupportPush;
+//是否支持对讲
+@property (nonatomic,assign) BOOL shareSupportIntercom;
+//是否支持云视频
+@property (nonatomic,assign) BOOL shareSupportCloudVideo;
+//本地存储
+@property (nonatomic,assign) BOOL shareSupportLocalStorage;
+//修改设备配置
+@property (nonatomic,assign) BOOL shareSupportModifyConfig;
+//修改设备密码
+@property (nonatomic,assign) BOOL shareSupportModifyPwd;
+//访问云服务权限
+@property (nonatomic,assign) BOOL shareSupportCloudServer;
+//删除云视频权限
+@property (nonatomic,assign) BOOL shareSupportDeleteCloudVideo;
+//删除报警消息权限
+@property (nonatomic,assign) BOOL shareSupportDeleteAlarmInfo;
+//视频通话
+@property (nonatomic,assign) BOOL shareSupportVideoCall;
 
 @property (nonatomic, strong) ObSysteminfo *info; //设备信息
 @property (nonatomic, strong) ObSystemFunction *sysFunction; //设备能力级
@@ -84,6 +108,15 @@ typedef enum device_type {
 ///是否有未读消息
 @property (nonatomic,assign) BOOL hasUnRedMessage;
 
+//MARK:是否支持密码找回
+@property (nonatomic,assign) int iSupportRetrievePassword;
+//MARK:是否支持回答问题找回
+@property (nonatomic,assign) int iSupportQuestion;
+//MARK:是否支持二维码找回
+@property (nonatomic,assign) int iSupportVerifyQRCode;
+//MARK:是否支持任意用户密码找回
+@property (nonatomic,assign) int iSupportSetResetUser;
+
 ///是否为低功耗设备
 -(BOOL)getDeviceTypeLowPowerConsumption;
 
@@ -100,4 +133,6 @@ typedef enum device_type {
 - (BOOL)isMeshBLE;
 + (BOOL)isMeshBLE:(NSString*)pid;
 
+//MARK:解析分享设备能力集
+- (void)analyseShareAbility:(NSString *)permissions;
 @end

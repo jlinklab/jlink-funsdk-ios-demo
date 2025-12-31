@@ -18,7 +18,10 @@
     self.ICCID = @"";
     self.IMEI = @"";
     self.chipOemId = @"-1";
-    
+    self.cellularCardType = -1;
+    self.cellularCardType2nd = -1;
+    self.ICCID = @"";
+    self.ICCID2nd = @"";
     return self;
 }
 

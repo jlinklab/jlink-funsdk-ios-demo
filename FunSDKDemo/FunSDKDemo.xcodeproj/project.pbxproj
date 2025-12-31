@@ -528,6 +528,7 @@
 		7AEB78A329F0DF7E00E0C77D /* AddCameraTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 7AEB78A129F0DF7E00E0C77D /* AddCameraTableViewCell.m */; };
 		7AEB78A729F1677B00E0C77D /* DeviceRandomSetViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7AEB78A629F1677B00E0C77D /* DeviceRandomSetViewController.m */; };
 		901182C91DF0102100148C94 /* VideoToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A14646751DEFBAC9005B8541 /* VideoToolbox.framework */; };
+		901B1F3C2EE2B9ED00CB6729 /* ChannelSystemFunctionManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 901B1F3B2EE2B9ED00CB6729 /* ChannelSystemFunctionManager.mm */; };
 		9036BEA52DDD77AB005267FE /* PlayMusicCtrlManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9036BEA32DDD77AB005267FE /* PlayMusicCtrlManager.mm */; };
 		9036BEA62DDD77AB005267FE /* MusicCtrlManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9036BEA12DDD77AB005267FE /* MusicCtrlManager.mm */; };
 		9036BEA72DDD77AB005267FE /* JFIntervalButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 9036BE972DDD77AB005267FE /* JFIntervalButton.m */; };
@@ -535,15 +536,23 @@
 		9036BEA92DDD77AB005267FE /* JFSlideBabyMPlayMusicView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9036BE9D2DDD77AB005267FE /* JFSlideBabyMPlayMusicView.m */; };
 		9036BEAA2DDD77AB005267FE /* JFMusicTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 9036BE992DDD77AB005267FE /* JFMusicTableViewCell.m */; };
 		9036BEAE2DDD7C37005267FE /* CustomFunctionPopView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9036BEAD2DDD7C37005267FE /* CustomFunctionPopView.m */; };
+		903DCFBD2EACB1A500570085 /* RetrievePasswordView.m in Sources */ = {isa = PBXBuildFile; fileRef = 903DCFB62EACB1A500570085 /* RetrievePasswordView.m */; };
+		903DCFBE2EACB1A500570085 /* RetrievePasswordVC.mm in Sources */ = {isa = PBXBuildFile; fileRef = 903DCFBA2EACB1A500570085 /* RetrievePasswordVC.mm */; };
+		903DCFBF2EACB1A500570085 /* RetrievePasswordCodeView.m in Sources */ = {isa = PBXBuildFile; fileRef = 903DCFB42EACB1A500570085 /* RetrievePasswordCodeView.m */; };
+		903DCFC32EACB2D800570085 /* DeviceRetrievePasswordManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 903DCFC12EACB2D800570085 /* DeviceRetrievePasswordManager.mm */; };
 		906554BE2E3B09D700275DA0 /* CloudServerMenuView.mm in Sources */ = {isa = PBXBuildFile; fileRef = 906554BD2E3B09D700275DA0 /* CloudServerMenuView.mm */; };
 		906554C82E3B122500275DA0 /* CZCommunityController.mm in Sources */ = {isa = PBXBuildFile; fileRef = 906554C02E3B122400275DA0 /* CZCommunityController.mm */; };
 		906554C92E3B122500275DA0 /* CZCommunityPresenter+MessageHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 906554C52E3B122400275DA0 /* CZCommunityPresenter+MessageHandler.m */; };
 		906554CA2E3B122500275DA0 /* CZCommunityPresenter.m in Sources */ = {isa = PBXBuildFile; fileRef = 906554C32E3B122400275DA0 /* CZCommunityPresenter.m */; };
 		906554CE2E3B402C00275DA0 /* SystemToShare.m in Sources */ = {isa = PBXBuildFile; fileRef = 906554CD2E3B402C00275DA0 /* SystemToShare.m */; };
+		90655CFD2EEAAE5E009C1D37 /* CellNetworkSwitchingVC.mm in Sources */ = {isa = PBXBuildFile; fileRef = 90655CFB2EEAAE5E009C1D37 /* CellNetworkSwitchingVC.mm */; };
+		90655CFE2EEAAE5E009C1D37 /* CellNetworkCard.m in Sources */ = {isa = PBXBuildFile; fileRef = 90655CF92EEAAE5E009C1D37 /* CellNetworkCard.m */; };
+		90655D012EEAAECD009C1D37 /* CellNetworkInfoManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 90655D002EEAAECD009C1D37 /* CellNetworkInfoManager.mm */; };
 		908679CC2DE98D2600A6984A /* NewFeedBackViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = 908679CB2DE98D2600A6984A /* NewFeedBackViewController.mm */; };
 		908679D32DE9938800A6984A /* LogUploadManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 908679D02DE9938800A6984A /* LogUploadManager.mm */; };
 		908679D62DE9952100A6984A /* NSData+Archive.m in Sources */ = {isa = PBXBuildFile; fileRef = 908679D52DE9952100A6984A /* NSData+Archive.m */; };
 		908679D92DE99DBA00A6984A /* CZUnReadMsgService.mm in Sources */ = {isa = PBXBuildFile; fileRef = 908679D82DE99DBA00A6984A /* CZUnReadMsgService.mm */; };
+		90CF3F492EB20CCC002DED27 /* RetrievePasswordCodeVC.mm in Sources */ = {isa = PBXBuildFile; fileRef = 90CF3F482EB20CCC002DED27 /* RetrievePasswordCodeVC.mm */; };
 		9616EE17225342530024C803 /* AlarmPIRConfig.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9616EE16225342530024C803 /* AlarmPIRConfig.mm */; };
 		9616EE212254539E0024C803 /* AlarmPICViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9616EE202254539E0024C803 /* AlarmPICViewController.mm */; };
 		964B89061D766A82003FA9AD /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8218057B199D957A0080D4C0 /* ImageIO.framework */; };
@@ -1990,6 +1999,8 @@
 		8221433C198F0FAC009AEEB3 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		8221433E198F0FAC009AEEB3 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
 		82214340198F0FAC009AEEB3 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		901B1F3A2EE2B9ED00CB6729 /* ChannelSystemFunctionManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ChannelSystemFunctionManager.h; sourceTree = "<group>"; };
+		901B1F3B2EE2B9ED00CB6729 /* ChannelSystemFunctionManager.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = ChannelSystemFunctionManager.mm; sourceTree = "<group>"; };
 		9036BE962DDD77AB005267FE /* JFIntervalButton.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JFIntervalButton.h; sourceTree = "<group>"; };
 		9036BE972DDD77AB005267FE /* JFIntervalButton.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JFIntervalButton.m; sourceTree = "<group>"; };
 		9036BE982DDD77AB005267FE /* JFMusicTableViewCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JFMusicTableViewCell.h; sourceTree = "<group>"; };
@@ -2004,6 +2015,14 @@
 		9036BEA32DDD77AB005267FE /* PlayMusicCtrlManager.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = PlayMusicCtrlManager.mm; sourceTree = "<group>"; };
 		9036BEAC2DDD7C37005267FE /* CustomFunctionPopView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CustomFunctionPopView.h; sourceTree = "<group>"; };
 		9036BEAD2DDD7C37005267FE /* CustomFunctionPopView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CustomFunctionPopView.m; sourceTree = "<group>"; };
+		903DCFB32EACB1A500570085 /* RetrievePasswordCodeView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RetrievePasswordCodeView.h; sourceTree = "<group>"; };
+		903DCFB42EACB1A500570085 /* RetrievePasswordCodeView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RetrievePasswordCodeView.m; sourceTree = "<group>"; };
+		903DCFB52EACB1A500570085 /* RetrievePasswordView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RetrievePasswordView.h; sourceTree = "<group>"; };
+		903DCFB62EACB1A500570085 /* RetrievePasswordView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RetrievePasswordView.m; sourceTree = "<group>"; };
+		903DCFB92EACB1A500570085 /* RetrievePasswordVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RetrievePasswordVC.h; sourceTree = "<group>"; };
+		903DCFBA2EACB1A500570085 /* RetrievePasswordVC.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = RetrievePasswordVC.mm; sourceTree = "<group>"; };
+		903DCFC02EACB2D800570085 /* DeviceRetrievePasswordManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DeviceRetrievePasswordManager.h; sourceTree = "<group>"; };
+		903DCFC12EACB2D800570085 /* DeviceRetrievePasswordManager.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = DeviceRetrievePasswordManager.mm; sourceTree = "<group>"; };
 		906554BC2E3B09D700275DA0 /* CloudServerMenuView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CloudServerMenuView.h; sourceTree = "<group>"; };
 		906554BD2E3B09D700275DA0 /* CloudServerMenuView.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = CloudServerMenuView.mm; sourceTree = "<group>"; };
 		906554BF2E3B122400275DA0 /* CZCommunityController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CZCommunityController.h; sourceTree = "<group>"; };
@@ -2014,6 +2033,12 @@
 		906554C52E3B122400275DA0 /* CZCommunityPresenter+MessageHandler.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "CZCommunityPresenter+MessageHandler.m"; sourceTree = "<group>"; };
 		906554CC2E3B402C00275DA0 /* SystemToShare.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SystemToShare.h; sourceTree = "<group>"; };
 		906554CD2E3B402C00275DA0 /* SystemToShare.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SystemToShare.m; sourceTree = "<group>"; };
+		90655CF82EEAAE5E009C1D37 /* CellNetworkCard.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CellNetworkCard.h; sourceTree = "<group>"; };
+		90655CF92EEAAE5E009C1D37 /* CellNetworkCard.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CellNetworkCard.m; sourceTree = "<group>"; };
+		90655CFA2EEAAE5E009C1D37 /* CellNetworkSwitchingVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CellNetworkSwitchingVC.h; sourceTree = "<group>"; };
+		90655CFB2EEAAE5E009C1D37 /* CellNetworkSwitchingVC.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = CellNetworkSwitchingVC.mm; sourceTree = "<group>"; };
+		90655CFF2EEAAECD009C1D37 /* CellNetworkInfoManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CellNetworkInfoManager.h; sourceTree = "<group>"; };
+		90655D002EEAAECD009C1D37 /* CellNetworkInfoManager.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = CellNetworkInfoManager.mm; sourceTree = "<group>"; };
 		908679CA2DE98D2600A6984A /* NewFeedBackViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NewFeedBackViewController.h; sourceTree = "<group>"; };
 		908679CB2DE98D2600A6984A /* NewFeedBackViewController.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = NewFeedBackViewController.mm; sourceTree = "<group>"; };
 		908679CF2DE9938800A6984A /* LogUploadManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LogUploadManager.h; sourceTree = "<group>"; };
@@ -2022,6 +2047,8 @@
 		908679D52DE9952100A6984A /* NSData+Archive.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSData+Archive.m"; sourceTree = "<group>"; };
 		908679D72DE99DBA00A6984A /* CZUnReadMsgService.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CZUnReadMsgService.h; sourceTree = "<group>"; };
 		908679D82DE99DBA00A6984A /* CZUnReadMsgService.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = CZUnReadMsgService.mm; sourceTree = "<group>"; };
+		90CF3F472EB20CCC002DED27 /* RetrievePasswordCodeVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RetrievePasswordCodeVC.h; sourceTree = "<group>"; };
+		90CF3F482EB20CCC002DED27 /* RetrievePasswordCodeVC.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = RetrievePasswordCodeVC.mm; sourceTree = "<group>"; };
 		9616EE15225342530024C803 /* AlarmPIRConfig.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AlarmPIRConfig.h; sourceTree = "<group>"; };
 		9616EE16225342530024C803 /* AlarmPIRConfig.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = AlarmPIRConfig.mm; sourceTree = "<group>"; };
 		9616EE192253429A0024C803 /* Alarm_PIR.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Alarm_PIR.h; sourceTree = "<group>"; };
@@ -4351,6 +4378,8 @@
 			children = (
 				1FFE250C2DE1F381000F6476 /* MultiChnSplitWindowsManager.h */,
 				1FFE250D2DE1F381000F6476 /* MultiChnSplitWindowsManager.mm */,
+				901B1F3A2EE2B9ED00CB6729 /* ChannelSystemFunctionManager.h */,
+				901B1F3B2EE2B9ED00CB6729 /* ChannelSystemFunctionManager.mm */,
 			);
 			path = MultiChnSplitWindowsManager;
 			sourceTree = "<group>";
@@ -5198,6 +5227,30 @@
 			path = BabyMonitorPlayMusic;
 			sourceTree = "<group>";
 		};
+		903DCFBB2EACB1A500570085 /* DeviceRetrievePasswordVC */ = {
+			isa = PBXGroup;
+			children = (
+				903DCFB32EACB1A500570085 /* RetrievePasswordCodeView.h */,
+				903DCFB42EACB1A500570085 /* RetrievePasswordCodeView.m */,
+				903DCFB52EACB1A500570085 /* RetrievePasswordView.h */,
+				903DCFB62EACB1A500570085 /* RetrievePasswordView.m */,
+				903DCFB92EACB1A500570085 /* RetrievePasswordVC.h */,
+				903DCFBA2EACB1A500570085 /* RetrievePasswordVC.mm */,
+				90CF3F472EB20CCC002DED27 /* RetrievePasswordCodeVC.h */,
+				90CF3F482EB20CCC002DED27 /* RetrievePasswordCodeVC.mm */,
+			);
+			path = DeviceRetrievePasswordVC;
+			sourceTree = "<group>";
+		};
+		903DCFC22EACB2D800570085 /* DeviceRetrievePasswordManager */ = {
+			isa = PBXGroup;
+			children = (
+				903DCFC02EACB2D800570085 /* DeviceRetrievePasswordManager.h */,
+				903DCFC12EACB2D800570085 /* DeviceRetrievePasswordManager.mm */,
+			);
+			path = DeviceRetrievePasswordManager;
+			sourceTree = "<group>";
+		};
 		905777DB2E38B3220086863C /* Views */ = {
 			isa = PBXGroup;
 			children = (
@@ -5235,6 +5288,19 @@
 				906554CD2E3B402C00275DA0 /* SystemToShare.m */,
 			);
 			path = Share;
+			sourceTree = "<group>";
+		};
+		90655CFC2EEAAE5E009C1D37 /* 4GNetworkSwitchingVC */ = {
+			isa = PBXGroup;
+			children = (
+				90655CF82EEAAE5E009C1D37 /* CellNetworkCard.h */,
+				90655CF92EEAAE5E009C1D37 /* CellNetworkCard.m */,
+				90655CFA2EEAAE5E009C1D37 /* CellNetworkSwitchingVC.h */,
+				90655CFB2EEAAE5E009C1D37 /* CellNetworkSwitchingVC.mm */,
+				90655CFF2EEAAECD009C1D37 /* CellNetworkInfoManager.h */,
+				90655D002EEAAECD009C1D37 /* CellNetworkInfoManager.mm */,
+			);
+			path = 4GNetworkSwitchingVC;
 			sourceTree = "<group>";
 		};
 		908679C92DE98D1800A6984A /* OnlineServiceModule */ = {
@@ -5694,6 +5760,7 @@
 		96C6B2B021BB6867000B32E7 /* DeviceConfigManager */ = {
 			isa = PBXGroup;
 			children = (
+				903DCFC22EACB2D800570085 /* DeviceRetrievePasswordManager */,
 				1FFE25082DE1F29E000F6476 /* MultiChnSplitWindowsManager */,
 				1F04AB802CC24C6D007E143D /* PIDManager */,
 				22007D702C8EF54A0095D889 /* MultiLanguageManager.h */,
@@ -6314,6 +6381,8 @@
 		96C6B42F21BB6868000B32E7 /* DeviceConfigViewController */ = {
 			isa = PBXGroup;
 			children = (
+				90655CFC2EEAAE5E009C1D37 /* 4GNetworkSwitchingVC */,
+				903DCFBB2EACB1A500570085 /* DeviceRetrievePasswordVC */,
 				22007D732C90261D0095D889 /* DeviceLanguageVIewController */,
 				96C6B44521BB6868000B32E7 /* DeviceConfigViewController.h */,
 				96C6B44621BB6868000B32E7 /* DeviceConfigViewController.mm */,
@@ -7656,6 +7725,7 @@
 				225F089E2C6B5C8300DB7907 /* XMAlarmPeriodDetailController.m in Sources */,
 				1FF6AB6F2A3207620012A0CE /* ZXQRCodeDecoder.m in Sources */,
 				22D125622C2AA41900632D0D /* GunBallManager.mm in Sources */,
+				90CF3F492EB20CCC002DED27 /* RetrievePasswordCodeVC.mm in Sources */,
 				1FF6AC002A3207620012A0CE /* ZXEmailAddressResultParser.m in Sources */,
 				1FF6ABD02A3207620012A0CE /* ZXUPCEWriter.m in Sources */,
 				1F9DE9192C9174DB00C9D065 /* JFBottomSliderCell.m in Sources */,
@@ -7741,6 +7811,7 @@
 				1FF6AC072A3207620012A0CE /* ZXProductResultParser.m in Sources */,
 				96C6B50021BB6869000B32E7 /* SystemInfoConfig.mm in Sources */,
 				96C6B4DA21BB6869000B32E7 /* MessageUI.mm in Sources */,
+				901B1F3C2EE2B9ED00CB6729 /* ChannelSystemFunctionManager.mm in Sources */,
 				C1D50C8E2A77461D002DA8A6 /* JFBluetoothSearchResultCell.m in Sources */,
 				1FF6AB732A3207620012A0CE /* ZXQRCodeMode.m in Sources */,
 				0EA2BE30290A5806008052E1 /* ShareModel.mm in Sources */,
@@ -7753,6 +7824,7 @@
 				96C6B5B421BB6869000B32E7 /* PasswordView.m in Sources */,
 				22D1258A2C2BAC7200632D0D /* FunSDKBaseView.mm in Sources */,
 				96B8A8FB21CE1C9D00206580 /* AnalyzeDataSource.m in Sources */,
+				903DCFC32EACB2D800570085 /* DeviceRetrievePasswordManager.mm in Sources */,
 				CF6A2E20299CDD84005663A7 /* DayNightModelViewController.mm in Sources */,
 				6C65F4DD228D424300AE6BB0 /* CYFunSDKObject.mm in Sources */,
 				96C6B58721BB6869000B32E7 /* ForgetPasswordViewController.mm in Sources */,
@@ -8001,6 +8073,7 @@
 				1FF6ABB22A3207620012A0CE /* ZXDataMatrixErrorCorrection.m in Sources */,
 				96C6B5D621BB6869000B32E7 /* UILabelOutLined.m in Sources */,
 				1F9DE9442C92E67500C9D065 /* JFNewAlarmPeriodVc.mm in Sources */,
+				90655D012EEAAECD009C1D37 /* CellNetworkInfoManager.mm in Sources */,
 				1F2A78CF2E1CAE0100A85755 /* DeviceTransferManager.mm in Sources */,
 				1FF6ABFE2A3207620012A0CE /* ZXEAN13Writer.m in Sources */,
 				1FC0F10B23A0825C0076F742 /* LightBulbConfig.mm in Sources */,
@@ -8077,7 +8150,12 @@
 				96C6B4F921BB6869000B32E7 /* PasswordConfig.mm in Sources */,
 				96C6B58C21BB6869000B32E7 /* RegisterView.m in Sources */,
 				C1EDEF762A74FD8A008F7ABE /* UIAlertController+XMAlertController.m in Sources */,
+				90655CFD2EEAAE5E009C1D37 /* CellNetworkSwitchingVC.mm in Sources */,
+				90655CFE2EEAAE5E009C1D37 /* CellNetworkCard.m in Sources */,
 				1FF6AB5E2A3207620012A0CE /* ZXAztecEncoder.m in Sources */,
+				903DCFBD2EACB1A500570085 /* RetrievePasswordView.m in Sources */,
+				903DCFBE2EACB1A500570085 /* RetrievePasswordVC.mm in Sources */,
+				903DCFBF2EACB1A500570085 /* RetrievePasswordCodeView.m in Sources */,
 				1FF6AB932A3207620012A0CE /* ZXGenericGFPoly.m in Sources */,
 				1FF6ABFC2A3207620012A0CE /* ZXUPCEReader.m in Sources */,
 				1FF6ABFF2A3207620012A0CE /* ZXUPCEANExtensionSupport.m in Sources */,
@@ -8439,12 +8517,11 @@
 					"-ObjC",
 					"-ld64",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.CY.PushTest;
 				PRODUCT_MODULE_NAME = FunSDKDemo;
 				PRODUCT_NAME = FunSDKDemo;
 				PROVISIONING_PROFILE = "584edf9c-a7bb-452c-9210-d75a6c0aa429";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "CYPush2025-03-07";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = CYPush_public;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;

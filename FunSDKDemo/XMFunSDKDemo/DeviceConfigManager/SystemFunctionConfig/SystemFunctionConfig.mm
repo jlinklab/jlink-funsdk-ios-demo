@@ -222,8 +222,12 @@
         object.sysFunction.SupportGetMcuVersion = functionCfg.mOtherFunction.SupportGetMcuVersion.Value();
         
         //多目多码流设备（设备有多个摄像头，并且视频码流也有多个。对应的有其他类型的多目设备，设备会先把多个摄像头处理成一路码流，如支持AOV设备目前都是双目一路码流）
-        object.sysFunction.MultiChnSplitWindows = functionCfg.mOtherFunction.MultiChnSplitWindows.Value();
+        object.sysFunction.MultiChnSplitWindows = functionCfg.mOtherFunction.MultiChnSplitWindows.Value()?1:0;
         
+        object.sysFunction.supportPTZDirectionControl = functionCfg.mOtherFunction.SupportPTZDirectionControl.Value();
+        
+        object.sysFunction.supportNet4GDualSim = functionCfg.mNetServerFunction.Net4GDualSim.Value();
+
         //获取能力级之后的结果回调
         if ([self.delegate respondsToSelector:@selector(SystemFunctionConfigGetResult:)]) {
             [self.delegate SystemFunctionConfigGetResult:param.errorCode];

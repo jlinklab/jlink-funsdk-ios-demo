@@ -223,4 +223,57 @@
     return [pred evaluateWithObject:password]&&(password.length<=64)&&(password.length>=8);
 }
 
+// MARK: 将 NSString 转换为 char*，需要调用方释放内存
++ (char *)convertoOCStringToCharArrayUseMalloc:(NSString *)str {
+    // 1. 转换 NSDictionary 为 JSON 字符串
+    NSString *jsonStr = str;
+    if (!jsonStr) return NULL;
+
+    // 2. 获取 UTF-8 编码的 C 字符串
+    const char *utf8Str = [jsonStr cStringUsingEncoding:NSUTF8StringEncoding];
+    if (!utf8Str) return NULL;
+
+    // 3. 计算实际需要的大小（包含 '\0' 结尾）
+    int actualSize = (int)strlen(utf8Str) + 1;
+
+    // 4. 计算 1024 对齐的 bufferSize
+    int bufferSize = (actualSize % 1024 == 0) ? actualSize : ((actualSize / 1024) + 1) * 1024;
+
+    // 5. 分配内存
+    char *cfg = (char *)malloc(bufferSize);
+    if (!cfg) return NULL;
+
+    // 6. 复制 JSON 数据
+    memcpy(cfg, utf8Str, actualSize);
+
+    return cfg; // 由调用方负责 free(cfg)
+}
+
+// MARK: 将 NSDictionary 转换为 char*，需要调用方释放内存
++ (char *)convertDictionaryToCharArrayUseMalloc:(NSDictionary *)dic {
+    if (!dic) return NULL;
+
+    // 1. 转换 NSDictionary 为 JSON 字符串
+    NSString *jsonStr = [self convertToJSONData:dic];
+    if (!jsonStr) return NULL;
+
+    // 2. 获取 UTF-8 编码的 C 字符串
+    const char *utf8Str = [jsonStr cStringUsingEncoding:NSUTF8StringEncoding];
+    if (!utf8Str) return NULL;
+
+    // 3. 计算实际需要的大小（包含 '\0' 结尾）
+    int actualSize = (int)strlen(utf8Str) + 1;
+
+    // 4. 计算 1024 对齐的 bufferSize
+    int bufferSize = (actualSize % 1024 == 0) ? actualSize : ((actualSize / 1024) + 1) * 1024;
+
+    // 5. 分配内存
+    char *cfg = (char *)malloc(bufferSize);
+    if (!cfg) return NULL;
+
+    // 6. 复制 JSON 数据
+    memcpy(cfg, utf8Str, actualSize);
+
+    return cfg; // 由调用方负责 free(cfg)
+}
 @end

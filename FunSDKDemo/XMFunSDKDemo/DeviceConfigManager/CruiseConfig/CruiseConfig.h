@@ -90,6 +90,8 @@ NS_ASSUME_NONNULL_BEGIN
 -(void)FunAddCruisePointWithNum:(int)num;
 //跳转到某个预置点
 -(void)FunGotoCruisePointWithNum:(int)num;
+//重置预置点名称
+-(void)FunReSetPresetNameWithNum:(int)num presetName:(NSString *)name;
 //重置巡航
 -(void)FunResetCruisePointWithNum:(int)num;
 //删除

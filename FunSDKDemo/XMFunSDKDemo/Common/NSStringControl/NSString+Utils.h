@@ -85,4 +85,8 @@ NSDate *YYNSDateFromString(__unsafe_unretained NSString *string);
 
 //MARK: 字符串转数组
 + (NSArray *)arrayWithJsonString:(NSString *)jsonString;
+
+//MARK: 判段密码强度
++(NSString *)judgePasswordStrength:(NSString *)password;
+
 @end

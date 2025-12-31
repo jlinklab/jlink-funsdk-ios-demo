@@ -73,6 +73,14 @@
     FUN_DevCmdGeneral(self.MsgHandle, CSTR(self.devID), 1400, "OPPTZControl", 4096, 10000,(char *)cfg, (int)strlen(cfg) + 1, -1, 9528/*9528 表跳转*/);
 }
 
+//重置预置点名称
+-(void)FunReSetPresetNameWithNum:(int)num presetName:(NSString *)name{
+    char cfg[1024];
+    sprintf(cfg, "{\"OPPTZControl\":{\"Command\":\"SetPresetName\",\"Parameter\":{\"Channel\":0,\"Preset\":%d,\"PresetName\":\"%s\"}},\"SessionID\":\"0x08\",\"Name\":\"OPPTZControl\"}",num,CSTR(name));
+    FUN_DevCmdGeneral(self.MsgHandle, CSTR(self.devID), 1400, "OPPTZControl", 4096, 10000,(char *)cfg, (int)strlen(cfg) + 1, -1, 9531/*9531 表修改名称*/);
+}
+
+
 //重置巡航
 -(void)FunResetCruisePointWithNum:(int)num{
     self.tempNum = num;

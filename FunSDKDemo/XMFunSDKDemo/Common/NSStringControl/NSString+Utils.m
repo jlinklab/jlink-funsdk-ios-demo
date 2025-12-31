@@ -507,4 +507,42 @@ NSDate *YYNSDateFromString(__unsafe_unretained NSString *string) {
     return array;
 }
 
++(NSString *)judgePasswordStrength:(NSString *)password{
+     NSString *regexA = @".*[a-z]+.*";
+     NSString *regexB = @".*[A-Z]+.*";
+     NSString *regexC = @".*[0-9]+.*";
+     NSString *regexD = @".*[~`!@#$%^&*()_+=\\-|<>,.?/:;'\\[\\]{}\"]+.*";
+     NSMutableArray* resultArray = [[NSMutableArray alloc] init];
+     
+     NSString* result1 = [NSString stringWithFormat:@"%d",[self judgeRegex:regexA Password:password]];
+     NSString* result2 = [NSString stringWithFormat:@"%d",[self judgeRegex:regexB Password:password]];
+     NSString* result3 = [NSString stringWithFormat:@"%d",[self judgeRegex:regexC Password:password]];
+     NSString* result4 = [NSString stringWithFormat:@"%d",[self judgeRegex:regexD Password:password]];
+     [resultArray addObject:[NSString stringWithFormat:@"%@",result1]];
+     [resultArray addObject:[NSString stringWithFormat:@"%@",result2]];
+     [resultArray addObject:[NSString stringWithFormat:@"%@",result3]];
+     [resultArray addObject:[NSString stringWithFormat:@"%@",result4]];
+ 
+     int intResult=0;
+     for (int j = 0; j < [resultArray count]; j++){
+         if ([[resultArray objectAtIndex:j] isEqualToString:@"1"]){
+             intResult++;
+         }
+     }
+ 
+     if (intResult == 3 && [password length] >= 8){
+         return TS("TR_Pwd_Level_Middle");
+     }else if (intResult > 3 && [password length] >= 8){
+         return TS("TR_Pwd_Level_High");
+     }else{
+         return TS("TR_Pwd_Level_Low");
+     }
+ }
+
++ (BOOL)judgeRegex:(NSString *)regex Password:(NSString *)password{
+    NSPredicate *pred = [NSPredicate predicateWithFormat:@"SELF MATCHES %@",regex];
+    return [pred evaluateWithObject:password];
+}
+
+
 @end

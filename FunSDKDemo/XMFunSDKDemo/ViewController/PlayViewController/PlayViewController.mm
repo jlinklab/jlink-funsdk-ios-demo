@@ -52,6 +52,8 @@
 #import "JFPIDManager.h"
 #import "JFSlideBabyMPlayMusicView.h"
 #import "CustomFunctionPopView.h"
+#import "RetrievePasswordVC.h"
+#import "ChannelSystemFunctionManager.h"
 
 #define PlayViewNumberFour [[DeviceControl getInstance] getSelectChannelArray].count == 4 ? YES : NO
 #define NSNumber_Four 4
@@ -102,6 +104,8 @@
 
 @property (nonatomic, strong)DoubleEyesManager *doubleEyesManager;
 @property (nonatomic, strong)MultiChnSplitWindowsManager *MultiWindowsManager;
+//通道能力集管理器
+@property (nonatomic,strong) ChannelSystemFunctionManager *channelSystemFunctionManager;
 
 @property (nonatomic, strong)VRGLViewController *vrglVC;
 //是否需要配置软解环境
@@ -113,6 +117,7 @@
  */
 @property (nonatomic,strong) JFSlideBabyMPlayMusicView *slideBabyPlayMusicView;
 @property (nonatomic,strong) CustomFunctionPopView *customFunctionPopView;
+@property (nonatomic,strong) NSMutableDictionary *dicChannelSystemFunction;
 
 @end
 
@@ -170,80 +175,91 @@
 }
 #pragma mark - 获取设备相关能力集
 -(void)getConfig{
-    __weak typeof(self) wSelf = self;
-  
-    ChannelObject *channel = [[DeviceControl getInstance] getSelectChannelArray][self.focusWindowIndex];
-    DeviceObject *dev = [[DeviceControl getInstance] GetDeviceObjectBySN: channel.deviceMac];
-    
-    if (dev.sPid) {
-        [self getDevicePIDPropvalue:dev];
-    }else{
-        wSelf;
-        [self.systemConfig getSystemInfoCompletion:^(int result) {
-            if (result < 0){
-                //获取systeminfo信息失败
-            }else{
-                [wSelf getDevicePIDPropvalue:dev];
+    if(self.focusWindowIndex < [[DeviceControl getInstance] getSelectChannelArray].count){
+        __weak typeof(self) wSelf = self;
+        ChannelObject *channel = [[DeviceControl getInstance] getSelectChannelArray][self.focusWindowIndex];
+        DeviceObject *dev = [[DeviceControl getInstance] GetDeviceObjectBySN: channel.deviceMac];
+        if (dev.sPid) {
+            [self getDevicePIDPropvalue:dev];
+        }else{
+            wSelf;
+            [self.systemConfig getSystemInfoCompletion:^(int result) {
+                if (result < 0){
+                    //获取systeminfo信息失败
+                }else{
+                    [wSelf getDevicePIDPropvalue:dev];
+                }
+            }];
+        }
+        
+        self.deviceAbilityManager.devID = channel.deviceMac;
+        //获取设备能力集
+        [self.deviceAbilityManager getSystemFunctionConfig:^(int result) {
+            if (result >= 0 && wSelf.deviceAbilityManager.supportNetWiFiSignalLevel) {
+                //获取设备Wi-Fi信号强弱
+                ChannelObject *channel = [[DeviceControl getInstance] getSelectChannelArray][self.focusWindowIndex];
+                FUN_DevCmdGeneral(self.msgHandle, CSTR(channel.deviceMac), 1020, "WifiRouteInfo", 0, 5000, NULL, 0, -1, (int)self.focusWindowIndex);
+            }
+            if (result >= 0) {
+                //是否支持多目枪球云台定位
+                dev.sysFunction.iSupportGunBallTwoSensorPtzLocate = wSelf.deviceAbilityManager.iSupportGunBallTwoSensorPtzLocate;
+                //是否支持视频对讲
+                dev.sysFunction.supportVideoTalkV2 = wSelf.deviceAbilityManager.supportVideoTalkV2;
+                playMenuView.btnVideoCall.hidden = !wSelf.deviceAbilityManager.supportVideoTalkV2;
+                //是否支持缩影配置
+                dev.sysFunction.supportEpitomeRecord = wSelf.deviceAbilityManager.supportEpitomeRecord;
+                //是否支持手动警戒
+                dev.sysFunction.supportManuIntellAlertAlarm = wSelf.deviceAbilityManager.supportManuIntellAlertAlarm;
+                //灯光配置
+                dev.sysFunction.iSupportCameraWhiteLight = wSelf.deviceAbilityManager.iSupportCameraWhiteLight;
+                dev.sysFunction.iSupportLP4GSupportDoubleLightSwitch = wSelf.deviceAbilityManager.iSupportLP4GSupportDoubleLightSwitch;
+                dev.sysFunction.iIntellAlertAlarm = wSelf.deviceAbilityManager.iIntellAlertAlarm;
+                dev.sysFunction.iSupportLPWorkModeSwitchV2 = wSelf.deviceAbilityManager.iSupportLPWorkModeSwitchV2;
+                dev.sysFunction.iSupportLowPowerSetAlarmLed = wSelf.deviceAbilityManager.iSupportLowPowerSetAlarmLed;
+                dev.sysFunction.iSupportLPDoubleLightAlert = wSelf.deviceAbilityManager.iSupportLPDoubleLightAlert;
+                dev.sysFunction.iSupportBoxCameraBulb = wSelf.deviceAbilityManager.iSupportBoxCameraBulb;
+                dev.sysFunction.iSupportDoubleLightBoxCamera = wSelf.deviceAbilityManager.iSupportDoubleLightBoxCamera;
+                dev.sysFunction.iSupportDoubleLightBul = wSelf.deviceAbilityManager.iSupportDoubleLightBul;
+                dev.sysFunction.PEAInHumanPed = wSelf.deviceAbilityManager.iPEAInHumanPed;
+                dev.sysFunction.ifSupportSetVolume = wSelf.deviceAbilityManager.ifSupportSetVolume;
+                dev.sysFunction.iSupportLowPowerDoubleLightToLightingSwitch = wSelf.deviceAbilityManager.iSupportLowPowerDoubleLightToLightingSwitch;
+                dev.sysFunction.iSupportMusicLightBulb = wSelf.deviceAbilityManager.iSupportMusicLightBulb;
+                dev.sysFunction.MultiChnSplitWindows = wSelf.deviceAbilityManager.MultiChnSplitWindows;
+                if((dev.nType == EE_DEV_LAMP_FISHEYE || dev.sysFunction.iSupportCameraWhiteLight == 1 || dev.sysFunction.iSupportLP4GSupportDoubleLightSwitch == 1 || dev.sysFunction.iIntellAlertAlarm == 1) && (dev.ret == 0)){
+                    playMenuView.btnLightAlarm.hidden = NO;
+                }
+                //是否支持babymo音乐播放设置
+                dev.sysFunction.iMusicPlay =  wSelf.deviceAbilityManager.iMusicPlay;
+                if(dev.sysFunction.iMusicPlay == 1){
+                    playMenuView.btnMusicPlay.hidden = NO;
+                }
+                dev.sysFunction.supportPTZDirectionControl = wSelf.deviceAbilityManager.supportPTZDirectionControl;
+                if (dev.sysFunction.MultiChnSplitWindows == 1 && dev.multiCameraModesArray.count == 0) {
+                    //设备支持多目码流，APP需要请求设备各镜头信息
+                    WeakSelf(weakSelf);
+                    //获取配置前 需要先获取能力集
+                    [self.channelSystemFunctionManager requestChannelFunction:dev.deviceMac completion:^(int result, int channel) {
+                        //多目设备通道能力集获取成功之后缓存到本地
+                        NSDictionary *dicSystemFunction = weakSelf.channelSystemFunctionManager.dicChannelFunctionAbility;
+                        if (dicSystemFunction){
+                            weakSelf.dicChannelSystemFunction = [dicSystemFunction mutableCopy];
+                        }
+                        //这个配置请求一次之后也可以缓存，不用每次获取。一般来说设备多目能力并不会出现变动
+                        [self.MultiWindowsManager requestMultiChnSplitWindowsWithDevice:dev.deviceMac completed:^(int result){
+                            if (result >= 0) {
+                                dev.multiCameraModesArray = [[wSelf.MultiWindowsManager portrait] mutableCopy];
+                                [[DeviceControl getInstance] saveDeviceList];
+                            }
+                        }];
+                        playMenuView.PTZBtn.hidden = ![self isSupportPTZ:dev.deviceMac];
+                    }];
+                }else{
+                    playMenuView.PTZBtn.hidden = ![self isSupportPTZ:dev.deviceMac];
+                }
+                
             }
         }];
     }
-    
-    self.deviceAbilityManager.devID = channel.deviceMac;
-    //获取设备能力集
-    [self.deviceAbilityManager getSystemFunctionConfig:^(int result) {
-        if (result >= 0 && wSelf.deviceAbilityManager.supportNetWiFiSignalLevel) {
-            //获取设备Wi-Fi信号强弱
-            ChannelObject *channel = [[DeviceControl getInstance] getSelectChannelArray][self.focusWindowIndex];
-            FUN_DevCmdGeneral(self.msgHandle, CSTR(channel.deviceMac), 1020, "WifiRouteInfo", 0, 5000, NULL, 0, -1, (int)self.focusWindowIndex);
-        }
-        if (result >= 0) {
-            //是否支持多目枪球云台定位
-            dev.sysFunction.iSupportGunBallTwoSensorPtzLocate = wSelf.deviceAbilityManager.iSupportGunBallTwoSensorPtzLocate;
-            //是否支持视频对讲
-            dev.sysFunction.supportVideoTalkV2 = wSelf.deviceAbilityManager.supportVideoTalkV2;
-            playMenuView.btnVideoCall.hidden = !wSelf.deviceAbilityManager.supportVideoTalkV2;
-            //是否支持缩影配置
-            dev.sysFunction.supportEpitomeRecord = wSelf.deviceAbilityManager.supportEpitomeRecord;
-            //是否支持手动警戒
-            dev.sysFunction.supportManuIntellAlertAlarm = wSelf.deviceAbilityManager.supportManuIntellAlertAlarm;
-            //灯光配置
-            dev.sysFunction.iSupportCameraWhiteLight = wSelf.deviceAbilityManager.iSupportCameraWhiteLight;
-            dev.sysFunction.iSupportLP4GSupportDoubleLightSwitch = wSelf.deviceAbilityManager.iSupportLP4GSupportDoubleLightSwitch;
-            dev.sysFunction.iIntellAlertAlarm = wSelf.deviceAbilityManager.iIntellAlertAlarm;
-            dev.sysFunction.iSupportLPWorkModeSwitchV2 = wSelf.deviceAbilityManager.iSupportLPWorkModeSwitchV2;
-            dev.sysFunction.iSupportLowPowerSetAlarmLed = wSelf.deviceAbilityManager.iSupportLowPowerSetAlarmLed;
-            dev.sysFunction.iSupportLPDoubleLightAlert = wSelf.deviceAbilityManager.iSupportLPDoubleLightAlert;
-            dev.sysFunction.iSupportBoxCameraBulb = wSelf.deviceAbilityManager.iSupportBoxCameraBulb;
-            dev.sysFunction.iSupportDoubleLightBoxCamera = wSelf.deviceAbilityManager.iSupportDoubleLightBoxCamera;
-            dev.sysFunction.iSupportDoubleLightBul = wSelf.deviceAbilityManager.iSupportDoubleLightBul;
-            dev.sysFunction.PEAInHumanPed = wSelf.deviceAbilityManager.iPEAInHumanPed;
-            dev.sysFunction.ifSupportSetVolume = wSelf.deviceAbilityManager.ifSupportSetVolume;
-            dev.sysFunction.iSupportLowPowerDoubleLightToLightingSwitch = wSelf.deviceAbilityManager.iSupportLowPowerDoubleLightToLightingSwitch;
-            dev.sysFunction.iSupportMusicLightBulb = wSelf.deviceAbilityManager.iSupportMusicLightBulb;
-            dev.sysFunction.MultiChnSplitWindows = wSelf.deviceAbilityManager.MultiChnSplitWindows;
-            if((dev.nType == EE_DEV_LAMP_FISHEYE || dev.sysFunction.iSupportCameraWhiteLight == 1 || dev.sysFunction.iSupportLP4GSupportDoubleLightSwitch == 1 || dev.sysFunction.iIntellAlertAlarm == 1) && (dev.ret == 0)){
-                playMenuView.btnLightAlarm.hidden = NO;
-            }
-            //是否支持babymo音乐播放设置
-            dev.sysFunction.iMusicPlay =  wSelf.deviceAbilityManager.iMusicPlay;
-            if(dev.sysFunction.iMusicPlay == 1){
-                playMenuView.btnMusicPlay.hidden = NO;
-            }
-            
-            if (dev.sysFunction.MultiChnSplitWindows && dev.multiCameraModesArray.count == 0) {
-                //设备支持多目码流，APP需要请求设备各镜头信息
-                __weak typeof(self) wSelf = self;
-                //这个配置请求一次之后也可以缓存，不用每次获取。一般来说设备多目能力并不会出现变动
-                [self.MultiWindowsManager requestMultiChnSplitWindowsWithDevice:dev.deviceMac completed:^(int result){
-                    if (result >= 0) {
-                        dev.multiCameraModesArray = [[wSelf.MultiWindowsManager portrait] mutableCopy];
-                        [[DeviceControl getInstance] saveDeviceList];
-                    }
-                }];
-                
-            }
-        }
-    }];
 }
 
 - (void)getDevicePIDPropvalue:(DeviceObject*)dev {
@@ -254,6 +270,50 @@
         [pidManager requestPropvalue:dev];
     }
 }
+
+//MARK: 是否支持云台
+- (BOOL)isSupportPTZ:(NSString *)devID{
+    ChannelObject *channel = [[DeviceControl getInstance] getSelectChannelArray][self.focusWindowIndex];
+    DeviceObject *dev = [[DeviceControl getInstance] GetDeviceObjectBySN: channel.deviceMac];
+                             
+    if (dev.sysFunction.MultiChnSplitWindows == 1) {
+        //多目设备根据通道能力判断云台
+        int ballChannel = [self ballChannelWithDeviceID:devID];
+        return ballChannel == -1 ? NO : YES;
+    }
+    else{
+        BOOL supportPTZ = YES;
+        //（支持云台能力 ｜｜ （鱼眼&单画面）） && 非分享设备无云台能力
+        if ((dev.sysFunction.supportPTZDirectionControl == 1  ||
+             mediaPlayer.IsYuv) && (dev.ret < 0 || (dev.ret >= 0 && dev.shareSupportPTZ))) {
+            supportPTZ = YES;
+        }
+        else{
+            supportPTZ = NO;
+        }
+        return supportPTZ;
+    }
+}
+
+//MARK: 通过序列号获取摇头机的(即支持云台的)通道号
+- (int)ballChannelWithDeviceID:(NSString *)devID{
+    int channel = -1;
+    if (self.dicChannelSystemFunction) {
+        NSArray *array = [self.dicChannelSystemFunction objectForKey:@"SupportPTZDirectionControl"];
+        if (array && [array isKindOfClass:[NSArray class]]) {
+            for (int i = 0; i < array.count; i++) {
+                int value = [JFSafeArray(array, i) intValue];
+                if (value == 1) {
+                    channel = i;
+                    break;
+                }
+            }
+        }
+    }
+    
+    return channel;
+}
+
 
 - (DeviceAbilityManager *)deviceAbilityManager{
     if (!_deviceAbilityManager) {
@@ -281,6 +341,17 @@
     }
     return _MultiWindowsManager;
 }
+
+- (ChannelSystemFunctionManager *)channelSystemFunctionManager{
+    if(!_channelSystemFunctionManager){
+        _channelSystemFunctionManager = [[ChannelSystemFunctionManager alloc] init];
+        _channelSystemFunctionManager.needGetIPCCfg = YES;
+    }
+    
+    return _channelSystemFunctionManager;
+}
+
+
 
 -(void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
@@ -1179,6 +1250,18 @@ UIPinchGestureRecognizer *twoFingerPinch;//硬解码捏合手势
         [[DeviceManager getInstance] changeDevicePsw:devObject.deviceMac loginName:devObject.loginName password:content];
         //重新播放预览
         [mediaPlayer start];
+    }else if (index == 2){
+        RetrievePasswordVC *vc = [[RetrievePasswordVC alloc] init];
+        vc.devID = devObject.deviceMac;
+        WeakSelf(weakSelf);
+        vc.CancelRetrievePasswordAction = ^{
+
+        };
+
+        UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:vc];
+        nav.modalPresentationStyle = UIModalPresentationFullScreen;
+        [[VCManager getCurrentVC] presentViewController:nav animated:YES completion:nil];
+
     }
 }
 
@@ -1294,7 +1377,7 @@ UIPinchGestureRecognizer *twoFingerPinch;//硬解码捏合手势
     ChannelObject *channel = [[DeviceControl getInstance] getSelectChannel];
     DeviceObject *device = [[DeviceControl getInstance] GetDeviceObjectBySN:channel.deviceMac];
     
-    if (device.sysFunction.MultiChnSplitWindows) {
+    if (device.sysFunction.MultiChnSplitWindows == 1) {
         //设备支持多目码流，APP需要传递各镜头信息给设备，调用多次播放接口
         __weak typeof(self) wSelf = self;
         [SVProgressHUD show];

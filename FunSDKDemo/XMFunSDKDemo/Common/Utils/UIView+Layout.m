@@ -175,8 +175,12 @@
             [delegate xmAlertVCClickIndex:2 tag:tag content:@"" msg:@"" name:@""];
         }
     };
+    [SVProgressHUD show];
+    [manager tryCheckRetrievePasswordAbility:devID complete:^{
+        [SVProgressHUD dismiss];
+        [manager nextTips];
+    }];
     
-    [manager nextTips];
 }
 
 //获取当前显示的vc

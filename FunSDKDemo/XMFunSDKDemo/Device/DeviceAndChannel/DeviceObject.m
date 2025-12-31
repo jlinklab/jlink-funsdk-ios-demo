@@ -31,6 +31,10 @@
         _sQueryNewMessageTime = @"";
         _hasUnRedMessage = NO;
         _ret= -1;
+        _iSupportRetrievePassword = -1;
+        _iSupportQuestion = -1;
+        _iSupportVerifyQRCode = -1;
+        _iSupportSetResetUser = -1;
     }
     return self;
 }
@@ -116,4 +120,66 @@
 + (BOOL)isMeshBLE:(NSString*)pid {
     return ([pid isEqualToString:@"HABLK0012000100H"]|| [pid isEqualToString:@"HABLK0013000100I"]|| [pid isEqualToString:@"HABLK00140001006"])? YES:NO;
 }
+
+
+//MARK:解析分享设备能力集
+- (void)analyseShareAbility:(NSString *)permissions{
+    if ([permissions containsString:@"DP_PTZ"]) {//云台
+        self.shareSupportPTZ = YES;
+    }else{
+        self.shareSupportPTZ = NO;
+    }
+    if ([permissions containsString:@"DP_AlarmPush"]) {//推送
+        self.shareSupportPush = YES;
+    }else{
+        self.shareSupportPush = NO;
+    }
+    if ([permissions containsString:@"DP_Intercom"]) {//对讲
+        self.shareSupportIntercom = YES;
+    }else{
+        self.shareSupportIntercom = NO;
+    }
+    if ([permissions containsString:@"DP_ViewCloudVideo"]) {//云视频
+        self.shareSupportCloudVideo = YES;
+    }else{
+        self.shareSupportCloudVideo = NO;
+    }
+    if ([permissions containsString:@"DP_LocalStorage"]) {//本地存储
+        self.shareSupportLocalStorage = YES;
+    }else{
+        self.shareSupportLocalStorage = NO;
+    }
+    if ([permissions containsString:@"DP_ModifyConfig"]) {//修改设备配置
+        self.shareSupportModifyConfig = YES;
+    }else{
+        self.shareSupportModifyConfig = NO;
+    }
+    if ([permissions containsString:@"DP_ModifyPwd"]) {//修改设备密码
+        self.shareSupportModifyPwd = YES;
+    }else{
+        self.shareSupportModifyPwd = NO;
+    }
+    if ([permissions containsString:@"DP_CloudServer"]) {//访问云服务
+        self.shareSupportCloudServer = YES;
+    }else{
+        self.shareSupportCloudServer = NO;
+    }
+    if ([permissions containsString:@"DP_DeleteCloudVideo"]) {//删除云视频
+        self.shareSupportDeleteCloudVideo = YES;
+    }else{
+        self.shareSupportDeleteCloudVideo = NO;
+    }
+    if ([permissions containsString:@"DP_DeleteAlarmInfo"]) {//删除报警消息
+        self.shareSupportDeleteAlarmInfo = YES;
+    }else{
+        self.shareSupportDeleteAlarmInfo = NO;
+    }
+    if ([permissions containsString:@"DP_VideoCall"]) {//视频通话
+        self.shareSupportVideoCall = YES;
+    }else{
+        self.shareSupportVideoCall = NO;
+    }
+    
+}
+
 @end

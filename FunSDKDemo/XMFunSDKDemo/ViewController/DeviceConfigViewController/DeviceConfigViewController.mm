@@ -70,6 +70,7 @@
 #import "JFAOVBatteryManagementVC.h"
 #import "JFAOVSmartSecurityVC.h"
 #import "AlarmMessageConfig.h"
+#import "CellNetworkSwitchingVC.h"
 
 @interface DeviceConfigViewController ()<UITableViewDelegate,UITableViewDataSource,SystemInfoConfigDelegate,SystemFunctionConfigDelegate,MFMailComposeViewControllerDelegate,AlarmMessageConfigDelegate>
 
@@ -543,6 +544,15 @@
         vc.supportLowPowerWorkTime = devObject.sysFunction.LowPowerWorkTime;
         vc.notAOVDevice = !devObject.sysFunction.AovMode;
         [self.navigationController pushViewController:vc animated:YES];
+    }else  if ([titleStr isEqualToString:TS("TR_Setting_4G_Network_Switching")]){
+        //4G设备支持双卡
+        if (devObject.sysFunction.supportNet4GDualSim == YES) {
+            CellNetworkSwitchingVC *vc = [[CellNetworkSwitchingVC alloc] init];
+            vc.devID = channel.deviceMac;
+            [self.navigationController pushViewController:vc animated:YES];
+        }else{
+            [SVProgressHUD showErrorWithStatus:TS("EE_MNETSDK_NOTSUPPORT")];
+        }
     }
     
     else{
@@ -615,7 +625,7 @@
         @{@"title":TS("TR_Light_Settings"),@"detailInfo":@""},
         @{@"title":TS("TR_Setting_Battery_Management"),@"detailInfo":@""},
         @{@"title":TS("TR_Setting_Mode_Of_Work"),@"detailInfo":@""},
-        
+        @{@"title":TS("TR_Setting_4G_Network_Switching"),@"detailInfo":@""},
     ] mutableCopy];
 }
 

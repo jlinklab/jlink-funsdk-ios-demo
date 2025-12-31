@@ -63,6 +63,11 @@
             self.AovWorkModeIndieControl = systemFunction.mOtherFunction.AovWorkModeIndieControl.Value()?1:0;
             self.MultiChnSplitWindows = systemFunction.mOtherFunction.MultiChnSplitWindows.Value()?1:0;
             self.iMusicPlay = systemFunction.mOtherFunction.MusicPlay.Value()?1:0;
+            
+            self.supportPTZDirectionControl = systemFunction.mOtherFunction.SupportPTZDirectionControl.Value();
+
+            self.supportNet4GDualSim = systemFunction.mNetServerFunction.Net4GDualSim.Value();
+            self.supportNet4GSignalLevel = systemFunction.mNetServerFunction.Net4GSignalLevel.ToBool();
         }
         
         if (self.callBack) {

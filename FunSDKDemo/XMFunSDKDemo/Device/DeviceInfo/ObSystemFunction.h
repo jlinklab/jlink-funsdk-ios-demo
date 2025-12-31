@@ -78,4 +78,7 @@
 @property (nonatomic, assign) int MultiChnSplitWindows;      //多目多码流设备（设备有多个摄像头，并且视频码流也有多个。
 @property (nonatomic, assign) int iMusicPlay; //是否支持babymo  音乐播放
 
+@property (nonatomic,assign) BOOL supportPTZDirectionControl;   //是否支持云台能力
+
+@property (nonatomic,assign) BOOL supportNet4GDualSim;   //4G设备支持双卡
 @end

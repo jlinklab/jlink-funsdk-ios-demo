@@ -47,4 +47,8 @@ typedef NS_ENUM(NSInteger,DevicePasswordErrorType) {
 +(BOOL)isEmoji:(NSString *)string;
 //检测密码格式
 +(BOOL)deviceIsValidatePassword:(NSString *)password;
+// MARK: 将 NSString 转换为 char*，需要调用方释放内存
++ (char *)convertoOCStringToCharArrayUseMalloc:(NSString *)str;
+// MARK: 将 NSDictionary 转换为 char*，需要调用方释放内存
++ (char *)convertDictionaryToCharArrayUseMalloc:(NSDictionary *)dic;
 @end

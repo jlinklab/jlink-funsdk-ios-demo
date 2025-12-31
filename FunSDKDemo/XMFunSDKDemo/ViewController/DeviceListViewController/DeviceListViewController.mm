@@ -15,6 +15,7 @@
 #import "ShareToMeVC.h"
 #import "DoorBellModel.h"
 #import "ShadowServicesViewController.h"
+#import "RetrievePasswordVC.h"
 
 @interface DeviceListViewController ()<UITableViewDelegate,UITableViewDataSource,DeviceManagerDelegate>
 {
@@ -371,12 +372,29 @@
         
         //修改设备名称和设备密码
         [[DeviceManager getInstance] changeDevicePsw:devObject.deviceMac loginName:devObject.loginName password:content];
+        //
+        [SVProgressHUD show];
+        [[DeviceManager getInstance] getDeviceChannel:devObject.deviceMac];
+        
+    }else if (index == 2){
+        RetrievePasswordVC *vc = [[RetrievePasswordVC alloc] init];
+        vc.devID = devObject.deviceMac;
+        WeakSelf(weakSelf);
+        vc.CancelRetrievePasswordAction = ^{
+
+        };
+
+        UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:vc];
+        nav.modalPresentationStyle = UIModalPresentationFullScreen;
+        [[VCManager getCurrentVC] presentViewController:nav animated:YES completion:nil];
+
     }
 }
 
 #pragma mark 获取设备通道结果
 static NSString * devObjectMac = @"";
 - (void)getDeviceChannel:(NSString *)sId result:(int)result {
+    [SVProgressHUD dismiss];
     //部分低功耗设备获取通道会返回不支持，需要排除在外
     if (result <= 0 && result != -400009) {
         

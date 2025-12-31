@@ -45,6 +45,8 @@
 #define APPKEY ""    //APP唯一标识
 #define APPSECRET ""   //内容保护参数
 #define MOVECARD  0    //内容保护参数
+
+
 typedef enum DisplayViewStatus
 {
     DisplayViewStatusStop,

@@ -10,9 +10,13 @@
 #import "NSString+Utils.h"
 #import "UIView+Layout.h"
 #import <FunSDK/FunSDK.h>
+#import "DeviceRetrievePasswordManager.h"
+#import "RetrievePasswordVC.h"
 
 @interface DeviceLoginTipsManager () <UITextFieldDelegate>
 
+//找回密码管理器
+@property (nonatomic,strong) DeviceRetrievePasswordManager *retrievePasswordManager;
 //MARK: 等待展示的提示
 @property (nonatomic,strong) NSMutableArray *dataSourceWaitForShow;
 //MARK: 是否正在展示
@@ -29,6 +33,24 @@
     });
     
     return loginTipsManager;
+}
+
+//MARK: 尝试检测是否支持找回密码能力
+- (void)tryCheckRetrievePasswordAbility:(NSString *)devID complete:(void(^)(void))complete{
+    DeviceObject *dev = [[DeviceControl getInstance]GetDeviceObjectBySN:devID];
+    if (![dev getDeviceTypeLowPowerConsumption]) {
+        //非低功耗设备 在线 去获取密码找回能力
+        [self.retrievePasswordManager requestRetrievePasswordAbility:devID completed:^(NSString * _Nonnull deviceID, BOOL support, int questionAbility, int QRCodeAbility,int SetResetUser) {
+            DeviceObject *device = [[DeviceControl getInstance]GetDeviceObjectBySN:devID];
+            device.iSupportRetrievePassword = support ? 1 : 0;
+            device.iSupportQuestion = questionAbility;
+            device.iSupportVerifyQRCode = QRCodeAbility;
+            device.iSupportSetResetUser = SetResetUser;
+            if(complete){
+                complete();
+            }
+        }];
+    }
 }
 
 //MARK: 加入需要提示的错误信息
@@ -103,22 +125,35 @@
             }
             weakSelf.showing = NO;
         }];
-        
-        UIAlertAction *actionFindPwd = [UIAlertAction actionWithTitle:TS("reset_dev_pwd") style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
-            [weakSelf.dataSourceWaitForShow removeObjectAtIndex:0];
-            if (weakSelf.TipsManagerClickFindPwdAction) {
-                weakSelf.TipsManagerClickFindPwdAction();
-            }
-            weakSelf.showing = NO;
-        }];
+
         //[actionOK setValue:ThemeColor forKey:@"titleTextColor"];
         
         [alertVC addAction:actionCancel];
         [alertVC addAction:actionOK];
         
-        BOOL changePwd = [[arrayInfo objectAtIndex:3] boolValue];
-        if (type == TIPS_PWD_ERROR && changePwd) {
-            [alertVC addAction:actionFindPwd];
+        //判断是否需要显示找回密码 密码错误 分享的设备 需要支持密码修改权限才显示
+        if (type == TIPS_PWD_ERROR && devObject.iSupportRetrievePassword == 1 ) {
+            BOOL need = YES;
+            //如果只支持admin用户密码找回 判断本地用户名
+            if (devObject.iSupportSetResetUser == 0) {
+                char szUser[128] = {0};
+                FUN_DevGetLocalUserName(devID.UTF8String, szUser);
+                if (![OCSTR(szUser) isEqualToString:@"admin"]) {
+                    need = NO;
+                }
+            }
+            
+            if (need) {
+                ////重置设备密码
+                UIAlertAction *actionFindPwd = [UIAlertAction actionWithTitle:TS("TR_Reset_Password") style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+                    [weakSelf.dataSourceWaitForShow removeObjectAtIndex:0];
+                    if (weakSelf.TipsManagerClickFindPwdAction) {
+                        weakSelf.TipsManagerClickFindPwdAction();
+                    }
+                    weakSelf.showing = NO;
+                }];
+                [alertVC addAction:actionFindPwd];
+            }
         }
         
         //用户名输入框
@@ -220,5 +255,14 @@
     
     return _btnSecurityPassword;
 }
+
+- (DeviceRetrievePasswordManager *)retrievePasswordManager{
+    if (!_retrievePasswordManager) {
+        _retrievePasswordManager = [[DeviceRetrievePasswordManager alloc] init];
+    }
+    
+    return _retrievePasswordManager;
+}
+
 
 @end
