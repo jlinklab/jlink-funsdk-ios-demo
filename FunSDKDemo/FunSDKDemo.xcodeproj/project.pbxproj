@@ -552,7 +552,11 @@
 		908679D32DE9938800A6984A /* LogUploadManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 908679D02DE9938800A6984A /* LogUploadManager.mm */; };
 		908679D62DE9952100A6984A /* NSData+Archive.m in Sources */ = {isa = PBXBuildFile; fileRef = 908679D52DE9952100A6984A /* NSData+Archive.m */; };
 		908679D92DE99DBA00A6984A /* CZUnReadMsgService.mm in Sources */ = {isa = PBXBuildFile; fileRef = 908679D82DE99DBA00A6984A /* CZUnReadMsgService.mm */; };
+		9099B0A42F27366600E7111F /* JFAreaInfoManger.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9099B0A32F27366600E7111F /* JFAreaInfoManger.mm */; };
+		9099B0A82F27503100E7111F /* JFNetPubCfgDomainTransctionManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 9099B0A62F27503100E7111F /* JFNetPubCfgDomainTransctionManager.m */; };
+		9099B0B02F2751F100E7111F /* NetWorkNetPubCfgDomainManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9099B0AE2F2751F100E7111F /* NetWorkNetPubCfgDomainManager.mm */; };
 		90CF3F492EB20CCC002DED27 /* RetrievePasswordCodeVC.mm in Sources */ = {isa = PBXBuildFile; fileRef = 90CF3F482EB20CCC002DED27 /* RetrievePasswordCodeVC.mm */; };
+		90F8679C2F2C5146007AB71A /* JFService.m in Sources */ = {isa = PBXBuildFile; fileRef = 90F8679B2F2C5146007AB71A /* JFService.m */; };
 		9616EE17225342530024C803 /* AlarmPIRConfig.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9616EE16225342530024C803 /* AlarmPIRConfig.mm */; };
 		9616EE212254539E0024C803 /* AlarmPICViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9616EE202254539E0024C803 /* AlarmPICViewController.mm */; };
 		964B89061D766A82003FA9AD /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8218057B199D957A0080D4C0 /* ImageIO.framework */; };
@@ -2047,8 +2051,16 @@
 		908679D52DE9952100A6984A /* NSData+Archive.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSData+Archive.m"; sourceTree = "<group>"; };
 		908679D72DE99DBA00A6984A /* CZUnReadMsgService.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CZUnReadMsgService.h; sourceTree = "<group>"; };
 		908679D82DE99DBA00A6984A /* CZUnReadMsgService.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = CZUnReadMsgService.mm; sourceTree = "<group>"; };
+		9099B0A02F27358600E7111F /* JFAreaInfoManger.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JFAreaInfoManger.h; sourceTree = "<group>"; };
+		9099B0A32F27366600E7111F /* JFAreaInfoManger.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = JFAreaInfoManger.mm; sourceTree = "<group>"; };
+		9099B0A52F27503100E7111F /* JFNetPubCfgDomainTransctionManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JFNetPubCfgDomainTransctionManager.h; sourceTree = "<group>"; };
+		9099B0A62F27503100E7111F /* JFNetPubCfgDomainTransctionManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JFNetPubCfgDomainTransctionManager.m; sourceTree = "<group>"; };
+		9099B0AD2F2751F100E7111F /* NetWorkNetPubCfgDomainManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NetWorkNetPubCfgDomainManager.h; sourceTree = "<group>"; };
+		9099B0AE2F2751F100E7111F /* NetWorkNetPubCfgDomainManager.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = NetWorkNetPubCfgDomainManager.mm; sourceTree = "<group>"; };
 		90CF3F472EB20CCC002DED27 /* RetrievePasswordCodeVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RetrievePasswordCodeVC.h; sourceTree = "<group>"; };
 		90CF3F482EB20CCC002DED27 /* RetrievePasswordCodeVC.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = RetrievePasswordCodeVC.mm; sourceTree = "<group>"; };
+		90F8679A2F2C5146007AB71A /* JFService.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JFService.h; sourceTree = "<group>"; };
+		90F8679B2F2C5146007AB71A /* JFService.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JFService.m; sourceTree = "<group>"; };
 		9616EE15225342530024C803 /* AlarmPIRConfig.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AlarmPIRConfig.h; sourceTree = "<group>"; };
 		9616EE16225342530024C803 /* AlarmPIRConfig.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = AlarmPIRConfig.mm; sourceTree = "<group>"; };
 		9616EE192253429A0024C803 /* Alarm_PIR.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Alarm_PIR.h; sourceTree = "<group>"; };
@@ -3039,6 +3051,8 @@
 			children = (
 				1F7241CC2328F264002A6EDA /* NetWorkCfgManager.h */,
 				1F7241CB2328F264002A6EDA /* NetWorkCfgManager.mm */,
+				90F8679A2F2C5146007AB71A /* JFService.h */,
+				90F8679B2F2C5146007AB71A /* JFService.m */,
 			);
 			path = NetWorkCfgManager;
 			sourceTree = "<group>";
@@ -5348,6 +5362,33 @@
 			path = API;
 			sourceTree = "<group>";
 		};
+		9099B09D2F27356800E7111F /* New Group */ = {
+			isa = PBXGroup;
+			children = (
+				9099B0A02F27358600E7111F /* JFAreaInfoManger.h */,
+				9099B0A32F27366600E7111F /* JFAreaInfoManger.mm */,
+			);
+			path = "New Group";
+			sourceTree = "<group>";
+		};
+		9099B0A72F27503100E7111F /* JFNetPubCfgDomainTransctionManager */ = {
+			isa = PBXGroup;
+			children = (
+				9099B0A52F27503100E7111F /* JFNetPubCfgDomainTransctionManager.h */,
+				9099B0A62F27503100E7111F /* JFNetPubCfgDomainTransctionManager.m */,
+			);
+			path = JFNetPubCfgDomainTransctionManager;
+			sourceTree = "<group>";
+		};
+		9099B0AF2F2751F100E7111F /* JFDNSManager */ = {
+			isa = PBXGroup;
+			children = (
+				9099B0AD2F2751F100E7111F /* NetWorkNetPubCfgDomainManager.h */,
+				9099B0AE2F2751F100E7111F /* NetWorkNetPubCfgDomainManager.mm */,
+			);
+			path = JFDNSManager;
+			sourceTree = "<group>";
+		};
 		9120E233ACDD8E94020FEA59 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
@@ -5601,6 +5642,7 @@
 		96C6B27921BB6867000B32E7 /* Common */ = {
 			isa = PBXGroup;
 			children = (
+				9099B09D2F27356800E7111F /* New Group */,
 				906554CB2E3B402700275DA0 /* Share */,
 				22DDAA102C4F4E53005F702E /* DataSafeService */,
 				22FE68CB2B999EE5003EC7A3 /* Phone */,
@@ -5760,6 +5802,8 @@
 		96C6B2B021BB6867000B32E7 /* DeviceConfigManager */ = {
 			isa = PBXGroup;
 			children = (
+				9099B0AF2F2751F100E7111F /* JFDNSManager */,
+				9099B0A72F27503100E7111F /* JFNetPubCfgDomainTransctionManager */,
 				903DCFC22EACB2D800570085 /* DeviceRetrievePasswordManager */,
 				1FFE25082DE1F29E000F6476 /* MultiChnSplitWindowsManager */,
 				1F04AB802CC24C6D007E143D /* PIDManager */,
@@ -7294,7 +7338,7 @@
 				ORGANIZATIONNAME = "___FULLUSERNAME___";
 				TargetAttributes = {
 					964B87C31D766A82003FA9AD = {
-						DevelopmentTeam = R6S652TPCM;
+						DevelopmentTeam = 273JDFD2Q8;
 						LastSwiftMigration = 1430;
 						ProvisioningStyle = Manual;
 						SystemCapabilities = {
@@ -7660,6 +7704,7 @@
 				22007D722C8EF54A0095D889 /* MultiLanguageManager.mm in Sources */,
 				1FF6ABF02A3207620012A0CE /* ZXCode128Writer.m in Sources */,
 				1FFE251D2DE83B75000F6476 /* DevMultilePlayCloudVideoVC.mm in Sources */,
+				90F8679C2F2C5146007AB71A /* JFService.m in Sources */,
 				1F9DE9242C917A4100C9D065 /* JFCameraDayLightModesManager.mm in Sources */,
 				1F1DBCCC2330663F0025C27A /* ForceShutDownManager.mm in Sources */,
 				1FF6ABB42A3207620012A0CE /* ZXDataMatrixEncoderContext.m in Sources */,
@@ -7758,6 +7803,7 @@
 				1FF6AB762A3207620012A0CE /* ZXQRCodeErrorCorrectionLevel.m in Sources */,
 				295F184E25382CEA004F1D2F /* DeviceChannelView.m in Sources */,
 				1FF6AC152A3207620012A0CE /* ZXSMTPResultParser.m in Sources */,
+				9099B0A82F27503100E7111F /* JFNetPubCfgDomainTransctionManager.m in Sources */,
 				1FF6AB4A2A3207620012A0CE /* ZXBinarizer.m in Sources */,
 				1FF6AB8D2A3207620012A0CE /* ZXDecoderResult.m in Sources */,
 				96C6B57D21BB6869000B32E7 /* ConfigControllerBase.mm in Sources */,
@@ -7880,6 +7926,7 @@
 				96C6B5A621BB6869000B32E7 /* PictureDownloadViewController.mm in Sources */,
 				96C6B59021BB6869000B32E7 /* UserInfoView.m in Sources */,
 				6C21E52F224DE4D000F2F4EA /* XMWallSwitchView.m in Sources */,
+				9099B0B02F2751F100E7111F /* NetWorkNetPubCfgDomainManager.mm in Sources */,
 				1F9DE8E92C91359100C9D065 /* JFAOVSmartSecurityVC.mm in Sources */,
 				1FC0F14423A0DBC40076F742 /* HumanDetectionForIPCViewController.mm in Sources */,
 				96DC95B9226EB1CB008FBF6B /* DoorNotificationViewController.mm in Sources */,
@@ -7923,6 +7970,7 @@
 				1F9DE8FD2C9135C300C9D065 /* JFDeviceLogInfoManager.mm in Sources */,
 				1FC0F15123A0DBC40076F742 /* UnexpansionTableViewCell.m in Sources */,
 				1FF6AC2A2A3208100012A0CE /* UIImage+Ex.m in Sources */,
+				9099B0A42F27366600E7111F /* JFAreaInfoManger.mm in Sources */,
 				96C6B5AA21BB6869000B32E7 /* ByTimeViewController.mm in Sources */,
 				96C6B57121BB6869000B32E7 /* MediaplayerControl.mm in Sources */,
 				1F7192332ABD951A008E3414 /* MQTTViewController.mm in Sources */,
@@ -8465,11 +8513,11 @@
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1;
+				CURRENT_PROJECT_VERSION = 2.1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = R6S652TPCM;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 273JDFD2Q8;
 				ENABLE_BITCODE = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = NO;
@@ -8508,7 +8556,7 @@
 					"$(PROJECT_DIR)/XMFunSDKDemo/Supporting/Libraries/鱼眼库",
 					"$(PROJECT_DIR)/XMFunSDKDemo/Supporting/Libraries",
 				);
-				MARKETING_VERSION = 1.4.8;
+				MARKETING_VERSION = 1.4.9;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
 				OTHER_CPLUSPLUSFLAGS = "$(OTHER_CFLAGS)";
@@ -8521,7 +8569,7 @@
 				PRODUCT_NAME = FunSDKDemo;
 				PROVISIONING_PROFILE = "584edf9c-a7bb-452c-9210-d75a6c0aa429";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = CYPush_public;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = iCSee_Dev_Provisioning_Profile;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -8556,7 +8604,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 1.1;
+				CURRENT_PROJECT_VERSION = 2.1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = "";
@@ -8595,7 +8643,7 @@
 					"$(PROJECT_DIR)/XMFunSDKDemo/Supporting/Libraries/鱼眼库",
 					"$(PROJECT_DIR)/XMFunSDKDemo/Supporting/Libraries",
 				);
-				MARKETING_VERSION = 1.4.8;
+				MARKETING_VERSION = 1.4.9;
 				ONLY_ACTIVE_ARCH = NO;
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
 				OTHER_CPLUSPLUSFLAGS = "$(OTHER_CFLAGS)";

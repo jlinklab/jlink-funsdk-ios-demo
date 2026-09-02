@@ -51,4 +51,6 @@ typedef NS_ENUM(NSInteger,DevicePasswordErrorType) {
 + (char *)convertoOCStringToCharArrayUseMalloc:(NSString *)str;
 // MARK: 将 NSDictionary 转换为 char*，需要调用方释放内存
 + (char *)convertDictionaryToCharArrayUseMalloc:(NSDictionary *)dic;
+/// AES加密
+- (NSString *)AES128EncryptKey:(NSString *)key;
 @end

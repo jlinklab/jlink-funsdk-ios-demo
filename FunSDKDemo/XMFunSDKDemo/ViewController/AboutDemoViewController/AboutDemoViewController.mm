@@ -54,15 +54,41 @@
     if ([title isEqualToString:TS("Encrypted transmission")]) {
         [cell addSubview:self.encryptSwitch];
     }
+    if ([title isEqualToString:TS("TR_SDKLOG")]) {
+        cell.selectionStyle = UITableViewCellSelectionStyleDefault;
+        cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+    }
     return cell;
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    NSString *title = itemArray[indexPath.row];
+    if ([title isEqualToString:TS("TR_SDKLOG")]) {
+        //日志导出
+        NSString *logPath = [NSString GetDocumentPathWith:@"FunSDKLog.txt"];
+        NSURL *shareURL = [NSURL fileURLWithPath:logPath];
+        NSArray *shareArray = @[shareURL];
+        
+        UIActivityViewController *activityViewController = [[UIActivityViewController alloc] initWithActivityItems:shareArray applicationActivities:nil];
+        
+        // Exclude some activity types from the list (optional)
+        activityViewController.excludedActivityTypes = @[UIActivityTypeAssignToContact, UIActivityTypeSaveToCameraRoll, UIActivityTypeAddToReadingList];
+        
+        // Present the view controller
+        if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad) {
+            // Configure for iPad
+            activityViewController.popoverPresentationController.sourceView = self.view;
+            activityViewController.popoverPresentationController.sourceRect = CGRectMake(self.view.bounds.size.width / 2.0, self.view.bounds.size.height / 4.0, 1.0, 1.0);
+        }
+        
+        [self presentViewController:activityViewController animated:YES completion:nil];
+    }
 }
 
 - (void)initDataSource {
     itemArray = [[NSMutableArray alloc] initWithCapacity:0];
     [itemArray addObject:TS("Encrypted transmission")];
+    [itemArray addObject:TS("TR_SDKLOG")];
 }
 
 - (void)configSubView {

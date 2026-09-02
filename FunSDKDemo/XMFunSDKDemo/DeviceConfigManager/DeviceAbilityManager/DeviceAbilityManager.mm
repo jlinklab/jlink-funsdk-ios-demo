@@ -68,6 +68,10 @@
 
             self.supportNet4GDualSim = systemFunction.mNetServerFunction.Net4GDualSim.Value();
             self.supportNet4GSignalLevel = systemFunction.mNetServerFunction.Net4GSignalLevel.ToBool();
+            self.supportSetAdditionalDNS = systemFunction.mOtherFunction.SetAdditionalDNS.ToBool();
+            self.SupportScaleTwoLens = systemFunction.mOtherFunction.SupportScaleTwoLens.ToBool();
+            self.SupportScaleThreeLens = systemFunction.mOtherFunction.SupportScaleThreeLens.ToBool();
+            
         }
         
         if (self.callBack) {

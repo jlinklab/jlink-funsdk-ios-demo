@@ -27,19 +27,30 @@
     return self;
 }
 
-#pragma mark 请求服务器端云存储能力集
+#pragma mark 请求服务器端云存储能力集，支持批量获取
+#pragma mark Batch Retrieval of Device Cloud Service Capabilities
 -(void)getCloudAbilityServer{
-    //新接口
+    
     ChannelObject *channel = [[DeviceControl getInstance] getSelectChannel];
+    
+    //这里可以传递多个序列号，批量请求多台设备的云服务能力
+    //This can pass multiple deviceMac for batch requests.
+    NSArray *list = @[channel.deviceMac];
+    
+    NSMutableArray *devList = [NSMutableArray arrayWithCapacity:0];
+    
+    for (NSString *sn in list) {
+        NSDictionary *dic = @{@"sn":sn,@"tp":@0};
+        [devList addObject:dic];
+    }
     NSArray *caps = @[@"xmc.service"];
-    NSDictionary *jsonDic = @{@"hw":@"",@"sw":@"",@"tp":@0,@"sn":channel.deviceMac,@"caps":caps,@"ver":@2};
+    NSDictionary *jsonDic = @{@"appType":[[[NSBundle mainBundle] infoDictionary] objectForKey:@"CFBundleIdentifier"],@"snList":devList,@"caps":caps,@"ver":@2};
     
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:jsonDic options:NSJSONWritingPrettyPrinted error:nil];
     NSString *pCfgBufString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
-    
-    Fun_SysGetDevCapabilitySet(self.msgHandle, [pCfgBufString UTF8String], 0);
-    
+    Fun_SysBatchGetDevCapabilitySet(self.msgHandle, [pCfgBufString UTF8String], 0);
 }
+
 
 - (void)getOEMInfo{
     ChannelObject *channel = [[DeviceControl getInstance] getSelectChannel];
@@ -150,6 +161,7 @@
 }
 
 
+#pragma mark  - SDK接口回调  Request callback
 //  "xmc.css.pic.support"  云服务图片支持
 //  "xmc.css.pic.enable"   云服务图片开通
 //  "xmc.css.vid.support"  云服务录像支持
@@ -160,7 +172,9 @@
     MsgContent *msg = (MsgContent *)nAddr;
     
     switch (msg->id) {
-        case EMSG_SYS_GET_DEV_CAPABILITY_SET: {
+        case EMSG_SYS_GET_DEV_CAPABILITY_SET:
+        case EMSG_SYS_BATCH_GET_DEV_CAPABILITY_SET:
+        {
             if (msg->param1 < 0) {
                 if (msg->seq == 0) {
                     dataSource.cloudState = CloudState_UnSupport;
@@ -175,7 +189,24 @@
                 
                 NSData *data = [content dataUsingEncoding:NSUTF8StringEncoding];
                 NSDictionary *tempDictQueryDiamond = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
-                NSDictionary *tempDictCaps = [tempDictQueryDiamond objectForKey:@"caps"];
+                
+                NSDictionary *tempDictCaps;
+                if ([[tempDictQueryDiamond allKeys] containsObject:@"capsList"]) {
+                    NSArray *capsList = [tempDictQueryDiamond objectForKey:@"capsList"];
+                    if (!capsList || ![capsList isKindOfClass:[NSArray class]]) {
+                        //dataformat error
+                        return;
+                    }
+                    for (int i = 0; i < capsList.count; i++) {
+                        NSDictionary *dicCaps = [capsList objectAtIndex:i];
+                        if (dicCaps && [dicCaps isKindOfClass:[NSDictionary class]]) {
+                            NSString *devID = [dicCaps objectForKey:@"sn"];
+                            tempDictCaps = [dicCaps objectForKey:@"caps"];
+                        }
+                    }
+                }else{
+                    tempDictCaps = [tempDictQueryDiamond objectForKey:@"caps"];
+                }
                 
                 //录像和图片支持情况
                 if ([tempDictCaps objectForKey:@"xmc.css.pic.support"] || [tempDictCaps objectForKey:@"xmc.css.vid.support"]) {

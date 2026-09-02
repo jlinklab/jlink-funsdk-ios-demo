@@ -172,7 +172,7 @@
     return _MultilePlayBtn;
 }
 
-//APP 多目预览
+//APP 变倍效果
 -(UIButton *)APPZoomScreenBtn{
     if (!_APPZoomScreenBtn) {
         _APPZoomScreenBtn = [[UIButton alloc] initWithFrame:CGRectMake(0, 0, 60, 50)];
@@ -187,6 +187,8 @@
     }
     return _APPZoomScreenBtn;
 }
+
+
 
 //APP baby 音乐播放器
 -(UIButton *)btnMusicPlay{

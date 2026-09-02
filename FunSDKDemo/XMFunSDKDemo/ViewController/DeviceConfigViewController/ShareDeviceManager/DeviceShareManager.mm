@@ -10,7 +10,8 @@
 #import "ShareModel.h"
 #import <CommonCrypto/CommonDigest.h>
 #import <FunSDK/FunSDK2.h>
-
+#import "JFService.h"
+#import "NSDictionary+Extension.h"
 @interface DeviceShareManager ()
 
 @property (nonatomic,assign) long long requestCount;
@@ -43,7 +44,7 @@
     NSString *encryptStr = [self getMD5EncryptSignatureTimeMills:timeMillis];
     NSString *requestStr;
   
-    requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/mdshareadd/v1/%@/%@.rs",timeMillis,encryptStr];
+    requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/mdshareadd/v3/%@/%@.rs",timeMillis,encryptStr];
     NSURL *url = [NSURL URLWithString:requestStr];
     //3.创建可变的请求对象
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
@@ -68,7 +69,12 @@
     NSString *devInfo = [self convertToJsonData:@{@"devInfo":info}];
   
     NSString * bodyString = [NSString stringWithFormat:@"uname=%@&upass=%@&shareUuid=%@&acceptId=%@&powers=%@&permissions=%@",self.uName,self.uPassword,dev.deviceMac,[self xmURLEncodedString:userID],[self xmURLEncodedString:devInfo],[self xmURLEncodedString:permissions]];
-    request.HTTPBody = [bodyString dataUsingEncoding:NSUTF8StringEncoding];
+    NSString *secretKey = [JFService secretKeyWithAppSecret:@(APPSECRET) timeMillis:timeMillis];;
+    NSString *aesBody = [bodyString AES128EncryptKey:secretKey];
+    if (aesBody && [aesBody length] > 0) {
+        NSData *aesData = [aesBody dataUsingEncoding:NSUTF8StringEncoding];
+        [request setHTTPBody:aesData];
+    }
     [request setValue:@"application/x-www-form-urlencoded" forHTTPHeaderField:@"Content-Type"];
     [request setValue:[NSString stringWithUTF8String:APPUUID] forHTTPHeaderField:@"uuid"];
     [request setValue:[NSString stringWithUTF8String:APPKEY] forHTTPHeaderField:@"appKey"];
@@ -76,32 +82,25 @@
     NSURLSessionDataTask *dataTask = [session dataTaskWithRequest:request completionHandler:^(NSData * _Nullable data, NSURLResponse * _Nullable response, NSError * _Nullable error) {
         dispatch_async(dispatch_get_main_queue(), ^{
             //8.解析数据
-            if (data == nil) {
-                if (completion) {
-                    completion(-1);
+            if (!error) {
+                NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+                str = [JFService decodeAesWithString:str secretKey:secretKey];
+                if (str.length > 0) {
+                    NSError *error;
+                    NSDictionary *jsonDic = [NSJSONSerialization JSONObjectWithData:[str dataUsingEncoding:NSUTF8StringEncoding] options:NSJSONReadingMutableLeaves error:&error];
+                    if (!error && jsonDic) {
+                        NSInteger resultCode = [[jsonDic objectForKey:@"code"] integerValue];
+                        if(resultCode == 2000){
+                            if (completion) {
+                                completion(1);
+                            }
+                            return;
+                        }
+                    }
                 }
-                return ;
             }
-            
-            NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-            str = [str stringByReplacingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-            NSData *transformData = [str dataUsingEncoding:NSUTF8StringEncoding];
-            NSDictionary *dict = [NSJSONSerialization JSONObjectWithData:transformData options:kNilOptions error:nil];
-            if (dict == nil) {
-                if (completion) {
-                    completion(-1);
-                }
-                return;
-            }
-            NSString *result = [[dict objectForKey:@"msg"] lowercaseString];
-            if ([result isEqualToString:@"success"]) {
-                if (completion) {
-                    completion(1);
-                }
-            }else{
-                if (completion) {
-                    completion(-1);
-                }
+            if (completion) {
+                completion(-1);
             }
         });
     }];
@@ -119,7 +118,7 @@
     //2.根据会话对象创建task
     NSString *timeMillis = [self getRequestTimeMillis];
     NSString *encryptStr = [self getMD5EncryptSignatureTimeMills:timeMillis];
-    NSString *requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/usersearch/v1/%@/%@.rs",timeMillis,encryptStr];
+    NSString *requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/usersearch/v3/%@/%@.rs",timeMillis,encryptStr];
     
     NSURL *url = [NSURL URLWithString:requestStr];
     //3.创建可变的请求对象
@@ -129,7 +128,13 @@
     //5.设置请求体
     
     NSString * bodyString = [NSString stringWithFormat:@"uname=%@&upass=%@&search=%@",self.uName,self.uPassword,[self xmURLEncodedString:userName]];
-    request.HTTPBody = [bodyString dataUsingEncoding:NSUTF8StringEncoding];
+    
+    NSString *secretKey = [JFService secretKeyWithAppSecret:@(APPSECRET) timeMillis:timeMillis];;
+    NSString *aesBody = [bodyString AES128EncryptKey:secretKey];
+    if (aesBody && [aesBody length] > 0) {
+        NSData *aesData = [aesBody dataUsingEncoding:NSUTF8StringEncoding];
+        [request setHTTPBody:aesData];
+    }
     [request setValue:@"application/x-www-form-urlencoded" forHTTPHeaderField:@"Content-Type"];
     [request setValue:[NSString stringWithUTF8String:APPUUID] forHTTPHeaderField:@"uuid"];
     [request setValue:[NSString stringWithUTF8String:APPKEY] forHTTPHeaderField:@"appKey"];
@@ -137,35 +142,28 @@
     NSURLSessionDataTask *dataTask = [session dataTaskWithRequest:request completionHandler:^(NSData * _Nullable data, NSURLResponse * _Nullable response, NSError * _Nullable error) {
         dispatch_async(dispatch_get_main_queue(), ^{
             //8.解析数据
-            if (data == nil) {
-                if (self.deviceShareSearchUserCallBack) {
-                    self.deviceShareSearchUserCallBack(-1, [NSArray array]);
+            if (!error) {
+                NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+                str = [JFService decodeAesWithString:str secretKey:secretKey];
+                if (str.length > 0) {
+                    NSError *error;
+                    NSDictionary *jsonDic = [NSJSONSerialization JSONObjectWithData:[str dataUsingEncoding:NSUTF8StringEncoding] options:NSJSONReadingMutableLeaves error:&error];
+                    if (!error && jsonDic) {
+                        NSInteger resultCode = [[jsonDic objectForKey:@"code"] integerValue];
+                        if(resultCode == 2000){
+                            //获取成功
+                            NSArray *array = [jsonDic objectForKey:@"data"];
+                            //回调给上层最终结果
+                            if (self.deviceShareSearchUserCallBack) {
+                                self.deviceShareSearchUserCallBack(-1, array);
+                            }
+                            return;
+                        }
+                    }
                 }
-                return ;
             }
-            
-            NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-            str = [str stringByReplacingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-            NSData *transformData = [str dataUsingEncoding:NSUTF8StringEncoding];
-            NSDictionary *dict = [NSJSONSerialization JSONObjectWithData:transformData options:kNilOptions error:nil];
-            if (dict == nil) {
-                if (self.deviceShareSearchUserCallBack) {
-                    self.deviceShareSearchUserCallBack(-1, [NSArray array]);
-                }
-                return;
-            }
-            NSString *result = [[dict objectForKey:@"msg"] lowercaseString];
-            if ([result isEqualToString:@"success"]) {
-                //获取成功
-                NSArray *array = [dict objectForKey:@"data"];
-                //回调给上层最终结果
-                if (self.deviceShareSearchUserCallBack) {
-                    self.deviceShareSearchUserCallBack(-1, array);
-                }
-            }else{
-                if (self.deviceShareSearchUserCallBack) {
-                    self.deviceShareSearchUserCallBack(-1, [NSArray array]);
-                }
+            if (self.deviceShareSearchUserCallBack) {
+                self.deviceShareSearchUserCallBack(-1, [NSArray array]);
             }
         });
     }];
@@ -181,14 +179,19 @@
     //2.根据会话对象创建task
     NSString *timeMillis = [self getRequestTimeMillis];
     NSString *encryptStr = [self getMD5EncryptSignatureTimeMills:timeMillis];
-    NSString *requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/mdsharesetpermission/v1/%@/%@.rs",timeMillis,encryptStr];
+    NSString *requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/mdsharesetpermission/v3/%@/%@.rs",timeMillis,encryptStr];
     NSURL *url = [NSURL URLWithString:requestStr];
     //3.创建可变的请求对象
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
     //4.修改请求方法为POST
     request.HTTPMethod = @"POST";
     NSString * bodyString = [NSString stringWithFormat:@"uname=%@&upass=%@&shareId=%@&permissions=%@",self.uName,self.uPassword,sharedID,[self xmURLEncodedString:permission]];
-    request.HTTPBody = [bodyString dataUsingEncoding:NSUTF8StringEncoding];
+    NSString *secretKey = [JFService secretKeyWithAppSecret:@(APPSECRET) timeMillis:timeMillis];;
+    NSString *aesBody = [bodyString AES128EncryptKey:secretKey];
+    if (aesBody && [aesBody length] > 0) {
+        NSData *aesData = [aesBody dataUsingEncoding:NSUTF8StringEncoding];
+        [request setHTTPBody:aesData];
+    }
     [request setValue:@"application/x-www-form-urlencoded" forHTTPHeaderField:@"Content-Type"];
     [request setValue:[NSString stringWithUTF8String:APPUUID] forHTTPHeaderField:@"uuid"];
     [request setValue:[NSString stringWithUTF8String:APPKEY] forHTTPHeaderField:@"appKey"];
@@ -196,32 +199,25 @@
     NSURLSessionDataTask *dataTask = [session dataTaskWithRequest:request completionHandler:^(NSData * _Nullable data, NSURLResponse * _Nullable response, NSError * _Nullable error) {
         dispatch_async(dispatch_get_main_queue(), ^{
             //8.解析数据
-            if (data == nil) {
-                if (completion) {
-                    completion(-1);
+            if (!error) {
+                NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+                str = [JFService decodeAesWithString:str secretKey:secretKey];
+                if (str.length > 0) {
+                    NSError *error;
+                    NSDictionary *jsonDic = [NSJSONSerialization JSONObjectWithData:[str dataUsingEncoding:NSUTF8StringEncoding] options:NSJSONReadingMutableLeaves error:&error];
+                    if (!error && jsonDic) {
+                        NSInteger resultCode = [[jsonDic objectForKey:@"code"] integerValue];
+                        if(resultCode == 2000){
+                            if (completion) {
+                                completion(1);
+                            }
+                            return;
+                        }
+                    }
                 }
-                return ;
             }
-            
-            NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-            str = [str stringByReplacingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-            NSData *transformData = [str dataUsingEncoding:NSUTF8StringEncoding];
-            NSDictionary *dict = [NSJSONSerialization JSONObjectWithData:transformData options:kNilOptions error:nil];
-            if (dict == nil) {
-                if (completion) {
-                    completion(-1);
-                }
-                return;
-            }
-            NSString *result = [[dict objectForKey:@"msg"] lowercaseString];
-            if ([result isEqualToString:@"success"]) {
-                if (completion) {
-                    completion(1);
-                }
-            }else{
-                if (completion) {
-                    completion(-1);
-                }
+            if (completion) {
+                completion(-1);
             }
         });
     }];
@@ -239,7 +235,7 @@
     //2.根据会话对象创建task
     NSString *timeMillis = [self getRequestTimeMillis];
     NSString *encryptStr = [self getMD5EncryptSignatureTimeMills:timeMillis];
-    NSString *requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/mdsharedel/v1/%@/%@.rs",timeMillis,encryptStr];
+    NSString *requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/mdsharedel/v3/%@/%@.rs",timeMillis,encryptStr];
 
     NSURL *url = [NSURL URLWithString:requestStr];
     //3.创建可变的请求对象
@@ -249,7 +245,12 @@
     //5.设置请求体
 
     NSString * bodyString = [NSString stringWithFormat:@"uname=%@&upass=%@&devId=%@",self.uName,self.uPassword,shareDeviceID];
-    request.HTTPBody = [bodyString dataUsingEncoding:NSUTF8StringEncoding];
+    NSString *secretKey = [JFService secretKeyWithAppSecret:@(APPSECRET) timeMillis:timeMillis];;
+    NSString *aesBody = [bodyString AES128EncryptKey:secretKey];
+    if (aesBody && [aesBody length] > 0) {
+        NSData *aesData = [aesBody dataUsingEncoding:NSUTF8StringEncoding];
+        [request setHTTPBody:aesData];
+    }
     [request setValue:@"application/x-www-form-urlencoded" forHTTPHeaderField:@"Content-Type"];
     [request setValue:[NSString stringWithUTF8String:APPUUID] forHTTPHeaderField:@"uuid"];
     [request setValue:[NSString stringWithUTF8String:APPKEY] forHTTPHeaderField:@"appKey"];
@@ -257,32 +258,25 @@
     NSURLSessionDataTask *dataTask = [session dataTaskWithRequest:request completionHandler:^(NSData * _Nullable data, NSURLResponse * _Nullable response, NSError * _Nullable error) {
         dispatch_async(dispatch_get_main_queue(), ^{
             //8.解析数据
-            if (data == nil) {
-                if (completion) {
-                    completion(-1);
+            if (!error) {
+                NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+                str = [JFService decodeAesWithString:str secretKey:secretKey];
+                if (str.length > 0) {
+                    NSError *error;
+                    NSDictionary *jsonDic = [NSJSONSerialization JSONObjectWithData:[str dataUsingEncoding:NSUTF8StringEncoding] options:NSJSONReadingMutableLeaves error:&error];
+                    if (!error && jsonDic) {
+                        NSInteger resultCode = [[jsonDic objectForKey:@"code"] integerValue];
+                        if(resultCode == 2000){
+                            if (completion) {
+                                completion(1);
+                            }
+                            return;
+                        }
+                    }
                 }
-                return ;
             }
-            
-            NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-            str = [str stringByReplacingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-            NSData *transformData = [str dataUsingEncoding:NSUTF8StringEncoding];
-            NSDictionary *dict = [NSJSONSerialization JSONObjectWithData:transformData options:kNilOptions error:nil];
-            if (dict == nil) {
-                if (completion) {
-                    completion(-1);
-                }
-                return;
-            }
-            NSString *result = [[dict objectForKey:@"msg"] lowercaseString];
-            if ([result isEqualToString:@"success"]) {
-                if (completion) {
-                    completion(1);
-                }
-            }else{
-                if (completion) {
-                    completion(-1);
-                }
+            if (completion) {
+                completion(-1);
             }
         });
     }];
@@ -298,7 +292,7 @@
     //2.根据会话对象创建task
     NSString *timeMillis = [self getRequestTimeMillis];
     NSString *encryptStr = [self getMD5EncryptSignatureTimeMills:timeMillis];
-    NSString *requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/mdsharemylist/v1/%@/%@.rs",timeMillis,encryptStr];
+    NSString *requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/mdsharemylist/v3/%@/%@.rs",timeMillis,encryptStr];
     NSURL *url = [NSURL URLWithString:requestStr];
     //3.创建可变的请求对象
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
@@ -308,7 +302,12 @@
     //5.设置请求体
 
     NSString * bodyString = [NSString stringWithFormat:@"uname=%@&upass=%@&shareUuid=%@",self.uName,self.uPassword,devID];
-    request.HTTPBody = [bodyString dataUsingEncoding:NSUTF8StringEncoding];
+    NSString *secretKey = [JFService secretKeyWithAppSecret:@(APPSECRET) timeMillis:timeMillis];;
+    NSString *aesBody = [bodyString AES128EncryptKey:secretKey];
+    if (aesBody && [aesBody length] > 0) {
+        NSData *aesData = [aesBody dataUsingEncoding:NSUTF8StringEncoding];
+        [request setHTTPBody:aesData];
+    }
     [request setValue:@"application/x-www-form-urlencoded" forHTTPHeaderField:@"Content-Type"];
     [request setValue:[NSString stringWithUTF8String:APPUUID] forHTTPHeaderField:@"uuid"];
     [request setValue:[NSString stringWithUTF8String:APPKEY] forHTTPHeaderField:@"appKey"];
@@ -316,33 +315,26 @@
     NSURLSessionDataTask *dataTask = [session dataTaskWithRequest:request completionHandler:^(NSData * _Nullable data, NSURLResponse * _Nullable response, NSError * _Nullable error) {
         dispatch_async(dispatch_get_main_queue(), ^{
             //8.解析数据
-            if (data == nil) {
-                if (completion) {
-                    completion(-1,nil);
+            if (!error) {
+                NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+                str = [JFService decodeAesWithString:str secretKey:secretKey];
+                if (str.length > 0) {
+                    NSError *error;
+                    NSDictionary *jsonDic = [NSJSONSerialization JSONObjectWithData:[str dataUsingEncoding:NSUTF8StringEncoding] options:NSJSONReadingMutableLeaves error:&error];
+                    if (!error && jsonDic) {
+                        NSInteger resultCode = [[jsonDic objectForKey:@"code"] integerValue];
+                        if(resultCode == 2000){
+                            NSArray *array = [jsonDic objectForKey:@"data"];
+                            if (completion) {
+                                completion(1,array);
+                            }
+                            return;
+                        }
+                    }
                 }
-                return ;
             }
-            
-            NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-            str = [str stringByReplacingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-            NSData *transformData = [str dataUsingEncoding:NSUTF8StringEncoding];
-            NSDictionary *dict = [NSJSONSerialization JSONObjectWithData:transformData options:kNilOptions error:nil];
-            if (dict == nil) {
-                if (completion) {
-                    completion(-1,nil);
-                }
-                return;
-            }
-            NSString *result = [[dict objectForKey:@"msg"] lowercaseString];
-            if ([result isEqualToString:@"success"]) {
-                NSArray *array = [dict objectForKey:@"data"];
-                if (completion) {
-                    completion(1,array);
-                }
-            }else{
-                if (completion) {
-                    completion(-1,nil);
-                }
+            if (completion) {
+                completion(-1,nil);
             }
         });
     }];
@@ -358,7 +350,7 @@
     //2.根据会话对象创建task
     NSString *timeMillis = [self getRequestTimeMillis];
     NSString *encryptStr = [self getMD5EncryptSignatureTimeMills:timeMillis];
-    NSString *requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/mdsharelist/v1/%@/%@.rs",timeMillis,encryptStr];
+    NSString *requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/mdsharelist/v3/%@/%@.rs",timeMillis,encryptStr];
     NSURL *url = [NSURL URLWithString:requestStr];
     //3.创建可变的请求对象
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
@@ -366,7 +358,12 @@
     request.HTTPMethod = @"POST";
     //5.设置请求体
     NSString * bodyString = [NSString stringWithFormat:@"uname=%@&upass=%@",self.uName,self.uPassword];
-    request.HTTPBody = [bodyString dataUsingEncoding:NSUTF8StringEncoding];
+    NSString *secretKey = [JFService secretKeyWithAppSecret:@(APPSECRET) timeMillis:timeMillis];;
+    NSString *aesBody = [bodyString AES128EncryptKey:secretKey];
+    if (aesBody && [aesBody length] > 0) {
+        NSData *aesData = [aesBody dataUsingEncoding:NSUTF8StringEncoding];
+        [request setHTTPBody:aesData];
+    }
     [request setValue:@"application/x-www-form-urlencoded" forHTTPHeaderField:@"Content-Type"];
     [request setValue:[NSString stringWithUTF8String:APPUUID] forHTTPHeaderField:@"uuid"];
     [request setValue:[NSString stringWithUTF8String:APPKEY] forHTTPHeaderField:@"appKey"];
@@ -374,39 +371,26 @@
     NSURLSessionDataTask *dataTask = [session dataTaskWithRequest:request completionHandler:^(NSData * _Nullable data, NSURLResponse * _Nullable response, NSError * _Nullable error) {
         dispatch_async(dispatch_get_main_queue(), ^{
             //8.解析数据
-            if (data == nil) {
-                if (completion) {
-                    completion(-1,nil);
-                }
-                return ;
-            }
-            
-            NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-            str = [str stringByReplacingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-            NSData *transformData = [str dataUsingEncoding:NSUTF8StringEncoding];
-            NSDictionary *dict = [NSJSONSerialization JSONObjectWithData:transformData options:kNilOptions error:nil];
-            if (dict == nil) {
-                if (completion) {
-                    completion(-1,nil);
-                }
-                return;
-            }
-            NSString *result = [[dict objectForKey:@"msg"] lowercaseString];
-            if ([result isEqualToString:@"success"]) {
-                NSArray *array = [dict objectForKey:@"data"];
-                if ([array isKindOfClass:[NSArray class]]) {
-                    if (completion) {
-                        completion(1,array);
-                    }
-                }else{
-                    if (completion) {
-                        completion(-1,nil);
+            if (!error) {
+                NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+                str = [JFService decodeAesWithString:str secretKey:secretKey];
+                if (str.length > 0) {
+                    NSError *error;
+                    NSDictionary *jsonDic = [NSJSONSerialization JSONObjectWithData:[str dataUsingEncoding:NSUTF8StringEncoding] options:NSJSONReadingMutableLeaves error:&error];
+                    if (!error && jsonDic) {
+                        NSInteger resultCode = [[jsonDic objectForKey:@"code"] integerValue];
+                        if(resultCode == 2000){
+                            NSArray *array = [jsonDic objectForKey:@"data"];
+                            if (completion) {
+                                completion(1,array);
+                            }
+                            return;
+                        }
                     }
                 }
-            }else{
-                if (completion) {
-                    completion(-1,nil);
-                }
+            }
+            if (completion) {
+                completion(-1,nil);
             }
         });
     }];
@@ -422,7 +406,7 @@
     //2.根据会话对象创建task
     NSString *timeMillis = [self getRequestTimeMillis];
     NSString *encryptStr = [self getMD5EncryptSignatureTimeMills:timeMillis];
-    NSString *requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/mdshareaccept/v1/%@/%@.rs",timeMillis,encryptStr];
+    NSString *requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/mdshareaccept/v3/%@/%@.rs",timeMillis,encryptStr];
     NSURL *url = [NSURL URLWithString:requestStr];
     //3.创建可变的请求对象
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
@@ -430,7 +414,12 @@
     request.HTTPMethod = @"POST";
     //5.设置请求体
     NSString * bodyString = [NSString stringWithFormat:@"uname=%@&upass=%@&devId=%@",self.uName,self.uPassword,devID];
-    request.HTTPBody = [bodyString dataUsingEncoding:NSUTF8StringEncoding];
+    NSString *secretKey = [JFService secretKeyWithAppSecret:@(APPSECRET) timeMillis:timeMillis];;
+    NSString *aesBody = [bodyString AES128EncryptKey:secretKey];
+    if (aesBody && [aesBody length] > 0) {
+        NSData *aesData = [aesBody dataUsingEncoding:NSUTF8StringEncoding];
+        [request setHTTPBody:aesData];
+    }
     [request setValue:@"application/x-www-form-urlencoded" forHTTPHeaderField:@"Content-Type"];
     [request setValue:[NSString stringWithUTF8String:APPUUID] forHTTPHeaderField:@"uuid"];
     [request setValue:[NSString stringWithUTF8String:APPKEY] forHTTPHeaderField:@"appKey"];
@@ -438,32 +427,25 @@
     NSURLSessionDataTask *dataTask = [session dataTaskWithRequest:request completionHandler:^(NSData * _Nullable data, NSURLResponse * _Nullable response, NSError * _Nullable error) {
         dispatch_async(dispatch_get_main_queue(), ^{
             //8.解析数据
-            if (data == nil) {
-                if (completion) {
-                    completion(-1);
+            if (!error) {
+                NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+                str = [JFService decodeAesWithString:str secretKey:secretKey];
+                if (str.length > 0) {
+                    NSError *error;
+                    NSDictionary *jsonDic = [NSJSONSerialization JSONObjectWithData:[str dataUsingEncoding:NSUTF8StringEncoding] options:NSJSONReadingMutableLeaves error:&error];
+                    if (!error && jsonDic) {
+                        NSInteger resultCode = [[jsonDic objectForKey:@"code"] integerValue];
+                        if(resultCode == 2000){
+                            if (completion) {
+                                completion(1);
+                            }
+                            return;
+                        }
+                    }
                 }
-                return ;
             }
-            
-            NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-            str = [str stringByReplacingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-            NSData *transformData = [str dataUsingEncoding:NSUTF8StringEncoding];
-            NSDictionary *dict = [NSJSONSerialization JSONObjectWithData:transformData options:kNilOptions error:nil];
-            if (dict == nil) {
-                if (completion) {
-                    completion(-1);
-                }
-                return;
-            }
-            NSString *result = [[dict objectForKey:@"msg"] lowercaseString];
-            if ([result isEqualToString:@"success"]) {
-                if (completion) {
-                    completion(1);
-                }
-            }else{
-                if (completion) {
-                    completion(-1);
-                }
+            if (completion) {
+                completion(-1);
             }
         });
     }];
@@ -479,7 +461,7 @@
     //2.根据会话对象创建task
     NSString *timeMillis = [self getRequestTimeMillis];
     NSString *encryptStr = [self getMD5EncryptSignatureTimeMills:timeMillis];
-    NSString *requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/mdsharerefuse/v1/%@/%@.rs",timeMillis,encryptStr];
+    NSString *requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/mdsharerefuse/v3/%@/%@.rs",timeMillis,encryptStr];
     NSURL *url = [NSURL URLWithString:requestStr];
     //3.创建可变的请求对象
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
@@ -488,7 +470,12 @@
     //5.设置请求体
 
     NSString * bodyString = [NSString stringWithFormat:@"uname=%@&upass=%@&devId=%@",self.uName,self.uPassword,devID];
-    request.HTTPBody = [bodyString dataUsingEncoding:NSUTF8StringEncoding];
+    NSString *secretKey = [JFService secretKeyWithAppSecret:@(APPSECRET) timeMillis:timeMillis];;
+    NSString *aesBody = [bodyString AES128EncryptKey:secretKey];
+    if (aesBody && [aesBody length] > 0) {
+        NSData *aesData = [aesBody dataUsingEncoding:NSUTF8StringEncoding];
+        [request setHTTPBody:aesData];
+    }
     [request setValue:@"application/x-www-form-urlencoded" forHTTPHeaderField:@"Content-Type"];
     [request setValue:[NSString stringWithUTF8String:APPUUID] forHTTPHeaderField:@"uuid"];
     [request setValue:[NSString stringWithUTF8String:APPKEY] forHTTPHeaderField:@"appKey"];
@@ -496,32 +483,25 @@
     NSURLSessionDataTask *dataTask = [session dataTaskWithRequest:request completionHandler:^(NSData * _Nullable data, NSURLResponse * _Nullable response, NSError * _Nullable error) {
         dispatch_async(dispatch_get_main_queue(), ^{
             //8.解析数据
-            if (data == nil) {
-                if (completion) {
-                    completion(-1);
+            if (!error) {
+                NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+                str = [JFService decodeAesWithString:str secretKey:secretKey];
+                if (str.length > 0) {
+                    NSError *error;
+                    NSDictionary *jsonDic = [NSJSONSerialization JSONObjectWithData:[str dataUsingEncoding:NSUTF8StringEncoding] options:NSJSONReadingMutableLeaves error:&error];
+                    if (!error && jsonDic) {
+                        NSInteger resultCode = [[jsonDic objectForKey:@"code"] integerValue];
+                        if(resultCode == 2000){
+                            if (completion) {
+                                completion(1);
+                            }
+                            return;
+                        }
+                    }
                 }
-                return ;
             }
-            
-            NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-            str = [str stringByReplacingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-            NSData *transformData = [str dataUsingEncoding:NSUTF8StringEncoding];
-            NSDictionary *dict = [NSJSONSerialization JSONObjectWithData:transformData options:kNilOptions error:nil];
-            if (dict == nil) {
-                if (completion) {
-                    completion(-1);
-                }
-                return;
-            }
-            NSString *result = [[dict objectForKey:@"msg"] lowercaseString];
-            if ([result isEqualToString:@"success"]) {
-                if (completion) {
-                    completion(1);
-                }
-            }else{
-                if (completion) {
-                    completion(-1);
-                }
+            if (completion) {
+                completion(-1);
             }
         });
     }];
@@ -538,7 +518,7 @@
     //2.根据会话对象创建task
     NSString *timeMillis = [self getRequestTimeMillis];
     NSString *encryptStr = [self getMD5EncryptSignatureTimeMills:timeMillis];
-    NSString *requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/mdshareadd2/v1/%@/%@.rs",timeMillis,encryptStr];
+    NSString *requestStr = [NSString stringWithFormat:@"https://rs.xmeye.net/mdshareadd2/v3/%@/%@.rs",timeMillis,encryptStr];
     NSURL *url = [NSURL URLWithString:requestStr];
     //3.创建可变的请求对象
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
@@ -546,7 +526,12 @@
     request.HTTPMethod = @"POST";
     //5.设置请求体
     NSString * bodyString = [NSString stringWithFormat:@"uname=%@&upass=%@&shareUuid=%@&acceptId=%@&powers=&permissions=%@",self.uName,self.uPassword,devID,shareAccountID,permissions];
-    request.HTTPBody = [bodyString dataUsingEncoding:NSUTF8StringEncoding];
+    NSString *secretKey = [JFService secretKeyWithAppSecret:@(APPSECRET) timeMillis:timeMillis];;
+    NSString *aesBody = [bodyString AES128EncryptKey:secretKey];
+    if (aesBody && [aesBody length] > 0) {
+        NSData *aesData = [aesBody dataUsingEncoding:NSUTF8StringEncoding];
+        [request setHTTPBody:aesData];
+    }
     [request setValue:@"application/x-www-form-urlencoded" forHTTPHeaderField:@"Content-Type"];
     [request setValue:[NSString stringWithUTF8String:APPUUID] forHTTPHeaderField:@"uuid"];
     [request setValue:[NSString stringWithUTF8String:APPKEY] forHTTPHeaderField:@"appKey"];
@@ -554,46 +539,33 @@
     NSURLSessionDataTask *dataTask = [session dataTaskWithRequest:request completionHandler:^(NSData * _Nullable data, NSURLResponse * _Nullable response, NSError * _Nullable error) {
         dispatch_async(dispatch_get_main_queue(), ^{
             //8.解析数据
-            if (data == nil) {
-                if (completion) {
-                    completion(-1);
-                }
-                return ;
-            }
-            
-            NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-            str = [str stringByReplacingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-            NSData *transformData = [str dataUsingEncoding:NSUTF8StringEncoding];
-            NSDictionary *dict = [NSJSONSerialization JSONObjectWithData:transformData options:kNilOptions error:nil];
-            if (dict == nil) {
-                if (completion) {
-                    completion(-1);
-                }
-                return;
-            }
-            
-            if ([dict isKindOfClass:[NSDictionary class]]) {
-                NSString *result = [[dict objectForKey:@"msg"] lowercaseString];
-                int code = [[dict objectForKey:@"code"] intValue];
-                if ([result isEqualToString:@"success"]) {
-                    if (completion) {
-                        completion(1);
+            if (!error) {
+                NSString *str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+                str = [JFService decodeAesWithString:str secretKey:secretKey];
+                if (str.length > 0) {
+                    NSError *error;
+                    NSDictionary *jsonDic = [NSJSONSerialization JSONObjectWithData:[str dataUsingEncoding:NSUTF8StringEncoding] options:NSJSONReadingMutableLeaves error:&error];
+                    if (!error && jsonDic) {
+                        NSInteger resultCode = [[jsonDic objectForKey:@"code"] integerValue];
+                        if(resultCode == 2000){
+                            if (completion) {
+                                completion(1);
+                            }
+                            return;
+                        }else{
+                            int error = -1;
+                            if (resultCode == 4101) {//不能添加自己分享的设备
+                                error = -4101;
+                            }else if (resultCode == 4124){//分享的设备已经备分享者取消或者删除
+                                error = -4124;
+                            }
+                            
+                            if (completion) {
+                                completion(error);
+                            }
+                            return;
+                        }
                     }
-                }else{
-                    int error = -1;
-                    if (code == 4101) {//不能添加自己分享的设备
-                        error = -4101;
-                    }else if (code == 4124){//分享的设备已经备分享者取消或者删除
-                        error = -4124;
-                    }
-                    
-                    if (completion) {
-                        completion(error);
-                    }
-                }
-            }else{
-                if (completion) {
-                    completion(-1);
                 }
             }
         });
@@ -708,6 +680,7 @@
     
     return mutStr;
 }
+
 
 //MARK:URL编码
 - (NSString *)xmURLEncodedString:(NSString *)urlString {

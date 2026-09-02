@@ -90,6 +90,15 @@
         registerView.errorTipLabel.text = TS("fill_Info");
         return;
     }
+    
+    //判断用户名是否为纯数字。如果是纯数字，不允许注册
+    NSString *pattern = @"^[0-9]+$";
+    NSPredicate *predicate = [NSPredicate predicateWithFormat:@"SELF MATCHES %@", pattern];
+    if ([predicate evaluateWithObject:username]) {
+        registerView.errorTipLabel.text = TS("TR_UserName_Error1");
+        return;
+    }
+    
     //检测用户名是否合法
     if(![NSString isValidateUserName:username]){
         registerView.errorTipLabel.text = TS("illegal_username");
@@ -194,8 +203,8 @@
     }else{
         if(reslut != EE_AS_PHONE_CODE2 && reslut!= EE_AS_REGISTE_BY_EMAIL_CODE5){
             registerView.jumpBtn.hidden = NO;
-            [SVProgressHUD showSuccessWithStatus:TS("EE_AS_SYS_GET_USER_INFO_CODE4")];
         }
+        [MessageUI ShowErrorInt:(int)reslut];
       
     }
 }
@@ -208,7 +217,7 @@
         [SVProgressHUD showSuccessWithStatus:TS("Register_Success")];
     }
     else{
-        [SVProgressHUD showErrorWithStatus:TS("register_failure") duration:2.0];
+        [MessageUI ShowErrorInt:(int)reslut];
     }
 }
 

@@ -228,6 +228,10 @@
         
         object.sysFunction.supportNet4GDualSim = functionCfg.mNetServerFunction.Net4GDualSim.Value();
 
+        
+        object.sysFunction.SupportScaleTwoLens = functionCfg.mOtherFunction.SupportScaleTwoLens.ToBool();
+        object.sysFunction.SupportScaleThreeLens = functionCfg.mOtherFunction.SupportScaleThreeLens.ToBool();
+        
         //获取能力级之后的结果回调
         if ([self.delegate respondsToSelector:@selector(SystemFunctionConfigGetResult:)]) {
             [self.delegate SystemFunctionConfigGetResult:param.errorCode];
@@ -243,7 +247,7 @@
     
     if (msg->id == EMSG_DEV_GET_CONFIG_JSON){
         if (msg->param1 <= 0){
-            [SVProgressHUD showErrorWithStatus:TS("EE_AS_SYS_GET_USER_INFO_CODE4")];
+            [MessageUI ShowErrorInt:msg->param1];
         }else{
             NSData *data = [[[NSString alloc]initWithUTF8String:msg->pObject] dataUsingEncoding:NSUTF8StringEncoding];
             if ( data == nil ){

@@ -54,6 +54,8 @@
 #import "CustomFunctionPopView.h"
 #import "RetrievePasswordVC.h"
 #import "ChannelSystemFunctionManager.h"
+#import "JFNetPubCfgDomainTransctionManager.h"
+#import "JFAreaInfoManger.h"
 
 #define PlayViewNumberFour [[DeviceControl getInstance] getSelectChannelArray].count == 4 ? YES : NO
 #define NSNumber_Four 4
@@ -118,6 +120,8 @@
 @property (nonatomic,strong) JFSlideBabyMPlayMusicView *slideBabyPlayMusicView;
 @property (nonatomic,strong) CustomFunctionPopView *customFunctionPopView;
 @property (nonatomic,strong) NSMutableDictionary *dicChannelSystemFunction;
+/** DNS配置管理器*/
+@property (nonatomic,strong) JFNetPubCfgDomainTransctionManager *netPubCfgDomainTransctionManager;
 
 @end
 
@@ -150,7 +154,7 @@
     //开始播放视频
     [self startRealPlay];
     
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(2 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         //获取设备相关能力集,延迟请求是为了尽快播放画面。这里也可以改成视频缓冲完成之后调用,接口如下
         //-(void)mediaPlayer:(MediaplayerControl*)mediaPlayer buffering:(BOOL)isBuffering
         [self getConfig];
@@ -225,6 +229,8 @@
                 dev.sysFunction.iSupportLowPowerDoubleLightToLightingSwitch = wSelf.deviceAbilityManager.iSupportLowPowerDoubleLightToLightingSwitch;
                 dev.sysFunction.iSupportMusicLightBulb = wSelf.deviceAbilityManager.iSupportMusicLightBulb;
                 dev.sysFunction.MultiChnSplitWindows = wSelf.deviceAbilityManager.MultiChnSplitWindows;
+                dev.sysFunction.supportSetAdditionalDNS = wSelf.deviceAbilityManager.supportSetAdditionalDNS;
+                
                 if((dev.nType == EE_DEV_LAMP_FISHEYE || dev.sysFunction.iSupportCameraWhiteLight == 1 || dev.sysFunction.iSupportLP4GSupportDoubleLightSwitch == 1 || dev.sysFunction.iIntellAlertAlarm == 1) && (dev.ret == 0)){
                     playMenuView.btnLightAlarm.hidden = NO;
                 }
@@ -256,7 +262,15 @@
                 }else{
                     playMenuView.PTZBtn.hidden = ![self isSupportPTZ:dev.deviceMac];
                 }
-                
+                // 判断是否支持DNS
+                [self.netPubCfgDomainTransctionManager requestSetDNSWithDevID:dev.deviceMac dns:[[JFAreaInfoManger sharedManager] urlWithType:DNS_URL countryCode:@"US"]];
+                if (dev.sysFunction.supportSetAdditionalDNS) {
+                    //蓝牙配网时如果已经设置成功就不需要再次同步，没成功就再次同步
+                    if([[[NSUserDefaults standardUserDefaults] objectForKey:[NSString stringWithFormat:@"%@%@",KEY_DEVICESETDNS,dev.deviceMac]] boolValue] != YES){
+                        ///countryCode传入实际登录国家对应的国家码
+                        [self.netPubCfgDomainTransctionManager requestSetDNSWithDevID:dev.deviceMac dns:[[JFAreaInfoManger sharedManager] urlWithType:DNS_URL countryCode:@"US"]];
+                    }
+                }
             }
         }];
     }
@@ -688,7 +702,6 @@
         if(dev.imageWidth != 0 && dev.imageHeight != 0 && dev.iSceneType == XMVR_TYPE_TWO_LENSES){
             [self mediaId: mediaPlayer.devID codecType: dev.iCodecType scene: dev.iSceneType];
         }
-        
     }
 }
 
@@ -769,17 +782,23 @@ UIPinchGestureRecognizer *twoFingerPinch;//硬解码捏合手势
         pview.frame = CGRectMake(0,0, SCREEN_WIDTH,  SCREEN_WIDTH * 1.125);
         self.vrglVC.view.frame = CGRectMake(0,0, SCREEN_WIDTH,  SCREEN_WIDTH * 1.125);
         [pview addSubview: self.vrglVC.view ];
+        
+        UIView *backView = pview.superview;
+        CGRect rect = backView.frame;
+        rect.size.height = SCREEN_WIDTH * 1.125;
+        backView.frame = rect;
+        
         // 在mediavc 中也存储软硬解码方式以及场景
         self.vrglVC.iCodecType = Hardandsoft;
         self.vrglVC.iSceneType = Hardmodel;
         self.vrglVC.hwRatio = 1.125;
         self.vrglVC.paused = NO;
-        [pview mas_remakeConstraints:^(MASConstraintMaker *make) {
-            make.width.mas_equalTo(self.view.mas_width);
-            make.height.mas_equalTo(self.view.mas_width).multipliedBy(1.125);
-            make.top.mas_equalTo(NavHeight);
-            make.left.mas_equalTo(self);
-        }];
+//        [pview mas_remakeConstraints:^(MASConstraintMaker *make) {
+//            make.width.mas_equalTo(self.view.mas_width);
+//            make.height.mas_equalTo(self.view.mas_width).multipliedBy(1.125);
+//            make.top.mas_equalTo(NavHeight);
+//            make.left.mas_equalTo(self);
+//        }];
         //codec配置
         [self mediaId:mediaPlayer.devID codecType:Hardandsoft scene:Hardmodel];
         //预览界面工具栏等重新布局
@@ -1562,8 +1581,13 @@ switch (msg->id) {
     case EMSG_DEV_CMD_EN:
     {
         if ([OCSTR(msg->szStr) isEqualToString:@"WifiRouteInfo"]) {
-            ChannelObject *channel = [[DeviceControl getInstance] getSelectChannelArray][self.focusWindowIndex];
-            
+            NSMutableArray *array = [[[DeviceControl getInstance] getSelectChannelArray]mutableCopy];
+            ChannelObject *channel;
+            if (array && array.count > self.focusWindowIndex) {
+                channel = array[self.focusWindowIndex];
+            }else{
+                return;
+            }
             DeviceObject *devObject = [[DeviceControl getInstance] GetDeviceObjectBySN:channel.deviceMac];
          
             if (msg->param1 >= 0) {
@@ -1661,6 +1685,14 @@ switch (msg->id) {
         _slideBabyPlayMusicView.backgroundColor = UIColor.whiteColor;
     }
     return _slideBabyPlayMusicView;
+}
+
+- (JFNetPubCfgDomainTransctionManager *)netPubCfgDomainTransctionManager {
+    if (!_netPubCfgDomainTransctionManager) {
+        _netPubCfgDomainTransctionManager = [[JFNetPubCfgDomainTransctionManager alloc] init];
+    }
+    
+    return _netPubCfgDomainTransctionManager;
 }
 
 @end

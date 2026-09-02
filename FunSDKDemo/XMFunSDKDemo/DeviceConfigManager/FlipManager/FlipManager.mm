@@ -125,8 +125,7 @@
                 if (msg->param1 >= 0) {
                     [SVProgressHUD showSuccessWithStatus:TS("Success")];
                 }else{
-                    [SVProgressHUD showErrorWithStatus:TS("Error")];
-
+                    [MessageUI ShowErrorInt:msg->param1];
                 }
                 
             }

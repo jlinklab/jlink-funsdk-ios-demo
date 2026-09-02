@@ -220,10 +220,6 @@
 #pragma mark -- UiTableViewDelegate/DataSource
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
-//    ShareToMeVC * vc = [ShareToMeVC new];
-//    [self.navigationController pushViewController:vc animated:YES];
-//    return;
-//
     DeviceObject *devObject = [deviceArray objectAtIndex:indexPath.section];
     if (devObject == nil) {
         return;
@@ -469,6 +465,7 @@ static NSString * devObjectMac = @"";
         [self.devListTableView reloadData];
         // 清除设备配网缓存的配置数据
         [JFDevConfigService jf_clearDevConfigCacheWithDevId:sId];
+        [[NSUserDefaults standardUserDefaults] removeObjectForKey:[NSString stringWithFormat:@"%@%@",KEY_DEVICESETDNS,sId]];
     }else{
         [MessageUI ShowErrorInt:result];
     }

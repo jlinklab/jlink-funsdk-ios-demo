@@ -72,7 +72,8 @@
     STRNCPY(devInfo.Devname, SZSTR(deviceName));
     devInfo.nPort = 34567;
     
-    if([[LoginShowControl getInstance] getLoginType] == loginTypeNone){
+    int logintype = [[LoginShowControl getInstance] getLoginType];
+    if(logintype == loginTypeNone || logintype == loginTypeLocal){
         [self AddDeviceByTypeLoginNone: devInfo];
     }else{
         //添加设备（不会从其他账号中删除）
@@ -80,8 +81,6 @@
         //添加设备（会从其他账号中删除，demo中使用不删除的接口）
         //FUN_SysAdd_Device(self.msgHandle, &devInfo, "ma=true&delOth=true","",1);
     }
-
-    
 }
 
 
@@ -206,7 +205,8 @@
     NSString *index = [NSString stringWithFormat:@"%@:%@",deviceIP, myPort];
     STRNCPY(devInfo.Devmac, SZSTR(index));
     
-    if([[LoginShowControl getInstance] getLoginType] == loginTypeNone){
+    int logintype = [[LoginShowControl getInstance] getLoginType];
+    if(logintype == loginTypeNone || logintype == loginTypeLocal){
         [self AddDeviceByTypeLoginNone: devInfo];
     }else{
         FUN_SysAdd_Device(self.msgHandle, &devInfo);
@@ -228,7 +228,8 @@
     devInfo.nPort = 34567;
     //FUN_SysAdd_Device(self.msgHandle, &devInfo, "ma=true&delOth=true","",1);
     
-    if([[LoginShowControl getInstance] getLoginType] == loginTypeNone){
+    int logintype = [[LoginShowControl getInstance] getLoginType];
+    if(logintype == loginTypeNone || logintype == loginTypeLocal){
         [self AddDeviceByTypeLoginNone: devInfo];
     }else{
         FUN_SysAdd_Device(self.msgHandle, &devInfo);
@@ -335,7 +336,8 @@
 -(void)addDeviceNormal:(SDBDeviceInfo)devInfo{
     Fun_Log((char *)"快速配置流程: FUN_SysAdd_Device \n");
 
-    if([[LoginShowControl getInstance] getLoginType] == loginTypeNone){
+    int logintype = [[LoginShowControl getInstance] getLoginType];
+    if(logintype == loginTypeNone || logintype == loginTypeLocal){
         [self AddDeviceByTypeLoginNone: devInfo];
     }else{
         [self addDeviceToAccount:devInfo];
@@ -494,8 +496,13 @@ NSString *exInfo = @"";
     
     DeviceObject *devObject = [[DeviceControl getInstance] GetDeviceObjectBySN:devMac];
     if (devObject == nil) {
+        //通过序列号未找到设备对象，可能是序列号错误，或账号下没这个设备，或设备对象管理错误
+        [SVProgressHUD dismiss];
         return;
     }
+    
+    //如果是NVR等类型的设备，首次进入设备需要先获取一下通道信息，才能知道设备到底接入多少台摄像机前端
+    //通过DSS获取通道数量，比较老的型号可能不支持，需要继续执行FUN_DevGetChnName 接口来获取通道信息
     int nChnCount = FUN_GetDevChannelCount(SZSTR(devMac));
     if (nChnCount > 0) {
         NSLog(@"DSS设备可以直接读取设备的通道数量，不需要再获取。nChnCount= %d",nChnCount);
@@ -513,6 +520,20 @@ NSString *exInfo = @"";
         }
         return;
     }
+    
+    //大部分设备可以跳过获取设备通道的阶段，直接打开通道0进入预览。demo这里也直接跳过了
+    //Most device models can skip channel acquisition and go directly to channel 0.
+//    NSMutableArray *channelArray = [[NSMutableArray alloc] initWithCapacity:0];
+//    ChannelObject *channel = [[DeviceControl getInstance] addName:devObject.deviceName ToDeviceObject:devObject];
+//    channel.channelNumber = 0;
+//    [channelArray addObject: channel];
+//    devObject.channelArray = [channelArray mutableCopy];
+//    if (self.delegate &&  [self.delegate respondsToSelector:@selector(getDeviceChannel:result:)]) {
+//        [self.delegate getDeviceChannel:devObject.deviceMac result:true];
+//    }
+//    return;
+    
+    //获取通道信息之后可以选择缓存下次直接使用，可以更快的进入预览（后台静默更新通道信息）
     //1、先判断本地是否有保存，底层库是否已经获取到（DSS设备能直接获取到）
     NSMutableArray *nameArr = [self getChannleFromUserDB:devMac];
     if (devObject.channelArray.count>0 || nameArr.count >0){
@@ -765,7 +786,7 @@ BOOL canRank = NO;
 
 - (void)AddDeviceByTypeLoginNone:(SDBDeviceInfo )pDevInfo{
     [SVProgressHUD showSuccessWithStatus: TS("success")];
-    #pragma mark 绑定设备信息到开发账户下
+    #pragma mark 绑定设备信息到开发账户下，更建议使用 EMSG_SYS_ADD_DEV_INFO_BIND_TO_DEVELOP_ACCOUNT 回调判断绑定结果
     int result = Fun_AddDevInfoToDataCenterAsync(self.msgHandle, &pDevInfo, 0, 0, "",10000,0);
     if (result < 0) {
         [MessageUI ShowError:TS("EE_AS_SYS_GET_USER_INFO_CODE1")];
@@ -810,6 +831,10 @@ BOOL canRank = NO;
                 //添加设备成功，缓存本地
                 [SVProgressHUD showSuccessWithStatus:TS("Success")];
                 [[DeviceManager getInstance] addDeviceToList:[NSMessage SendMessag:nil obj:msg->pObject p1:msg->param1 p2:0]];
+                
+                //添加成功后，从服务器获取token（SDK会自动存储到本地，无需调用接口保存token），设备登录的时候，优先使用token登录设备
+                SDBDeviceInfo *pDevInfo = (SDBDeviceInfo *)msg->pObject;
+                Fun_SysGetDevEncToken(self.msgHandle, pDevInfo->Devmac);
             }
             if (self.delegate && [self.delegate respondsToSelector:@selector(addDeviceResult:)]) {
                 [self.delegate addDeviceResult:msg->param1];
@@ -1115,7 +1140,6 @@ BOOL canRank = NO;
             
         }
             break;
-
         default:
             break;
     }

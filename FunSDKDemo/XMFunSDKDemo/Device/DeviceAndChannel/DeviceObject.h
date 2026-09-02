@@ -43,7 +43,7 @@ typedef enum device_type {
 
 @property (nonatomic) int ret;      //是否是被分享设备 0为未处理 1为已接受 2为拒绝
 /*
- 设备分享权限
+ 设备分享权限，APP分享设备时设置的权限
  */
 //是否支持云台
 @property (nonatomic,assign) BOOL shareSupportPTZ;

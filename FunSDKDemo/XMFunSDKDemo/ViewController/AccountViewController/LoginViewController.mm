@@ -16,6 +16,8 @@ typedef struct Face_struct {
 #import "LoginViewController.h"
 #import "RegisterViewController.h"
 #import "UserAccountModel.h"
+#import "JFAreaInfoManger.h"
+
 @interface LoginViewController () <UserAccountModelDelegate>
 {
     UserAccountModel *accountModel; //账号相关功能接口管理器
@@ -38,6 +40,19 @@ typedef struct Face_struct {
     
     //设置导航栏
     [self setNaviStyle];
+    
+    FUN_SysInit("arsp.xmeye.net;arsp1.xmeye.net;arsp2.xmeye.net", 15010);
+    //尝试请求国家地区信息
+    [[JFAreaInfoManger sharedManager] requestGetPhoneSupportAreaCodeAndUrlCompleted:^(int result) {
+    }];
+    
+    //如果没有设置APPUUID，APPKEY，APPSECRET，MOVECARD，弹出错误
+    if (OCSTR(APPUUID).length == 0 ||OCSTR(APPKEY).length == 0 ||OCSTR(APPSECRET).length == 0) {
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:TS("Error_Prompt") message:TS("TR_Account_Error1") preferredStyle:UIAlertControllerStyleAlert];
+        UIAlertAction *okAction = [UIAlertAction actionWithTitle:TS("OK") style:UIAlertActionStyleCancel handler:nil];
+        [alert addAction:okAction];
+        [self presentViewController:alert animated:YES completion:nil];
+    }
 }
 
 - (void)viewWillAppear:(BOOL)animated

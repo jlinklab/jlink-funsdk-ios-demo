@@ -347,44 +347,92 @@
 }
 
 #pragma mark - 开始配网添加设备之前的数据处理
--(void)startAddBlueToothDevice:(NSString *)ssid password:(NSString *)password mac:(NSString *)Mac version:(NSString *)version{
+-(void)startAddBlueToothDevice:(NSString *)ssid password:(NSString *)password mac:(NSString *)Mac version:(NSString *)version dns:(NSString *)dns{
+    // 加工ssid数据
     NSData *wifiData = [ssid dataUsingEncoding:NSUTF8StringEncoding];
     NSString *wifiDataHexStr = [NSString xm_hexStringWithData:wifiData];
+    // ssid长度说明字段长度
+    int wifiLengthSpecification = 1;
+    // ssid数据长度
     int wifiLength = (int)wifiData.length;
     NSString *wifiLengthHexString = [NSString stringWithFormat:@"%@",[[NSString alloc] initWithFormat:@"%1x",wifiLength]];
+    // 转换成16进制长度字符串
     wifiLengthHexString = [self supplement:wifiLengthHexString length:2];
     
+    // 加工密码数据
     NSData *passwordData = [password dataUsingEncoding:NSUTF8StringEncoding];
     NSString *passwordDataHexStr = [NSString xm_hexStringWithData:passwordData];
+    // 密码长度说明字段长度
+    int passLengthSpecification = 1;
+    // 密码数据长度
     int passLength = (int)passwordData.length;
     NSString *passLengthHexString = [NSString stringWithFormat:@"%@",[[NSString alloc] initWithFormat:@"%1x",passLength]];
+    // 转换成16进制长度字符串
     passLengthHexString = [self supplement:passLengthHexString length:2];
-
-    //wifi信息部分长度
-    NSString *wifiInfoHexLength = [NSString stringWithFormat:@"%@",[[NSString alloc] initWithFormat:@"%1x",passLength + wifiLength + 3]];
-    wifiInfoHexLength = [self supplement:wifiInfoHexLength length:4];
     
-    NSString *wifiStr= [NSString stringWithFormat:@"%@%@%@%@%@",wifiLengthHexString,wifiDataHexStr,passLengthHexString,passwordDataHexStr,@"00"];
+    // wifi加密类型 写死的00 ？
+    NSString *wifiEncryptionType = @"00";
+    // 加密类型字段长度
+    int wifiEncryptionTypeLength = 1;
 
-    int endH = [self decimalStringFromHexString:@"8b8b"] + [self decimalStringFromHexString:@"02"] + [self decimalStringFromHexString:@"01"] + [self decimalStringFromHexString:@"0002"]  + [self decimalStringFromHexString:wifiInfoHexLength] + wifiLength +  [self decimalStringFromHexString:wifiDataHexStr] + passLength +[self decimalStringFromHexString:passwordDataHexStr];
-    NSString *endHexStr = [NSString stringWithFormat:@"%@",[[NSString alloc] initWithFormat:@"%1x",endH % 256]];
-    endHexStr = [self supplement:endHexStr length:2];
-    NSString *totalData = [NSString stringWithFormat:@"%@%@%@%@%@%@%@%@",@"8B8B",@"02",@"01",@"0002",@"00",wifiInfoHexLength,wifiStr,endHexStr];
-    NSString *logStr = [NSString stringWithFormat:@"快速配置流程：SDK_LOG:[APP_BLE][%@]开始配网ssid=%@password=%@info=%@\n",[[NSDate date] xm_string],ssid,password,totalData];
+    // 加工DNS数据
+    // dns长度说明字段长度
+    int dnsLengthSpecification = 1;
+    // dns数据长度
+    int dnsLength = 0;
+    // DNS转成16进制的数据内容
+    NSString *dnsDataHexStr = @"";
+    NSString *dnsLengthHexString = [NSString stringWithFormat:@"%@",[[NSString alloc] initWithFormat:@"%1x",dnsLength]];
+    if (!dns || dns.length <= 0) {
+        dnsLength = 0;
+    }else {
+        if ([dns containsString:@"."]) {
+            NSArray *array = [dns componentsSeparatedByString:@"."];
+            for (int i = 0; i < array.count; i++) {
+                int value = [[array objectAtIndex:i] intValue];
+                NSString *str = [[NSString hexStringFromNum:value fill:YES len:2] stringByReplacingOccurrencesOfString:@"0x" withString:@""];
+                dnsDataHexStr = [dnsDataHexStr stringByAppendingString:str];
+            }
+            dnsLength = 4;
+        }else {
+            NSArray *array = [dns componentsSeparatedByString:@":"];
+            for (int i = 0; i < array.count; i++) {
+                NSString *value = [array objectAtIndex:i];
+                NSString *extraValue = @"";
+                if (value.length < 4) {
+                    int standard = 4 - (int)value.length;
+                    for (int i = 0; i < standard; i++) {
+                        extraValue = [extraValue stringByAppendingString:@"0"];
+                    }
+                }
+                dnsDataHexStr = [dnsDataHexStr stringByAppendingString:[NSString stringWithFormat:@"%@%@",extraValue,value]];
+            }
+            dnsLength = 16;
+            
+        }
+        dnsLengthHexString = [NSString stringWithFormat:@"%@",[[NSString alloc] initWithFormat:@"%1x",dnsLength]];
+        // 转换成16进制长度字符串
+        dnsLengthHexString = [self supplement:dnsLengthHexString length:2];
+    }
+    // DNS没有数据时 长度数据矫正
+    if (dnsDataHexStr.length == 0) {
+        dnsLengthHexString = @"00";
+    }
+    // 配网命令的数据长度
+    NSString *wifiPairingDataHexLengthString = [NSString stringWithFormat:@"%@",[[NSString alloc] initWithFormat:@"%1x",wifiLengthSpecification + wifiLength + passLengthSpecification + passLength + wifiEncryptionTypeLength + dnsLengthSpecification + dnsLength]];
+    // 转换成16进制长度字符串
+    wifiPairingDataHexLengthString = [self supplement:wifiPairingDataHexLengthString length:4];
+    // 配网命令的数据
+    NSString *wifiPairingDataStr= [NSString stringWithFormat:@"%@%@%@%@%@%@%@",wifiLengthHexString,wifiDataHexStr,passLengthHexString,passwordDataHexStr,wifiEncryptionType,dnsLengthHexString,dnsDataHexStr];
+    
+    // 计算校验和
+    int checkSum = [self decimalStringFromHexString:@"8b8b"] + [self decimalStringFromHexString:@"02"] + [self decimalStringFromHexString:@"01"] + [self decimalStringFromHexString:@"0002"] + [self decimalStringFromHexString:@"00"] + [self decimalStringFromHexString:wifiPairingDataHexLengthString] + [self decimalStringFromHexString:wifiPairingDataStr];
+    NSString *checkSumHexStr = [NSString stringWithFormat:@"%@",[[NSString alloc] initWithFormat:@"%1x",checkSum % 256]];
+    checkSumHexStr = [self supplement:checkSumHexStr length:2];
+    NSString *totalData = [NSString stringWithFormat:@"%@%@%@%@%@%@%@%@",@"8B8B",@"02",@"01",@"0002",@"00",wifiPairingDataHexLengthString,wifiPairingDataStr,checkSumHexStr];
+    NSString *logStr = [NSString stringWithFormat:@"[%@]快速配置流程：蓝牙外设准备开始配网ssid=%@password=%@dns=%@info=%@ \n",[[NSDate date] xm_string],ssid,password,dns,totalData];
     self.currentBlueToothVersion = version;
     Fun_Log([logStr UTF8String]);
-    [self writeBlueToothData:totalData needResponse:YES];
-}
-
-#pragma mark - GATT连接设备成功后直接获取设备序列号（请求激活设备）
--(void)getBlueDeviceSNWithPid:(NSString *)pid{
-    int endH = [self decimalStringFromHexString:@"8b8b"] + [self decimalStringFromHexString:@"01"] + [self decimalStringFromHexString:@"01"] + [self decimalStringFromHexString:@"0010"]+ [self decimalStringFromHexString:@"00"]+ [self decimalStringFromHexString:@"0000"];
-    NSString *endHexStr = [NSString stringWithFormat:@"%@",[[NSString alloc] initWithFormat:@"%1x",endH % 256]];
-    endHexStr = [self supplement:endHexStr length:2];
-    NSString *totalData = [NSString stringWithFormat:@"%@%@%@%@%@%@%@",@"8B8B",@"01",@"01",@"0010",@"00",@"0000",endHexStr];
-    NSString *logStr = [NSString stringWithFormat:@"快速配置流程:SDK_LOG:[APP_BLE][%@]请求激活设备info=%@\n",[[NSDate date] xm_string],totalData];
-    Fun_Log([logStr UTF8String]);
-    self.currentPid = pid;
     [self writeBlueToothData:totalData needResponse:YES];
 }
 
@@ -1217,7 +1265,8 @@
     NSString *dataLen = [responseDataStr substringWithRange:NSMakeRange(14, 4)];
     //配网结果
     NSString *result = [responseDataStr substringWithRange:NSMakeRange(18, 2)];
-    
+    // mac地址
+    NSString *mac = @"未解析到";
     JFNetPairingTranscation *transcation = [[JFNetPairingTranscation alloc] initWithType:JFNetPairing_BlueTooth result:result];
     if ([cmd isEqualToString:@"03"] || [cmd isEqualToString:@"02"]) {
         //如果是蓝牙配网设备
@@ -1234,8 +1283,11 @@
                 //序列号长度
                 int snLength = [[self dataStringWithLocation:operationLocation length:2 data:responseDataStr] intValue];
                 operationLocation = operationLocation + (snLength + 1) * 2;
-                //IP地址和Mac地址
-                operationLocation = operationLocation + (4 + 6) * 2;
+                //IP地址
+                operationLocation = operationLocation + 4 * 2;
+                //Mac地址
+                mac = [self dataStringWithLocation:operationLocation length:6 * 2 data:responseDataStr];
+                operationLocation = operationLocation + 6 * 2;
                 //Token长度
                 int tokenLength = [[self dataStringWithLocation:operationLocation length:2 data:responseDataStr] intValue];
                 operationLocation = operationLocation + (tokenLength + 1) * 2;
@@ -1245,7 +1297,8 @@
                 //重置标识
                 int resetSign = [[self dataStringWithLocation:operationLocation length:2 data:responseDataStr] intValue];
                 if (resetSign == 1) {
-                    transcation.passwordErrorNeedRestart = NO;
+                    transcation.passwordErrorNeedRestart
+                    = NO;
                 }
                 //校验和
 //                int v = [[self dataStringWithLocation:operationLocation + 2 length:2 data:responseDataStr] intValue];
@@ -1274,6 +1327,42 @@
     
     if ([result isEqualToString:@"00"]) {
         @try {
+            // 数据总长度
+            int dataLength = [[self dataStringWithLocation:7 * 2 length:4 data:responseDataStr] intValue] + 9 * 2;
+            int operationLocation = (9 + 1) * 2;
+            // 随机用户名长度
+            int randomUserLength = [[self dataStringWithLocation:operationLocation length:2 data:responseDataStr] intValue];
+            operationLocation = operationLocation + (randomUserLength + 1) * 2;
+            // 随机用户名密码长度
+            int randomPasswordLength = [[self dataStringWithLocation:operationLocation length:2 data:responseDataStr] intValue];
+            operationLocation = operationLocation + (randomPasswordLength + 1) * 2;
+            // 序列号长度
+            int snLength = [[self dataStringWithLocation:operationLocation length:2 data:responseDataStr] intValue];
+            operationLocation = operationLocation + (snLength + 1) * 2;
+            //IP地址
+            operationLocation = operationLocation + 4 * 2;
+            //Mac地址
+            mac = [self dataStringWithLocation:operationLocation length:6 * 2 data:responseDataStr];
+            operationLocation = operationLocation + 6 * 2;
+            // Token长度
+            int tokenLength = [[self dataStringWithLocation:operationLocation length:2 data:responseDataStr] intValue];
+            operationLocation = operationLocation + (tokenLength + 1) * 2;
+            // PID长度
+            int pidLength = [[self dataStringWithLocation:operationLocation length:2 data:responseDataStr] intValue];
+            operationLocation = operationLocation + (pidLength + 1) * 2;
+            // 重置标志
+            operationLocation = operationLocation + (1) * 2;
+            // DNS是否设置成功
+            BOOL dnsSetSuccess = NO;
+            //末尾2位固定是"检验和"
+            if(responseDataStr.length - operationLocation > 2){
+                // DNS标志
+                int dnsSign = [[self dataStringWithLocation:operationLocation length:2 data:responseDataStr] intValue];
+                if (dnsSign == 1) {
+                    // DNS设置成功
+                    dnsSetSuccess = YES;
+                }
+            }
             NSString *nameLenStr = [responseDataStr substringWithRange:NSMakeRange(20, 2)];
             int nameLen = [self decimalStringFromHexString:nameLenStr];
             NSString *nameStr = [responseDataStr substringWithRange:NSMakeRange(22, nameLen * 2)];
@@ -1312,7 +1401,7 @@
                 token = [[ NSString alloc] initWithData:tokenData encoding:NSUTF8StringEncoding];
             }
             if (self.blueToothResponseSuccessBlock) {
-                self.blueToothResponseSuccessBlock(useName, password, sn,ip ,mac,token,YES);
+                self.blueToothResponseSuccessBlock(useName, password, sn,ip ,mac,token,YES,dnsSetSuccess);
             }
         }
         @catch (NSException *exception) {
@@ -1347,7 +1436,7 @@
         NSString *sn = [[ NSString alloc] initWithData:snData encoding:NSUTF8StringEncoding];
         NSLog(@"sn = %@",sn);
         if (self.blueToothResponseSuccessBlock) {
-            self.blueToothResponseSuccessBlock(@"", @"", sn,@"" ,@"",@"",YES);
+            self.blueToothResponseSuccessBlock(@"", @"", sn,@"" ,@"",@"",YES,NO);
         }
     }else if([type isEqualToString:@"0010"]){//设备激活
         NSString *len = [data substringWithRange:NSMakeRange(14, 4)];

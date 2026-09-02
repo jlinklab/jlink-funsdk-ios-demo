@@ -142,4 +142,37 @@ static NSString *const DESKey = @"XMDES201910111012";
 
 }
 
+
+
+//MARK: AES特定密钥解密
++ (NSString *__nullable)decodeAesWithString:(NSString *)str secretKey:(NSString *)key{
+    if (!str) {
+        return nil;
+    }
+    //先对加密的字符串进行base64解码
+    NSData *decodeData = [[NSData alloc] initWithBase64EncodedString:str options:NSDataBase64DecodingIgnoreUnknownCharacters];
+     
+    char keyPtr[kCCKeySizeAES256 + 1];
+    bzero(keyPtr, sizeof(keyPtr));
+    [key getCString:keyPtr maxLength:sizeof(keyPtr) encoding:NSUTF8StringEncoding];
+     
+    NSUInteger dataLength = [decodeData length];
+    size_t bufferSize = dataLength + kCCBlockSizeAES128;
+    void *buffer = malloc(bufferSize);
+    if (buffer == NULL) {
+        return nil;
+    }
+    size_t numBytesDecrypted = 0;
+    CCCryptorStatus cryptStatus = CCCrypt(kCCDecrypt, kCCAlgorithmAES128, kCCOptionPKCS7Padding | kCCOptionECBMode, keyPtr, kCCBlockSizeAES128, NULL, [decodeData bytes], dataLength, buffer, bufferSize, &numBytesDecrypted);
+    if (cryptStatus == kCCSuccess) {
+        NSString *result = [[NSString alloc] initWithData:[NSData dataWithBytes:(const void *)buffer length:(NSUInteger)numBytesDecrypted] encoding:NSUTF8StringEncoding];
+        free(buffer);
+        buffer = NULL;
+        return result;
+    } else {
+        free(buffer);
+        return nil;
+    }
+}
+
 @end

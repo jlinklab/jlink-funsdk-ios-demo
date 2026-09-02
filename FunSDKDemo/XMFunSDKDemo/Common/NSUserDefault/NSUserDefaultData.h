@@ -12,6 +12,9 @@
 #define KEY_ISScreenVideoCloseCamera @"JFisScreenVideoCloseCamera" //带屏相机关闭摄像头
 #define KEY_ISScreenVideoBackGroundCamera @"JFisScreenVideoBackGroundCamera" //带屏相机切换到后置摄像头
 
+
+#define KEY_DEVICESETDNS @"JFDEVICESETDNS" //设置DNS
+
 ////是否是第一次搜索
 //#define FIRSTSEARCH @"first_search"
 ////是否是第一次排序

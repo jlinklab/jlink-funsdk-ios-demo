@@ -7,6 +7,9 @@
 //
 
 #import "NSString+Extention.h"
+#import <CommonCrypto/CommonCryptor.h>
+#import <CommonCrypto/CommonDigest.h>
+
 @implementation NSString (Extention)
 
 + (NSString *)getTimeStringWihtNumber:(NSInteger)time {
@@ -276,4 +279,53 @@
 
     return cfg; // 由调用方负责 free(cfg)
 }
+/// AES加密
+- (NSString *)AES128EncryptKey:(NSString *)key
+{
+    char keyPtr[kCCKeySizeAES128+1];
+    memset(keyPtr, 0, sizeof(keyPtr));
+    [key getCString:keyPtr maxLength:sizeof(keyPtr) encoding:NSUTF8StringEncoding];
+    NSData* data = [self dataUsingEncoding:NSUTF8StringEncoding];
+    NSUInteger dataLength = [data length];
+    size_t bufferSize = dataLength + kCCBlockSizeAES128;
+    void *buffer = malloc(bufferSize);
+    size_t numBytesEncrypted = 0;
+    CCCryptorStatus cryptStatus = CCCrypt(kCCEncrypt,
+                                          kCCAlgorithmAES128,
+                                          kCCOptionPKCS7Padding|kCCOptionECBMode,
+                                          keyPtr,
+                                          kCCBlockSizeAES128,
+                                          NULL,
+                                          [data bytes],
+                                          dataLength,
+                                          buffer,
+                                          bufferSize,
+                                          &numBytesEncrypted);
+    if (cryptStatus == kCCSuccess) {
+        NSData *resultData = [NSData dataWithBytesNoCopy:buffer length:numBytesEncrypted];
+        return [self hexStringFromData:resultData];
+    }
+    free(buffer);
+    return nil;
+}
+
+// 普通字符串转换为十六进
+- (NSString *)hexStringFromData:(NSData *)data {
+    Byte *bytes = (Byte *)[data bytes];
+    // 下面是Byte 转换为16进制。
+    NSString *hexStr = @"";
+    for(int i=0; i<[data length]; i++) {
+        NSString *newHexStr = [NSString stringWithFormat:@"%x",bytes[i] & 0xff]; //16进制数
+        newHexStr = [newHexStr uppercaseString];
+        
+        if([newHexStr length] == 1) {
+            newHexStr = [NSString stringWithFormat:@"0%@",newHexStr];
+        }
+        
+        hexStr = [hexStr stringByAppendingString:newHexStr];
+        
+    }
+    return hexStr;
+}
+
 @end

@@ -333,66 +333,8 @@ const  NSString * KFisheyeMode = @"Fisheye_model";
 + (NSString *)getDeviceType:(int)type {
     NSString *mDefaultName = TS("Device");
     if (type == XM_DEV_DEV) {
-        mDefaultName = TS("传统监控设备");
-    }else if (type == XM_DEV_SOCKET) {
-        mDefaultName = TS("智能插座");
-    }else if (type == XM_DEV_BULB) {
-        mDefaultName = TS("情景灯泡");
-    }else if (type == XM_DEV_BULB_SOCKET) {
-        mDefaultName = TS("智能灯座");
-    }else if (type == XM_DEV_CAR) {
-        mDefaultName = TS("汽车伴侣");
-    }else if (type == XM_DEV_BEYE) {
-        mDefaultName = TS("大眼睛");
-    }else if (type == XM_DEV_SEYE) {
-        mDefaultName = TS("小眼睛");
-    }else if (type == XM_DEV_ROBOT) {
-        mDefaultName = TS("雄迈摇头机");
-    }else if (type == XM_DEV_SPORT_CAMERA) {
-        mDefaultName = TS("运动摄像机");
-    }else if (type == XM_DEV_FEYE) {
-        mDefaultName = TS("鱼眼小雨点");
-    }else if (type == XM_DEV_FISH_BULB) {
-        mDefaultName = TS("鱼眼灯泡");
-    }else if (type == XM_DEV_BOB) {
-        mDefaultName = TS("小黄人");
-    }else if (type == XM_DEV_MUSIC_BOX) {
-        mDefaultName = TS("Wi-Fi音乐盒");
-    }else if (type == XM_DEV_SPEAKER) {
-        mDefaultName = TS("Wi-Fi音响");
-    }else if (type == XM_DEV_INTELLIGENT_CENTER) {
-        mDefaultName = TS("智联中心");
-    }else if (type == XM_DEV_DASH_CAMERA) {
-        mDefaultName = TS("勇士行车记录仪");
-    }else if (type == XM_DEV_STRIP) {
-        mDefaultName = TS("插排");
-    }else if (type == XM_DEV_DOORLOCK) {
-        mDefaultName = TS("门磁");
-    }else if (type == XM_DEV_DRIVE_BEYE) {
-        mDefaultName = TS("大眼睛行车记录仪");
-    }else if (type == XM_DEV_CENTER_COPY) {
-        mDefaultName = TS("智能中心");
-    }else if (type == XM_DEV_UFO) {
-        mDefaultName = TS("飞碟");
-    }else if (type == XM_DEV_DOORBELL) {
-        mDefaultName = TS("智能门铃");
-    }else if (type == XM_DEV_BULLET) {
-        mDefaultName = TS("雄迈枪机");
-    }else if (type == XM_DEV_GUNLOCK_510) {
-        mDefaultName = TS("雄迈枪机");
-    }else if (type == XM_DEV_DRUM) {
-        mDefaultName = TS("架子鼓");
-    }else if (type == XM_DEV_FEEDER) {
-        mDefaultName = TS("喂食器");
-    }else if (type == XM_DEV_CAT) {
-        mDefaultName = TS("猫眼");
-    }else if (type == XM_DEV_NSEYE) {
-        mDefaultName = TS("直播小雨点");
-    }else if (type == XM_DEV_INTELLIGENT_LOCK) {
-        mDefaultName = TS("门铃锁");
-    }else if (type == CZ_DOORBELL) {
-        mDefaultName = TS("创泽门铃");
-    }else if (type == XM_DEV_LOW_POWER){
+        mDefaultName = TS("常电设备");
+    }else if (type == XM_DEV_DOORBELL){
         mDefaultName = TS("低功耗设备");
     }
     else{
@@ -405,36 +347,7 @@ const  NSString * KFisheyeMode = @"Fisheye_model";
     
     NSMutableArray *array = [[NSMutableArray alloc] initWithCapacity:0];
     [array addObject:[NSNumber numberWithLong:XM_DEV_DEV]];    //0
-    [array addObject:[NSNumber numberWithLong:XM_DEV_SOCKET]]; //插座
-    [array addObject:[NSNumber numberWithLong:XM_DEV_BULB]];    //2 情景灯泡
-    [array addObject:[NSNumber numberWithLong:XM_DEV_BULB_SOCKET]]; //灯座
-    [array addObject:[NSNumber numberWithLong:XM_DEV_CAR]]; //行车记录仪
-    [array addObject:[NSNumber numberWithLong:XM_DEV_BEYE]]; //5 大眼睛
-    [array addObject:[NSNumber numberWithLong:XM_DEV_SEYE]]; //小眼睛
-    [array addObject:[NSNumber numberWithLong:XM_DEV_ROBOT]]; //摇头机
-    [array addObject:[NSNumber numberWithLong:XM_DEV_SPORT_CAMERA]]; //8 运动相机
-    [array addObject:[NSNumber numberWithLong:XM_DEV_FEYE]];//鱼眼 小雨点
-    [array addObject:[NSNumber numberWithLong:XM_DEV_FISH_BULB]]; //10 鱼眼e灯泡
-    [array addObject:[NSNumber numberWithLong:XM_DEV_BOB]]; //小黄人
-    [array addObject:[NSNumber numberWithLong:XM_DEV_MUSIC_BOX]];  //12
-    [array addObject:[NSNumber numberWithLong:XM_DEV_SPEAKER]];
-    [array addObject:[NSNumber numberWithLong:XM_DEV_INTELLIGENT_CENTER]];     //14
-    [array addObject:[NSNumber numberWithLong:XM_DEV_DASH_CAMERA]];               //15 勇士行车记录仪
-    [array addObject:[NSNumber numberWithLong:XM_DEV_STRIP]];
-    [array addObject:[NSNumber numberWithLong:XM_DEV_DOORLOCK]];     //17
-    [array addObject:[NSNumber numberWithLong:XM_DEV_DRIVE_BEYE]];
-    [array addObject:[NSNumber numberWithLong:XM_DEV_CENTER_COPY]]; //19智能中心
-    [array addObject:[NSNumber numberWithLong:XM_DEV_UFO]]; //20 飞碟
-    [array addObject:[NSNumber numberWithLong:XM_DEV_DOORBELL]]; //门铃
-    [array addObject:[NSNumber numberWithLong:XM_DEV_BULLET]]; //E型枪机
-    [array addObject:[NSNumber numberWithLong:XM_DEV_DRUM]];   //23 架子鼓
-    [array addObject:[NSNumber numberWithLong:XM_DEV_GUNLOCK_510]]; //24 摄像机510
-    [array addObject:[NSNumber numberWithLong:XM_DEV_FEEDER]]; //喂食器
-    [array addObject:[NSNumber numberWithLong:XM_DEV_CAT]]; //猫眼
-    [array addObject:[NSNumber numberWithLong:XM_DEV_NSEYE]]; //直播小雨点
-    [array addObject:[NSNumber numberWithLong:XM_DEV_INTELLIGENT_LOCK]]; //门铃所
-    [array addObject:[NSNumber numberWithLong:CZ_DOORBELL]]; //创泽
-    [array addObject:[NSNumber numberWithLong:XM_DEV_LOW_POWER]];//低功耗设备
+    [array addObject:[NSNumber numberWithLong:XM_DEV_DOORBELL]];//低功耗设备
     
     return array;
 }

@@ -12,6 +12,7 @@
 #import "BlueToothToolManager.h"
 #import "DeviceManager.h"
 #import <XMNetInterface/NetInterface.h>
+#import "JFAreaInfoManger.h"
 
 @interface JFRouterSettingController ()<DeviceManagerDelegate>
 /** 路由设置 */
@@ -72,7 +73,7 @@
     // 1、链接成功
     self.blueToothToolManager.blueToothConnectSuccessBlock = ^{
         XMLog(@"[JF]连接蓝牙设备成功!");
-        [self.blueToothToolManager startAddBlueToothDevice:self.wifiName password:self.wifiPwd mac:[NSString xm_deviceMacAddress] version:self.currentDevVersion];
+        [self.blueToothToolManager startAddBlueToothDevice:self.wifiName password:self.wifiPwd mac:[NSString xm_deviceMacAddress] version:self.currentDevVersion dns:[[JFAreaInfoManger sharedManager] urlWithType:DNS_URL countryCode:@"US"]];
     };
     // 2、连接设备失败回调
     self.blueToothToolManager.blueToothConnectFailedBlock = ^(NSError * _Nonnull error) {
@@ -90,9 +91,11 @@
         XMLog(@"[JF]蓝牙配网回调数据 ");
     };
     // 4、蓝牙设备返回数据回调
-    self.blueToothToolManager.blueToothResponseSuccessBlock = ^(NSString * _Nonnull userName, NSString * _Nonnull password, NSString * _Nonnull sn, NSString * _Nonnull ip, NSString * _Nonnull mac, NSString * _Nonnull token, BOOL result) {
+    self.blueToothToolManager.blueToothResponseSuccessBlock = ^(NSString * _Nonnull userName, NSString * _Nonnull password, NSString * _Nonnull sn, NSString * _Nonnull ip, NSString * _Nonnull mac, NSString * _Nonnull token, BOOL result, BOOL setDNSSuccessfully) {
+        [[NSUserDefaults standardUserDefaults] setBool:setDNSSuccessfully forKey:[NSString stringWithFormat:@"%@%@",KEY_DEVICESETDNS,sn]];
         [weak_self blueToothResponseWith:userName password:password sn:sn ip:ip mac:mac token:token result:result];
         XMLog(@"[JF]连接蓝牙设备成功，userName:%@, password:%@, sn:%@, ip:%@, mac:%@, token:%@", userName, password, sn, ip, mac, token);
+        
     };
     // 5、蓝牙设备配网失败
     self.blueToothToolManager.blueToothResponseFailedBlock = ^(JFNetPairingTranscation *resultTranscation) {
@@ -107,7 +110,7 @@
                     
                     UITextField *pswTF = [alertVC.textFields objectAtIndex:0];
                     self.wifiPwd = (NSString *)pswTF.text;
-                    [self.blueToothToolManager startAddBlueToothDevice:self.wifiName password:self.wifiPwd mac:[NSString xm_deviceMacAddress] version:self.currentDevVersion];
+                    [self.blueToothToolManager startAddBlueToothDevice:self.wifiName password:self.wifiPwd mac:[NSString xm_deviceMacAddress] version:self.currentDevVersion dns:[[JFAreaInfoManger sharedManager] urlWithType:DNS_URL countryCode:@"US"]];
                 }];
                 [alertVC addAction:actionCancel];
                 [alertVC addAction:actionOK];

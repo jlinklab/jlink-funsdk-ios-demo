@@ -21,7 +21,7 @@
 @property (nonatomic) int channelNumber;  //通道号
 @property (nonatomic) BOOL isFish;  //是否是全景矫正
 //灯泡相关
-@property (nonatomic, assign) int iSupportCameraWhiteLight; //支持白光灯控制
+@property (nonatomic, assign) int iSupportCameraWhiteLight; //支持白光灯控制，设备SystemFunction配置，通过配置告知APP设备支持的高级功能列表
 @property (nonatomic, assign) int iSupportSoftPhotosensitive; // 球机灯泡配置功能
 @property (nonatomic, copy) NSString *sWorkMode;//白光灯模式
 @property (nonatomic, assign) int iSupportMusicLightBulb;//支持音乐灯

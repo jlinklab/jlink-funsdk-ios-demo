@@ -410,13 +410,6 @@
                     [SVProgressHUD showErrorWithStatus:[NSString stringWithFormat:@"%d",msg->param1] duration:3];
                 }
             }else{
-//                [GUI SendMessag:@"NFOnAddDev" obj:pDevInfo p1:msg->param1];
-//
-//                dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-//                    [SVProgressHUD dismiss];
-//                    [self.navigationController popToRootViewControllerAnimated:YES];
-//                    [[NSNotificationCenter defaultCenter]postNotificationName:SEARCHDEVSTATE object:nil];
-//                });
             }
             
             break;
@@ -426,7 +419,6 @@
             if (msg->param1 < 0) {
                 [SVProgressHUD showErrorWithStatus: [NSString stringWithFormat: @"%d", msg->param1]];
             }else{
-            
                 [self addDeviceWithDeviceName:[self getCameraName]];
             }
         }

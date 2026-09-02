@@ -194,6 +194,7 @@ public:
     JBoolObj        SupportEpitomeRecord;
     JBoolObj        SupportTimingPtzTour;
     JBoolObj        MusicPlay;                             //音乐播放
+    JBoolObj        SetAdditionalDNS;   // 设置DNS
 public:
     OtherFunction(JObject *pParent = NULL, const char *szName = JK_OtherFunction):
     JObject(pParent,szName),
@@ -385,7 +386,8 @@ public:
     SupportTimingPtzTour(this,"SupportTimingPtzTour"),
     SupportEpitomeRecord(this,"SupportEpitomeRecord"),
     AovWorkModeIndieControl(this,"AovWorkModeIndieControl"),
-    MusicPlay(this,"MusicPlay"){
+    MusicPlay(this,"MusicPlay"),
+    SetAdditionalDNS(this, "SetAdditionalDNS"){
     };
     
     ~OtherFunction(void){};

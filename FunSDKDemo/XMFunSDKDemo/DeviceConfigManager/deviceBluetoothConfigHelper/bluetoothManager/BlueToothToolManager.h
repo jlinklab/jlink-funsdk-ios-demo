@@ -91,7 +91,7 @@ typedef NS_ENUM(NSInteger, JLinkDoorLockDevState) {
 #pragma mark - 蓝牙设备返回数据（不管成功失败）
 @property(nonatomic, copy) void(^blueToothResponse)(void);
 #pragma mark - 蓝牙设备返回数据回调
-@property(nonatomic, copy) void(^blueToothResponseSuccessBlock)(NSString *userName,NSString *password,NSString *sn,NSString *ip,NSString *mac,NSString *token,BOOL result);
+@property(nonatomic, copy) void(^blueToothResponseSuccessBlock)(NSString *userName,NSString *password,NSString *sn,NSString *ip,NSString *mac,NSString *token,BOOL result,BOOL setDNSSuccessfully);
 #pragma mark - 蓝牙设备返回数据回调
 @property(nonatomic, copy) void(^blueToothResponseDataSuccessBlock)(NSString *responseStr);
 #pragma mark - 蓝牙设备返回数据回调
@@ -126,7 +126,7 @@ typedef NS_ENUM(NSInteger, JLinkDoorLockDevState) {
 #pragma mark - 断开连接
 -(void)cancelConnection;
 #pragma mark - 开始配网
--(void)startAddBlueToothDevice:(NSString *)ssid password:(NSString *)password mac:(NSString *)Mac version:(NSString *)version;
+-(void)startAddBlueToothDevice:(NSString *)ssid password:(NSString *)password mac:(NSString *)Mac version:(NSString *)version dns:(NSString *)dns;
 +(instancetype)sharedBlueToothToolManager;
 #pragma mark - 获取蓝牙是否打开状态
 -(BOOL)getBlueToothOpenState;

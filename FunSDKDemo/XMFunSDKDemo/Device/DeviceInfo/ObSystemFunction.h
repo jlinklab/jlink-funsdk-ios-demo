@@ -81,4 +81,9 @@
 @property (nonatomic,assign) BOOL supportPTZDirectionControl;   //是否支持云台能力
 
 @property (nonatomic,assign) BOOL supportNet4GDualSim;   //4G设备支持双卡
+
+@property (nonatomic,assign) BOOL supportSetAdditionalDNS; ////支持设置DNS
+
+@property (nonatomic,assign) BOOL SupportScaleTwoLens;//双目设备端放大
+@property (nonatomic,assign) BOOL SupportScaleThreeLens;//三目设备端放大
 @end

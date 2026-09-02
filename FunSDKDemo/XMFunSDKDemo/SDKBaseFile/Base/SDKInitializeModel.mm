@@ -51,7 +51,8 @@
     Fun_InitLanguage([[[NSBundle mainBundle] pathForResource:language ofType:@"txt"] UTF8String]);
     
     //设置打印和运行日志保存，如不需要，则可以注释掉
-    Fun_LogInit(FUN_RegWnd((__bridge LP_WND_OBJ)self), "", 0, "");
+    NSString *logPath = [NSString GetDocumentPathWith:@"FunSDKLog.txt"];
+    Fun_LogInit(FUN_RegWnd((__bridge LP_WND_OBJ)self), "", 0, [logPath UTF8String],3);
 }
 
 //2、初始化app证书和APPKEY

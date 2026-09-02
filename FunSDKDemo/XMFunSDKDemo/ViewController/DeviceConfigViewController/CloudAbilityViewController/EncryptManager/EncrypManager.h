@@ -16,6 +16,9 @@ NS_ASSUME_NONNULL_BEGIN
 + (NSString *)encodeDesWithString:(NSString *)str;
 + (NSString *)decodeDesWithString:(NSString *)str;
 
+//MARK: AES特定密钥解密
++ (NSString *__nullable)decodeAesWithString:(NSString *)str secretKey:(NSString *)key;
+
 @end
 
 NS_ASSUME_NONNULL_END
