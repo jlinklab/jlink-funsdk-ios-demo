@@ -1,0 +1,30 @@
+//
+//  SystemInfoConfig.h
+//  FunSDKDemo
+//
+//
+
+/***
+ 
+ 获取设备基本信息 SystemInfo
+ 
+*****/
+@protocol SystemInfoConfigDelegate <NSObject>
+//获取能力级回调信息
+- (void)SystemInfoConfigGetResult:(NSInteger)result;
+@end
+
+#import "ConfigControllerBase.h"
+
+typedef void(^GetSystemInfoBlock)(int result);
+
+@interface SystemInfoConfig : ConfigControllerBase
+
+@property (nonatomic, copy) GetSystemInfoBlock getSystemInfoBlock;
+@property (nonatomic, assign) id <SystemInfoConfigDelegate> delegate;
+
+#pragma mark - 通过设备序列号获取设备Systeminfo
+- (void)getSystemInfo;
+- (void)getSystemInfoEX;
+- (void)getSystemInfoCompletion:(GetSystemInfoBlock)completion;
+@end

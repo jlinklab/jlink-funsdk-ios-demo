@@ -1,0 +1,21 @@
+//
+//  RegisterViewController.h
+//  FunSDKDemo
+//
+//
+
+/**
+ 
+账号注册功能
+ *1、输入邮箱或者手机号（仅中国大陆支持手机号）获取验证码 （如果有传入手机号区号，则需要进行）
+ *2、按照格式要求输入用户名密码以及验证码
+ *3、调用注册接口注册
+ *4、如果验证码获取不到，可以跳过验证码，传空值直接注册
+ *
+ */
+
+#import <UIKit/UIKit.h>
+
+@interface RegisterViewController : UIViewController
+
+@end

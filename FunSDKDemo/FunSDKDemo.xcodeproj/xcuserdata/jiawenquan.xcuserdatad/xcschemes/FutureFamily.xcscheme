@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "82214338198F0FAC009AEEB3"
-               BuildableName = "XM030.app"
+               BuildableName = "030.app"
                BlueprintName = "FutureFamily"
                ReferencedContainer = "container:&#x672a;&#x6765;&#x5bb6;&#x5ead;.xcodeproj">
             </BuildableReference>
@@ -33,7 +33,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "82214338198F0FAC009AEEB3"
-            BuildableName = "XM030.app"
+            BuildableName = "030.app"
             BlueprintName = "FutureFamily"
             ReferencedContainer = "container:&#x672a;&#x6765;&#x5bb6;&#x5ead;.xcodeproj">
          </BuildableReference>
@@ -56,7 +56,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "82214338198F0FAC009AEEB3"
-            BuildableName = "XM030.app"
+            BuildableName = "030.app"
             BlueprintName = "FutureFamily"
             ReferencedContainer = "container:&#x672a;&#x6765;&#x5bb6;&#x5ead;.xcodeproj">
          </BuildableReference>
@@ -75,7 +75,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "82214338198F0FAC009AEEB3"
-            BuildableName = "XM030.app"
+            BuildableName = "030.app"
             BlueprintName = "FutureFamily"
             ReferencedContainer = "container:&#x672a;&#x6765;&#x5bb6;&#x5ead;.xcodeproj">
          </BuildableReference>

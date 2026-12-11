@@ -1,0 +1,33 @@
+//
+//  CommonControl.h
+//  FunSDKDemo
+//
+//
+typedef enum deviceInfo {
+    typeNone = 0,
+    Iphone4 = 1,
+    Iphone5 = 2,
+    Iphone6 = 3,
+    Iphone6P = 4,
+    Iphone7 = 6,
+    Iphone7P = 7,
+    Iphone8 = 8,
+    Iphone8P = 9,
+    IphoneX = 10,
+    IphoneXS = 11,
+    IphoneXR = 12,
+    IphoneXSM = 13,
+    Iphone14 = 14,
+} deviceInfo;
+#import <Foundation/Foundation.h>
+
+@interface CommonControl : NSObject
+
+@property (nonatomic) enum deviceInfo iponeVersion;
+
++(id)getInstance;
+
+//获取手机信息
+- (int)getDeviceString;
+
+@end

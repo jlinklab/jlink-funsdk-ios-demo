@@ -15,7 +15,7 @@
 		0EA2BE35290A5806008052E1 /* ShareDeviceGatherVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 0EA2BE29290A5806008052E1 /* ShareDeviceGatherVC.m */; };
 		0EA2BE36290A5806008052E1 /* DeviceShareManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 0EA2BE2B290A5806008052E1 /* DeviceShareManager.mm */; };
 		0EA2BE37290A5806008052E1 /* ShareToMeVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 0EA2BE2E290A5806008052E1 /* ShareToMeVC.m */; };
-		0EDBDBC428853E07007ED584 /* XMFileListCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 0EDBDBC228853E07007ED584 /* XMFileListCell.m */; };
+		0EDBDBC428853E07007ED584 /* FileListCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 0EDBDBC228853E07007ED584 /* FileListCell.m */; };
 		1F045E7A24B06826000A30F6 /* libfisheye.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 1F045E7824B06826000A30F6 /* libfisheye.a */; };
 		1F045E7B24B06826000A30F6 /* libFSCalendar.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 1F045E7924B06826000A30F6 /* libFSCalendar.a */; };
 		1F04AB892CC24D16007E143D /* JFPIDManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1F04AB882CC24D16007E143D /* JFPIDManager.mm */; };
@@ -123,14 +123,14 @@
 		1F9DE9532C92E70D00C9D065 /* DetectCryDetectionManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE94E2C92E70D00C9D065 /* DetectCryDetectionManager.mm */; };
 		1F9DE9542C92E70D00C9D065 /* DetectCarShapeDetectionManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE94F2C92E70D00C9D065 /* DetectCarShapeDetectionManager.mm */; };
 		1F9DE9552C92E70D00C9D065 /* DetectVolumeDetectionManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE9502C92E70D00C9D065 /* DetectVolumeDetectionManager.mm */; };
-		1F9DE9582C92E80800C9D065 /* XMTriggerCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE9562C92E80800C9D065 /* XMTriggerCell.m */; };
-		1F9DE95B2C92E83600C9D065 /* XMbottomTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE95A2C92E83600C9D065 /* XMbottomTableViewCell.m */; };
-		1F9DE95E2C93020400C9D065 /* XMFbExtraStateCtrlManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE95D2C93020400C9D065 /* XMFbExtraStateCtrlManager.mm */; };
+		1F9DE9582C92E80800C9D065 /* TriggerCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE9562C92E80800C9D065 /* TriggerCell.m */; };
+		1F9DE95B2C92E83600C9D065 /* BottomTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE95A2C92E83600C9D065 /* BottomTableViewCell.m */; };
+		1F9DE95E2C93020400C9D065 /* FbExtraStateCtrlManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE95D2C93020400C9D065 /* FbExtraStateCtrlManager.mm */; };
 		1F9DE9622C93037A00C9D065 /* HumanRuleLimitManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE9612C93037A00C9D065 /* HumanRuleLimitManager.mm */; };
 		1F9DE9652C93067600C9D065 /* JFWakeUpManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE9642C93067600C9D065 /* JFWakeUpManager.mm */; };
 		1F9DE9682C9306B700C9D065 /* JFNewAlarmSliderValueCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE9662C9306B700C9D065 /* JFNewAlarmSliderValueCell.m */; };
 		1F9DE96B2C93084400C9D065 /* JFLeftSelectRightArrowCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE96A2C93084400C9D065 /* JFLeftSelectRightArrowCell.m */; };
-		1F9DE96E2C93087700C9D065 /* XMResizeButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE96D2C93087700C9D065 /* XMResizeButton.m */; };
+		1F9DE96E2C93087700C9D065 /* ResizeButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE96D2C93087700C9D065 /* ResizeButton.m */; };
 		1F9DE9742C93169E00C9D065 /* JFPointsLineView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE9702C93169E00C9D065 /* JFPointsLineView.m */; };
 		1F9DE9752C93169E00C9D065 /* JFLineChartView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE9712C93169E00C9D065 /* JFLineChartView.m */; };
 		1F9DE9792C93175000C9D065 /* JFSegment.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F9DE9782C93175000C9D065 /* JFSegment.m */; };
@@ -411,10 +411,10 @@
 		223C3FE82BF5E2CE00EB17E0 /* AudioUnitAECRecorder.m in Sources */ = {isa = PBXBuildFile; fileRef = 223C3FE22BF5E2CE00EB17E0 /* AudioUnitAECRecorder.m */; };
 		225F088D2C6B52DA00DB7907 /* SmartSecurityVC.mm in Sources */ = {isa = PBXBuildFile; fileRef = 225F088C2C6B52DA00DB7907 /* SmartSecurityVC.mm */; };
 		225F08912C6B592700DB7907 /* BaseStationSoundSettingCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 225F08902C6B592700DB7907 /* BaseStationSoundSettingCell.m */; };
-		225F08952C6B59C000DB7907 /* XMItemSelectViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 225F08932C6B59C000DB7907 /* XMItemSelectViewController.m */; };
+		225F08952C6B59C000DB7907 /* ItemSelectViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 225F08932C6B59C000DB7907 /* ItemSelectViewController.m */; };
 		225F08982C6B5BA400DB7907 /* PirTimeSectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 225F08962C6B5BA400DB7907 /* PirTimeSectionViewController.m */; };
-		225F089B2C6B5C2A00DB7907 /* XMAlarmPeriodModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 225F08992C6B5C2900DB7907 /* XMAlarmPeriodModel.m */; };
-		225F089E2C6B5C8300DB7907 /* XMAlarmPeriodDetailController.m in Sources */ = {isa = PBXBuildFile; fileRef = 225F089D2C6B5C8300DB7907 /* XMAlarmPeriodDetailController.m */; };
+		225F089B2C6B5C2A00DB7907 /* AlarmPeriodModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 225F08992C6B5C2900DB7907 /* AlarmPeriodModel.m */; };
+		225F089E2C6B5C8300DB7907 /* AlarmPeriodDetailController.m in Sources */ = {isa = PBXBuildFile; fileRef = 225F089D2C6B5C8300DB7907 /* AlarmPeriodDetailController.m */; };
 		225F08A12C6B5D4600DB7907 /* JFLeftTitleRightTitleArrowCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 225F08A02C6B5D4600DB7907 /* JFLeftTitleRightTitleArrowCell.m */; };
 		225F08A42C6B5E2000DB7907 /* MyDatePickerView.m in Sources */ = {isa = PBXBuildFile; fileRef = 225F08A32C6B5E2000DB7907 /* MyDatePickerView.m */; };
 		225F08A72C6B728100DB7907 /* CircleWeekChoseCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 225F08A62C6B728100DB7907 /* CircleWeekChoseCell.m */; };
@@ -422,7 +422,7 @@
 		225F08AE2C6B779300DB7907 /* HumanDetectManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 225F08AC2C6B779300DB7907 /* HumanDetectManager.mm */; };
 		225F08B32C6B7AB900DB7907 /* OrderListItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 225F08B22C6B7AB900DB7907 /* OrderListItem.m */; };
 		225F08B62C6B7BE600DB7907 /* TitleSwitchCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 225F08B42C6B7BE600DB7907 /* TitleSwitchCell.m */; };
-		225F0D932C6B7C9D00DB7907 /* XMUISwitch.m in Sources */ = {isa = PBXBuildFile; fileRef = 225F0D922C6B7C9D00DB7907 /* XMUISwitch.m */; };
+		225F0D932C6B7C9D00DB7907 /* CustomUISwitch.m in Sources */ = {isa = PBXBuildFile; fileRef = 225F0D922C6B7C9D00DB7907 /* CustomUISwitch.m */; };
 		225F0D962C6B80B700DB7907 /* HumanRuleLimitAbilityManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 225F0D952C6B80B700DB7907 /* HumanRuleLimitAbilityManager.mm */; };
 		225F0D9B2C6C497C00DB7907 /* SliderOnlyCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 225F0D9A2C6C497C00DB7907 /* SliderOnlyCell.m */; };
 		2282ADA92C1C32B2004ABF74 /* EpitomeRecordConfig.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2282ADA82C1C32B2004ABF74 /* EpitomeRecordConfig.mm */; };
@@ -455,7 +455,7 @@
 		22FAE12E2BF4908700FA1C8C /* VideoIntercomManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 22FAE1242BF4908600FA1C8C /* VideoIntercomManager.mm */; };
 		22FAE12F2BF4908700FA1C8C /* JFCaptureManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 22FAE1262BF4908600FA1C8C /* JFCaptureManager.m */; };
 		22FAE1302BF4908700FA1C8C /* VideoIntercomVC.mm in Sources */ = {isa = PBXBuildFile; fileRef = 22FAE1272BF4908600FA1C8C /* VideoIntercomVC.mm */; };
-		22FE68CA2B999EA8003EC7A3 /* XMDeviceOrientationManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 22FE68C82B999EA8003EC7A3 /* XMDeviceOrientationManager.m */; };
+		22FE68CA2B999EA8003EC7A3 /* DeviceOrientationManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 22FE68C82B999EA8003EC7A3 /* DeviceOrientationManager.m */; };
 		22FE68CE2B999EEE003EC7A3 /* PhoneInfoManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 22FE68CD2B999EEE003EC7A3 /* PhoneInfoManager.m */; };
 		22FE68D02B99A313003EC7A3 /* VRGLViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = 22FE68CF2B99A313003EC7A3 /* VRGLViewController.mm */; };
 		2927391A2546593B0044D955 /* ChannelTitleConfig.mm in Sources */ = {isa = PBXBuildFile; fileRef = 292739192546593B0044D955 /* ChannelTitleConfig.mm */; };
@@ -478,8 +478,8 @@
 		6C05D90422D32A7A00BCDB07 /* AutoCruiseVC.mm in Sources */ = {isa = PBXBuildFile; fileRef = 6C05D90322D32A7A00BCDB07 /* AutoCruiseVC.mm */; };
 		6C15D5B0228D4EDC00AFDE31 /* AudioInputConfig.mm in Sources */ = {isa = PBXBuildFile; fileRef = 6C15D5AF228D4EDC00AFDE31 /* AudioInputConfig.mm */; };
 		6C21E52C224DE4D000F2F4EA /* UIColor+Util.m in Sources */ = {isa = PBXBuildFile; fileRef = 6C21E526224DE4D000F2F4EA /* UIColor+Util.m */; };
-		6C21E52D224DE4D000F2F4EA /* XMLinkWallSwitchCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 6C21E527224DE4D000F2F4EA /* XMLinkWallSwitchCell.m */; };
-		6C21E52F224DE4D000F2F4EA /* XMWallSwitchView.m in Sources */ = {isa = PBXBuildFile; fileRef = 6C21E529224DE4D000F2F4EA /* XMWallSwitchView.m */; };
+		6C21E52D224DE4D000F2F4EA /* LinkWallSwitchCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 6C21E527224DE4D000F2F4EA /* LinkWallSwitchCell.m */; };
+		6C21E52F224DE4D000F2F4EA /* WallSwitchView.m in Sources */ = {isa = PBXBuildFile; fileRef = 6C21E529224DE4D000F2F4EA /* WallSwitchView.m */; };
 		6C21E53F224DE51000F2F4EA /* CAAnimation+WAnimation.m in Sources */ = {isa = PBXBuildFile; fileRef = 6C21E532224DE51000F2F4EA /* CAAnimation+WAnimation.m */; };
 		6C21E540224DE51000F2F4EA /* UIBarButtonItem+WZLBadge.m in Sources */ = {isa = PBXBuildFile; fileRef = 6C21E537224DE51000F2F4EA /* UIBarButtonItem+WZLBadge.m */; };
 		6C21E541224DE51000F2F4EA /* UITabBarItem+WZLBadge.m in Sources */ = {isa = PBXBuildFile; fileRef = 6C21E538224DE51000F2F4EA /* UITabBarItem+WZLBadge.m */; };
@@ -587,7 +587,7 @@
 		96745B7821DDEDD200DC7D66 /* CloudVideoViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = 96745B7721DDEDD200DC7D66 /* CloudVideoViewController.mm */; };
 		96745B7D21DDFBED00DC7D66 /* CloudPhotoConfig.mm in Sources */ = {isa = PBXBuildFile; fileRef = 96745B7C21DDFBED00DC7D66 /* CloudPhotoConfig.mm */; };
 		96745B8021DE263C00DC7D66 /* CloudphotoDayVController.mm in Sources */ = {isa = PBXBuildFile; fileRef = 96745B7F21DE263C00DC7D66 /* CloudphotoDayVController.mm */; };
-		96745B8321DEEEDE00DC7D66 /* XMAlarmMsgResource.m in Sources */ = {isa = PBXBuildFile; fileRef = 96745B8121DEEEDE00DC7D66 /* XMAlarmMsgResource.m */; };
+		96745B8321DEEEDE00DC7D66 /* AlarmMsgResource.m in Sources */ = {isa = PBXBuildFile; fileRef = 96745B8121DEEEDE00DC7D66 /* AlarmMsgResource.m */; };
 		96A0FFFB21CDCCBD00D3F459 /* AnalyzeConfig.mm in Sources */ = {isa = PBXBuildFile; fileRef = 96A0FFFA21CDCCBD00D3F459 /* AnalyzeConfig.mm */; };
 		96B081DD225C781700059D2C /* DoorUnlockConfig.mm in Sources */ = {isa = PBXBuildFile; fileRef = 96B081DC225C781700059D2C /* DoorUnlockConfig.mm */; };
 		96B081E4225D937700059D2C /* DoorTempPasswordConfig.mm in Sources */ = {isa = PBXBuildFile; fileRef = 96B081E3225D937700059D2C /* DoorTempPasswordConfig.mm */; };
@@ -714,7 +714,7 @@
 		96C6B5C421BB6869000B32E7 /* DeviceAddViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 96C6B49821BB6868000B32E7 /* DeviceAddViewController.m */; };
 		96C6B5C521BB6869000B32E7 /* MainViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = 96C6B49B21BB6868000B32E7 /* MainViewController.mm */; };
 		96C6B5C621BB6869000B32E7 /* CYGLKView.m in Sources */ = {isa = PBXBuildFile; fileRef = 96C6B4A021BB6868000B32E7 /* CYGLKView.m */; };
-		96C6B5C721BB6869000B32E7 /* XMPlayerVC.mm in Sources */ = {isa = PBXBuildFile; fileRef = 96C6B4A221BB6868000B32E7 /* XMPlayerVC.mm */; };
+		96C6B5C721BB6869000B32E7 /* PlayerVC.mm in Sources */ = {isa = PBXBuildFile; fileRef = 96C6B4A221BB6868000B32E7 /* PlayerVC.mm */; };
 		96C6B5C821BB6869000B32E7 /* PhotosViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = 96C6B4A421BB6868000B32E7 /* PhotosViewController.mm */; };
 		96C6B5C921BB6869000B32E7 /* FishPlayControl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 96C6B4A721BB6868000B32E7 /* FishPlayControl.mm */; };
 		96C6B5CA21BB6869000B32E7 /* PlayFunctionView.m in Sources */ = {isa = PBXBuildFile; fileRef = 96C6B4AA21BB6868000B32E7 /* PlayFunctionView.m */; };
@@ -746,20 +746,20 @@
 		96E773FB22607D69008BA52D /* DoorMessageTotalViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = 96E773FA22607D69008BA52D /* DoorMessageTotalViewController.mm */; };
 		96E77402226470AD008BA52D /* NoDisturbingConfig.mm in Sources */ = {isa = PBXBuildFile; fileRef = 96E77401226470AD008BA52D /* NoDisturbingConfig.mm */; };
 		96E7740622647544008BA52D /* NoDisturbingViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = 96E7740522647544008BA52D /* NoDisturbingViewController.mm */; };
-		96EFBCC421BB966A005EBA5A /* xmjp_beye.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3321BB966A005EBA5A /* xmjp_beye.png */; };
-		96EFBCC521BB966A005EBA5A /* xmjp_bob.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3421BB966A005EBA5A /* xmjp_bob.png */; };
-		96EFBCC621BB966A005EBA5A /* xmjp_bulb.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3521BB966A005EBA5A /* xmjp_bulb.png */; };
-		96EFBCC721BB966A005EBA5A /* xmjp_bulbsocket.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3621BB966A005EBA5A /* xmjp_bulbsocket.png */; };
-		96EFBCC821BB966A005EBA5A /* xmjp_camera.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3721BB966A005EBA5A /* xmjp_camera.png */; };
-		96EFBCC921BB966A005EBA5A /* xmjp_car.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3821BB966A005EBA5A /* xmjp_car.png */; };
-		96EFBCCA21BB966A005EBA5A /* xmjp_cloudbox.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3921BB966A005EBA5A /* xmjp_cloudbox.png */; };
-		96EFBCCB21BB966A005EBA5A /* xmjp_cloudbox_klok.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3A21BB966A005EBA5A /* xmjp_cloudbox_klok.png */; };
-		96EFBCCC21BB966A005EBA5A /* xmjp_fbulb.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3B21BB966A005EBA5A /* xmjp_fbulb.png */; };
-		96EFBCCD21BB966A005EBA5A /* xmjp_feye.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3C21BB966A005EBA5A /* xmjp_feye.png */; };
-		96EFBCCE21BB966A005EBA5A /* xmjp_mov.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3D21BB966A005EBA5A /* xmjp_mov.png */; };
-		96EFBCCF21BB966A005EBA5A /* xmjp_rotot.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3E21BB966A005EBA5A /* xmjp_rotot.png */; };
-		96EFBCD021BB966A005EBA5A /* xmjp_seye.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3F21BB966A005EBA5A /* xmjp_seye.png */; };
-		96EFBCD121BB966A005EBA5A /* xmjp_socket.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC4021BB966A005EBA5A /* xmjp_socket.png */; };
+		96EFBCC421BB966A005EBA5A /* jp_beye.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3321BB966A005EBA5A /* jp_beye.png */; };
+		96EFBCC521BB966A005EBA5A /* jp_bob.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3421BB966A005EBA5A /* jp_bob.png */; };
+		96EFBCC621BB966A005EBA5A /* jp_bulb.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3521BB966A005EBA5A /* jp_bulb.png */; };
+		96EFBCC721BB966A005EBA5A /* jp_bulbsocket.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3621BB966A005EBA5A /* jp_bulbsocket.png */; };
+		96EFBCC821BB966A005EBA5A /* jp_camera.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3721BB966A005EBA5A /* jp_camera.png */; };
+		96EFBCC921BB966A005EBA5A /* jp_car.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3821BB966A005EBA5A /* jp_car.png */; };
+		96EFBCCA21BB966A005EBA5A /* jp_cloudbox.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3921BB966A005EBA5A /* jp_cloudbox.png */; };
+		96EFBCCB21BB966A005EBA5A /* jp_cloudbox_klok.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3A21BB966A005EBA5A /* jp_cloudbox_klok.png */; };
+		96EFBCCC21BB966A005EBA5A /* jp_fbulb.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3B21BB966A005EBA5A /* jp_fbulb.png */; };
+		96EFBCCD21BB966A005EBA5A /* jp_feye.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3C21BB966A005EBA5A /* jp_feye.png */; };
+		96EFBCCE21BB966A005EBA5A /* jp_mov.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3D21BB966A005EBA5A /* jp_mov.png */; };
+		96EFBCCF21BB966A005EBA5A /* jp_rotot.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3E21BB966A005EBA5A /* jp_rotot.png */; };
+		96EFBCD021BB966A005EBA5A /* jp_seye.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC3F21BB966A005EBA5A /* jp_seye.png */; };
+		96EFBCD121BB966A005EBA5A /* jp_socket.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC4021BB966A005EBA5A /* jp_socket.png */; };
 		96EFBCD221BB966A005EBA5A /* icon_funsdk.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC4121BB966A005EBA5A /* icon_funsdk.png */; };
 		96EFBCD321BB966A005EBA5A /* icon_hide_nor.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC4221BB966A005EBA5A /* icon_hide_nor.png */; };
 		96EFBCD421BB966A005EBA5A /* icon_hide_sel.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EFBC4321BB966A005EBA5A /* icon_hide_sel.png */; };
@@ -864,6 +864,7 @@
 		96FF06BE21E4A249006CFBA3 /* libbz2.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 96FF06BD21E4A249006CFBA3 /* libbz2.tbd */; };
 		96FF06C021E4A254006CFBA3 /* libresolv.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 96FF06BF21E4A254006CFBA3 /* libresolv.tbd */; };
 		96FF06C221E4A263006CFBA3 /* libiconv.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 96FF06C121E4A263006CFBA3 /* libiconv.tbd */; };
+		A1B2C3D4E5F60718293A4B01 /* DevAovPowerModeParamManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B03 /* DevAovPowerModeParamManager.mm */; };
 		AA1E377E82C301865430884E /* libPods-FunSDKDemo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5E771573D4C903F4D442E39C /* libPods-FunSDKDemo.a */; };
 		C1D50C832A7740E9002DA8A6 /* bluetooth_radar_search_icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C1D50C812A7740E8002DA8A6 /* bluetooth_radar_search_icon@2x.png */; };
 		C1D50C842A7740E9002DA8A6 /* bluetooth_radar_search_icon.png in Resources */ = {isa = PBXBuildFile; fileRef = C1D50C822A7740E8002DA8A6 /* bluetooth_radar_search_icon.png */; };
@@ -884,11 +885,11 @@
 		C1E557E92A73872E006F5171 /* NSDate+Ex.m in Sources */ = {isa = PBXBuildFile; fileRef = C1E557E72A73872E006F5171 /* NSDate+Ex.m */; };
 		C1EDEF6C2A74BE20008F7ABE /* JFUserAuthorizationManager.m in Sources */ = {isa = PBXBuildFile; fileRef = C1EDEF6B2A74BE20008F7ABE /* JFUserAuthorizationManager.m */; };
 		C1EDEF702A74EBCE008F7ABE /* JFBluetoothModeAddDevController.mm in Sources */ = {isa = PBXBuildFile; fileRef = C1EDEF6F2A74EBCE008F7ABE /* JFBluetoothModeAddDevController.mm */; };
-		C1EDEF732A74FD64008F7ABE /* UIViewController+XMController.m in Sources */ = {isa = PBXBuildFile; fileRef = C1EDEF712A74FD64008F7ABE /* UIViewController+XMController.m */; };
-		C1EDEF762A74FD8A008F7ABE /* UIAlertController+XMAlertController.m in Sources */ = {isa = PBXBuildFile; fileRef = C1EDEF752A74FD8A008F7ABE /* UIAlertController+XMAlertController.m */; };
-		C1EDEF7A2A7508D6008F7ABE /* XMRadarView.m in Sources */ = {isa = PBXBuildFile; fileRef = C1EDEF792A7508D6008F7ABE /* XMRadarView.m */; };
+		C1EDEF732A74FD64008F7ABE /* UIViewController+Controller.m in Sources */ = {isa = PBXBuildFile; fileRef = C1EDEF712A74FD64008F7ABE /* UIViewController+Controller.m */; };
+		C1EDEF762A74FD8A008F7ABE /* UIAlertController+AlertController.m in Sources */ = {isa = PBXBuildFile; fileRef = C1EDEF752A74FD8A008F7ABE /* UIAlertController+AlertController.m */; };
+		C1EDEF7A2A7508D6008F7ABE /* RadarView.m in Sources */ = {isa = PBXBuildFile; fileRef = C1EDEF792A7508D6008F7ABE /* RadarView.m */; };
 		C1EDEF7E2A750A03008F7ABE /* Masonry.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C1EDEF7D2A750A03008F7ABE /* Masonry.framework */; };
-		C1EDEF812A7510C8008F7ABE /* XMSearchedDev.m in Sources */ = {isa = PBXBuildFile; fileRef = C1EDEF802A7510C8008F7ABE /* XMSearchedDev.m */; };
+		C1EDEF812A7510C8008F7ABE /* SearchedDev.m in Sources */ = {isa = PBXBuildFile; fileRef = C1EDEF802A7510C8008F7ABE /* SearchedDev.m */; };
 		CF6A2E20299CDD84005663A7 /* DayNightModelViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = CF6A2E1E299CDD84005663A7 /* DayNightModelViewController.mm */; };
 		CF6A2E26299E1F8B005663A7 /* SystemInfoManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = CF6A2E25299E1F8B005663A7 /* SystemInfoManager.mm */; };
 		CF6A2E29299E2078005663A7 /* FunSDKBaseObject.mm in Sources */ = {isa = PBXBuildFile; fileRef = CF6A2E27299E2078005663A7 /* FunSDKBaseObject.mm */; };
@@ -926,8 +927,8 @@
 		0EA2BE2C290A5806008052E1 /* ShareDeviceGatherVC.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ShareDeviceGatherVC.h; sourceTree = "<group>"; };
 		0EA2BE2E290A5806008052E1 /* ShareToMeVC.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ShareToMeVC.m; sourceTree = "<group>"; };
 		0EA2BE2F290A5806008052E1 /* ShareToMeVC.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ShareToMeVC.h; sourceTree = "<group>"; };
-		0EDBDBC228853E07007ED584 /* XMFileListCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMFileListCell.m; sourceTree = "<group>"; };
-		0EDBDBC328853E07007ED584 /* XMFileListCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMFileListCell.h; sourceTree = "<group>"; };
+		0EDBDBC228853E07007ED584 /* FileListCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FileListCell.m; sourceTree = "<group>"; };
+		0EDBDBC328853E07007ED584 /* FileListCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FileListCell.h; sourceTree = "<group>"; };
 		1F045E6424A8BC98000A30F6 /* Photos.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Photos.framework; path = System/Library/Frameworks/Photos.framework; sourceTree = SDKROOT; };
 		1F045E6624A8C107000A30F6 /* PhotosUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PhotosUI.framework; path = System/Library/Frameworks/PhotosUI.framework; sourceTree = SDKROOT; };
 		1F045E7824B06826000A30F6 /* libfisheye.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libfisheye.a; sourceTree = "<group>"; };
@@ -983,7 +984,7 @@
 		1F4BB50C22CDC72100D9D50F /* Detect_HumanDetection.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Detect_HumanDetection.h; sourceTree = "<group>"; };
 		1F4BB50D22CDC72100D9D50F /* RuleRegion.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RuleRegion.h; sourceTree = "<group>"; };
 		1F4BB50E22CDC72100D9D50F /* PedRule.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PedRule.h; sourceTree = "<group>"; };
-		1F6054EB22A647210043061E /* libzbar.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libzbar.a; path = XMFunSDKDemo/Supporting/Libraries/libzbar.a; sourceTree = "<group>"; };
+		1F6054EB22A647210043061E /* libzbar.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libzbar.a; path = FunSDKDemo/Supporting/Libraries/libzbar.a; sourceTree = "<group>"; };
 		1F60550422A647630043061E /* mask.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mask.h; sourceTree = "<group>"; };
 		1F60550522A647630043061E /* qrinput.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = qrinput.h; sourceTree = "<group>"; };
 		1F60550622A647630043061E /* bitstream.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = bitstream.m; sourceTree = "<group>"; };
@@ -1150,12 +1151,12 @@
 		1F9DE94E2C92E70D00C9D065 /* DetectCryDetectionManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DetectCryDetectionManager.mm; sourceTree = "<group>"; };
 		1F9DE94F2C92E70D00C9D065 /* DetectCarShapeDetectionManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DetectCarShapeDetectionManager.mm; sourceTree = "<group>"; };
 		1F9DE9502C92E70D00C9D065 /* DetectVolumeDetectionManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DetectVolumeDetectionManager.mm; sourceTree = "<group>"; };
-		1F9DE9562C92E80800C9D065 /* XMTriggerCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMTriggerCell.m; sourceTree = "<group>"; };
-		1F9DE9572C92E80800C9D065 /* XMTriggerCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMTriggerCell.h; sourceTree = "<group>"; };
-		1F9DE9592C92E83600C9D065 /* XMbottomTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMbottomTableViewCell.h; sourceTree = "<group>"; };
-		1F9DE95A2C92E83600C9D065 /* XMbottomTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMbottomTableViewCell.m; sourceTree = "<group>"; };
-		1F9DE95C2C93020400C9D065 /* XMFbExtraStateCtrlManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMFbExtraStateCtrlManager.h; sourceTree = "<group>"; };
-		1F9DE95D2C93020400C9D065 /* XMFbExtraStateCtrlManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = XMFbExtraStateCtrlManager.mm; sourceTree = "<group>"; };
+		1F9DE9562C92E80800C9D065 /* TriggerCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TriggerCell.m; sourceTree = "<group>"; };
+		1F9DE9572C92E80800C9D065 /* TriggerCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TriggerCell.h; sourceTree = "<group>"; };
+		1F9DE9592C92E83600C9D065 /* BottomTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BottomTableViewCell.h; sourceTree = "<group>"; };
+		1F9DE95A2C92E83600C9D065 /* BottomTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BottomTableViewCell.m; sourceTree = "<group>"; };
+		1F9DE95C2C93020400C9D065 /* FbExtraStateCtrlManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FbExtraStateCtrlManager.h; sourceTree = "<group>"; };
+		1F9DE95D2C93020400C9D065 /* FbExtraStateCtrlManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = FbExtraStateCtrlManager.mm; sourceTree = "<group>"; };
 		1F9DE9602C93037A00C9D065 /* HumanRuleLimitManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HumanRuleLimitManager.h; sourceTree = "<group>"; };
 		1F9DE9612C93037A00C9D065 /* HumanRuleLimitManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = HumanRuleLimitManager.mm; sourceTree = "<group>"; };
 		1F9DE9632C93067600C9D065 /* JFWakeUpManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JFWakeUpManager.h; sourceTree = "<group>"; };
@@ -1164,8 +1165,8 @@
 		1F9DE9672C9306B700C9D065 /* JFNewAlarmSliderValueCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JFNewAlarmSliderValueCell.h; sourceTree = "<group>"; };
 		1F9DE9692C93084400C9D065 /* JFLeftSelectRightArrowCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JFLeftSelectRightArrowCell.h; sourceTree = "<group>"; };
 		1F9DE96A2C93084400C9D065 /* JFLeftSelectRightArrowCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JFLeftSelectRightArrowCell.m; sourceTree = "<group>"; };
-		1F9DE96C2C93087700C9D065 /* XMResizeButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMResizeButton.h; sourceTree = "<group>"; };
-		1F9DE96D2C93087700C9D065 /* XMResizeButton.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMResizeButton.m; sourceTree = "<group>"; };
+		1F9DE96C2C93087700C9D065 /* ResizeButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ResizeButton.h; sourceTree = "<group>"; };
+		1F9DE96D2C93087700C9D065 /* ResizeButton.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ResizeButton.m; sourceTree = "<group>"; };
 		1F9DE9702C93169E00C9D065 /* JFPointsLineView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JFPointsLineView.m; sourceTree = "<group>"; };
 		1F9DE9712C93169E00C9D065 /* JFLineChartView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JFLineChartView.m; sourceTree = "<group>"; };
 		1F9DE9722C93169E00C9D065 /* JFPointsLineView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JFPointsLineView.h; sourceTree = "<group>"; };
@@ -1744,14 +1745,14 @@
 		225F088C2C6B52DA00DB7907 /* SmartSecurityVC.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = SmartSecurityVC.mm; sourceTree = "<group>"; };
 		225F088F2C6B592700DB7907 /* BaseStationSoundSettingCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseStationSoundSettingCell.h; sourceTree = "<group>"; };
 		225F08902C6B592700DB7907 /* BaseStationSoundSettingCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseStationSoundSettingCell.m; sourceTree = "<group>"; };
-		225F08932C6B59C000DB7907 /* XMItemSelectViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMItemSelectViewController.m; sourceTree = "<group>"; };
-		225F08942C6B59C000DB7907 /* XMItemSelectViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMItemSelectViewController.h; sourceTree = "<group>"; };
+		225F08932C6B59C000DB7907 /* ItemSelectViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemSelectViewController.m; sourceTree = "<group>"; };
+		225F08942C6B59C000DB7907 /* ItemSelectViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemSelectViewController.h; sourceTree = "<group>"; };
 		225F08962C6B5BA400DB7907 /* PirTimeSectionViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PirTimeSectionViewController.m; sourceTree = "<group>"; };
 		225F08972C6B5BA400DB7907 /* PirTimeSectionViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PirTimeSectionViewController.h; sourceTree = "<group>"; };
-		225F08992C6B5C2900DB7907 /* XMAlarmPeriodModel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMAlarmPeriodModel.m; sourceTree = "<group>"; };
-		225F089A2C6B5C2A00DB7907 /* XMAlarmPeriodModel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMAlarmPeriodModel.h; sourceTree = "<group>"; };
-		225F089C2C6B5C8300DB7907 /* XMAlarmPeriodDetailController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMAlarmPeriodDetailController.h; sourceTree = "<group>"; };
-		225F089D2C6B5C8300DB7907 /* XMAlarmPeriodDetailController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMAlarmPeriodDetailController.m; sourceTree = "<group>"; };
+		225F08992C6B5C2900DB7907 /* AlarmPeriodModel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AlarmPeriodModel.m; sourceTree = "<group>"; };
+		225F089A2C6B5C2A00DB7907 /* AlarmPeriodModel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AlarmPeriodModel.h; sourceTree = "<group>"; };
+		225F089C2C6B5C8300DB7907 /* AlarmPeriodDetailController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AlarmPeriodDetailController.h; sourceTree = "<group>"; };
+		225F089D2C6B5C8300DB7907 /* AlarmPeriodDetailController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AlarmPeriodDetailController.m; sourceTree = "<group>"; };
 		225F089F2C6B5D4600DB7907 /* JFLeftTitleRightTitleArrowCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JFLeftTitleRightTitleArrowCell.h; sourceTree = "<group>"; };
 		225F08A02C6B5D4600DB7907 /* JFLeftTitleRightTitleArrowCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JFLeftTitleRightTitleArrowCell.m; sourceTree = "<group>"; };
 		225F08A22C6B5E2000DB7907 /* MyDatePickerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MyDatePickerView.h; sourceTree = "<group>"; };
@@ -1766,8 +1767,8 @@
 		225F08B22C6B7AB900DB7907 /* OrderListItem.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OrderListItem.m; sourceTree = "<group>"; };
 		225F08B42C6B7BE600DB7907 /* TitleSwitchCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TitleSwitchCell.m; sourceTree = "<group>"; };
 		225F08B52C6B7BE600DB7907 /* TitleSwitchCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TitleSwitchCell.h; sourceTree = "<group>"; };
-		225F0D912C6B7C9D00DB7907 /* XMUISwitch.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMUISwitch.h; sourceTree = "<group>"; };
-		225F0D922C6B7C9D00DB7907 /* XMUISwitch.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMUISwitch.m; sourceTree = "<group>"; };
+		225F0D912C6B7C9D00DB7907 /* CustomUISwitch.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CustomUISwitch.h; sourceTree = "<group>"; };
+		225F0D922C6B7C9D00DB7907 /* CustomUISwitch.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CustomUISwitch.m; sourceTree = "<group>"; };
 		225F0D942C6B80B700DB7907 /* HumanRuleLimitAbilityManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HumanRuleLimitAbilityManager.h; sourceTree = "<group>"; };
 		225F0D952C6B80B700DB7907 /* HumanRuleLimitAbilityManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = HumanRuleLimitAbilityManager.mm; sourceTree = "<group>"; };
 		225F0D992C6C497C00DB7907 /* SliderOnlyCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SliderOnlyCell.h; sourceTree = "<group>"; };
@@ -1802,7 +1803,7 @@
 		22D84DD32C69A2A200C4374A /* IntellAlertAlarmMannager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IntellAlertAlarmMannager.h; sourceTree = "<group>"; };
 		22D84DD62C69A2F000C4374A /* LP4GDoubleLightSwitchCfgManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = LP4GDoubleLightSwitchCfgManager.mm; sourceTree = "<group>"; };
 		22D84DD72C69A2F000C4374A /* LP4GDoubleLightSwitchCfgManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LP4GDoubleLightSwitchCfgManager.h; sourceTree = "<group>"; };
-		22D84DD92C69A32700C4374A /* XMStateDefine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = XMStateDefine.h; sourceTree = "<group>"; };
+		22D84DD92C69A32700C4374A /* StateDefine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StateDefine.h; sourceTree = "<group>"; };
 		22D84DDB2C69A48500C4374A /* ChannelVoiceTipTypeManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ChannelVoiceTipTypeManager.h; sourceTree = "<group>"; };
 		22D84DDC2C69A48500C4374A /* ChannelVoiceTipTypeManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = ChannelVoiceTipTypeManager.mm; sourceTree = "<group>"; };
 		22D84DDF2C69A49F00C4374A /* VideoVolumeOutputManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = VideoVolumeOutputManager.mm; sourceTree = "<group>"; };
@@ -1833,8 +1834,8 @@
 		22FAE1262BF4908600FA1C8C /* JFCaptureManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JFCaptureManager.m; sourceTree = "<group>"; };
 		22FAE1272BF4908600FA1C8C /* VideoIntercomVC.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = VideoIntercomVC.mm; sourceTree = "<group>"; };
 		22FAE1282BF4908600FA1C8C /* JFScreenCameraCallVc.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JFScreenCameraCallVc.h; sourceTree = "<group>"; };
-		22FE68C82B999EA8003EC7A3 /* XMDeviceOrientationManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMDeviceOrientationManager.m; sourceTree = "<group>"; };
-		22FE68C92B999EA8003EC7A3 /* XMDeviceOrientationManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMDeviceOrientationManager.h; sourceTree = "<group>"; };
+		22FE68C82B999EA8003EC7A3 /* DeviceOrientationManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DeviceOrientationManager.m; sourceTree = "<group>"; };
+		22FE68C92B999EA8003EC7A3 /* DeviceOrientationManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DeviceOrientationManager.h; sourceTree = "<group>"; };
 		22FE68CC2B999EEE003EC7A3 /* PhoneInfoManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PhoneInfoManager.h; sourceTree = "<group>"; };
 		22FE68CD2B999EEE003EC7A3 /* PhoneInfoManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PhoneInfoManager.m; sourceTree = "<group>"; };
 		22FE68CF2B99A313003EC7A3 /* VRGLViewController.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = VRGLViewController.mm; sourceTree = "<group>"; };
@@ -1885,11 +1886,11 @@
 		6C05D90322D32A7A00BCDB07 /* AutoCruiseVC.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = AutoCruiseVC.mm; sourceTree = "<group>"; };
 		6C15D5AE228D4EDC00AFDE31 /* AudioInputConfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AudioInputConfig.h; sourceTree = "<group>"; };
 		6C15D5AF228D4EDC00AFDE31 /* AudioInputConfig.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = AudioInputConfig.mm; sourceTree = "<group>"; };
-		6C21E523224DE4CF00F2F4EA /* XMLinkWallSwitchCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMLinkWallSwitchCell.h; sourceTree = "<group>"; };
-		6C21E525224DE4D000F2F4EA /* XMWallSwitchView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMWallSwitchView.h; sourceTree = "<group>"; };
+		6C21E523224DE4CF00F2F4EA /* LinkWallSwitchCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LinkWallSwitchCell.h; sourceTree = "<group>"; };
+		6C21E525224DE4D000F2F4EA /* WallSwitchView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WallSwitchView.h; sourceTree = "<group>"; };
 		6C21E526224DE4D000F2F4EA /* UIColor+Util.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIColor+Util.m"; sourceTree = "<group>"; };
-		6C21E527224DE4D000F2F4EA /* XMLinkWallSwitchCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMLinkWallSwitchCell.m; sourceTree = "<group>"; };
-		6C21E529224DE4D000F2F4EA /* XMWallSwitchView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMWallSwitchView.m; sourceTree = "<group>"; };
+		6C21E527224DE4D000F2F4EA /* LinkWallSwitchCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LinkWallSwitchCell.m; sourceTree = "<group>"; };
+		6C21E529224DE4D000F2F4EA /* WallSwitchView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WallSwitchView.m; sourceTree = "<group>"; };
 		6C21E52A224DE4D000F2F4EA /* UIColor+Util.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIColor+Util.h"; sourceTree = "<group>"; };
 		6C21E532224DE51000F2F4EA /* CAAnimation+WAnimation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "CAAnimation+WAnimation.m"; sourceTree = "<group>"; };
 		6C21E533224DE51000F2F4EA /* CAAnimation+WAnimation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "CAAnimation+WAnimation.h"; sourceTree = "<group>"; };
@@ -2081,8 +2082,8 @@
 		96745B7C21DDFBED00DC7D66 /* CloudPhotoConfig.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = CloudPhotoConfig.mm; sourceTree = "<group>"; };
 		96745B7E21DE263C00DC7D66 /* CloudphotoDayVController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CloudphotoDayVController.h; sourceTree = "<group>"; };
 		96745B7F21DE263C00DC7D66 /* CloudphotoDayVController.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = CloudphotoDayVController.mm; sourceTree = "<group>"; };
-		96745B8121DEEEDE00DC7D66 /* XMAlarmMsgResource.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMAlarmMsgResource.m; sourceTree = "<group>"; };
-		96745B8221DEEEDE00DC7D66 /* XMAlarmMsgResource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMAlarmMsgResource.h; sourceTree = "<group>"; };
+		96745B8121DEEEDE00DC7D66 /* AlarmMsgResource.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AlarmMsgResource.m; sourceTree = "<group>"; };
+		96745B8221DEEEDE00DC7D66 /* AlarmMsgResource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AlarmMsgResource.h; sourceTree = "<group>"; };
 		96A0FFF921CDCCBD00D3F459 /* AnalyzeConfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AnalyzeConfig.h; sourceTree = "<group>"; };
 		96A0FFFA21CDCCBD00D3F459 /* AnalyzeConfig.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = AnalyzeConfig.mm; sourceTree = "<group>"; };
 		96AD70B31B9D6A0800DD26AC /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
@@ -2417,8 +2418,8 @@
 		96C6B49B21BB6868000B32E7 /* MainViewController.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = MainViewController.mm; sourceTree = "<group>"; };
 		96C6B49F21BB6868000B32E7 /* CYGLKView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CYGLKView.h; sourceTree = "<group>"; };
 		96C6B4A021BB6868000B32E7 /* CYGLKView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CYGLKView.m; sourceTree = "<group>"; };
-		96C6B4A121BB6868000B32E7 /* XMPlayerVC.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMPlayerVC.h; sourceTree = "<group>"; };
-		96C6B4A221BB6868000B32E7 /* XMPlayerVC.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = XMPlayerVC.mm; sourceTree = "<group>"; };
+		96C6B4A121BB6868000B32E7 /* PlayerVC.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PlayerVC.h; sourceTree = "<group>"; };
+		96C6B4A221BB6868000B32E7 /* PlayerVC.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = PlayerVC.mm; sourceTree = "<group>"; };
 		96C6B4A321BB6868000B32E7 /* PhotosViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PhotosViewController.h; sourceTree = "<group>"; };
 		96C6B4A421BB6868000B32E7 /* PhotosViewController.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = PhotosViewController.mm; sourceTree = "<group>"; };
 		96C6B4A621BB6868000B32E7 /* FishPlayControl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FishPlayControl.h; sourceTree = "<group>"; };
@@ -2501,20 +2502,20 @@
 		96E9B10B1BCBAA1B005A8590 /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
 		96E9B10D1BCBAA42005A8590 /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
 		96E9B10F1BCBAA5B005A8590 /* CoreImage.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreImage.framework; path = System/Library/Frameworks/CoreImage.framework; sourceTree = SDKROOT; };
-		96EFBC3321BB966A005EBA5A /* xmjp_beye.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = xmjp_beye.png; sourceTree = "<group>"; };
-		96EFBC3421BB966A005EBA5A /* xmjp_bob.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = xmjp_bob.png; sourceTree = "<group>"; };
-		96EFBC3521BB966A005EBA5A /* xmjp_bulb.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = xmjp_bulb.png; sourceTree = "<group>"; };
-		96EFBC3621BB966A005EBA5A /* xmjp_bulbsocket.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = xmjp_bulbsocket.png; sourceTree = "<group>"; };
-		96EFBC3721BB966A005EBA5A /* xmjp_camera.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = xmjp_camera.png; sourceTree = "<group>"; };
-		96EFBC3821BB966A005EBA5A /* xmjp_car.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = xmjp_car.png; sourceTree = "<group>"; };
-		96EFBC3921BB966A005EBA5A /* xmjp_cloudbox.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = xmjp_cloudbox.png; sourceTree = "<group>"; };
-		96EFBC3A21BB966A005EBA5A /* xmjp_cloudbox_klok.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = xmjp_cloudbox_klok.png; sourceTree = "<group>"; };
-		96EFBC3B21BB966A005EBA5A /* xmjp_fbulb.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = xmjp_fbulb.png; sourceTree = "<group>"; };
-		96EFBC3C21BB966A005EBA5A /* xmjp_feye.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = xmjp_feye.png; sourceTree = "<group>"; };
-		96EFBC3D21BB966A005EBA5A /* xmjp_mov.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = xmjp_mov.png; sourceTree = "<group>"; };
-		96EFBC3E21BB966A005EBA5A /* xmjp_rotot.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = xmjp_rotot.png; sourceTree = "<group>"; };
-		96EFBC3F21BB966A005EBA5A /* xmjp_seye.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = xmjp_seye.png; sourceTree = "<group>"; };
-		96EFBC4021BB966A005EBA5A /* xmjp_socket.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = xmjp_socket.png; sourceTree = "<group>"; };
+		96EFBC3321BB966A005EBA5A /* jp_beye.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = jp_beye.png; sourceTree = "<group>"; };
+		96EFBC3421BB966A005EBA5A /* jp_bob.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = jp_bob.png; sourceTree = "<group>"; };
+		96EFBC3521BB966A005EBA5A /* jp_bulb.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = jp_bulb.png; sourceTree = "<group>"; };
+		96EFBC3621BB966A005EBA5A /* jp_bulbsocket.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = jp_bulbsocket.png; sourceTree = "<group>"; };
+		96EFBC3721BB966A005EBA5A /* jp_camera.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = jp_camera.png; sourceTree = "<group>"; };
+		96EFBC3821BB966A005EBA5A /* jp_car.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = jp_car.png; sourceTree = "<group>"; };
+		96EFBC3921BB966A005EBA5A /* jp_cloudbox.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = jp_cloudbox.png; sourceTree = "<group>"; };
+		96EFBC3A21BB966A005EBA5A /* jp_cloudbox_klok.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = jp_cloudbox_klok.png; sourceTree = "<group>"; };
+		96EFBC3B21BB966A005EBA5A /* jp_fbulb.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = jp_fbulb.png; sourceTree = "<group>"; };
+		96EFBC3C21BB966A005EBA5A /* jp_feye.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = jp_feye.png; sourceTree = "<group>"; };
+		96EFBC3D21BB966A005EBA5A /* jp_mov.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = jp_mov.png; sourceTree = "<group>"; };
+		96EFBC3E21BB966A005EBA5A /* jp_rotot.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = jp_rotot.png; sourceTree = "<group>"; };
+		96EFBC3F21BB966A005EBA5A /* jp_seye.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = jp_seye.png; sourceTree = "<group>"; };
+		96EFBC4021BB966A005EBA5A /* jp_socket.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = jp_socket.png; sourceTree = "<group>"; };
 		96EFBC4121BB966A005EBA5A /* icon_funsdk.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_funsdk.png; sourceTree = "<group>"; };
 		96EFBC4221BB966A005EBA5A /* icon_hide_nor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_hide_nor.png; sourceTree = "<group>"; };
 		96EFBC4321BB966A005EBA5A /* icon_hide_sel.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_hide_sel.png; sourceTree = "<group>"; };
@@ -2649,6 +2650,8 @@
 		96FF06BF21E4A254006CFBA3 /* libresolv.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libresolv.tbd; path = usr/lib/libresolv.tbd; sourceTree = SDKROOT; };
 		96FF06C121E4A263006CFBA3 /* libiconv.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libiconv.tbd; path = usr/lib/libiconv.tbd; sourceTree = SDKROOT; };
 		A14646751DEFBAC9005B8541 /* VideoToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = VideoToolbox.framework; path = System/Library/Frameworks/VideoToolbox.framework; sourceTree = SDKROOT; };
+		A1B2C3D4E5F60718293A4B02 /* DevAovPowerModeParamManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DevAovPowerModeParamManager.h; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B03 /* DevAovPowerModeParamManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DevAovPowerModeParamManager.mm; sourceTree = "<group>"; };
 		C1D50C812A7740E8002DA8A6 /* bluetooth_radar_search_icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bluetooth_radar_search_icon@2x.png"; sourceTree = "<group>"; };
 		C1D50C822A7740E8002DA8A6 /* bluetooth_radar_search_icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bluetooth_radar_search_icon.png; sourceTree = "<group>"; };
 		C1D50C852A7741B8002DA8A6 /* JFBluetoothSearchResultAlertView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JFBluetoothSearchResultAlertView.h; sourceTree = "<group>"; };
@@ -2687,15 +2690,15 @@
 		C1EDEF6B2A74BE20008F7ABE /* JFUserAuthorizationManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JFUserAuthorizationManager.m; sourceTree = "<group>"; };
 		C1EDEF6E2A74EBCE008F7ABE /* JFBluetoothModeAddDevController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JFBluetoothModeAddDevController.h; sourceTree = "<group>"; };
 		C1EDEF6F2A74EBCE008F7ABE /* JFBluetoothModeAddDevController.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = JFBluetoothModeAddDevController.mm; sourceTree = "<group>"; };
-		C1EDEF712A74FD64008F7ABE /* UIViewController+XMController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIViewController+XMController.m"; sourceTree = "<group>"; };
-		C1EDEF722A74FD64008F7ABE /* UIViewController+XMController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIViewController+XMController.h"; sourceTree = "<group>"; };
-		C1EDEF742A74FD8A008F7ABE /* UIAlertController+XMAlertController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIAlertController+XMAlertController.h"; sourceTree = "<group>"; };
-		C1EDEF752A74FD8A008F7ABE /* UIAlertController+XMAlertController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIAlertController+XMAlertController.m"; sourceTree = "<group>"; };
-		C1EDEF782A7508D6008F7ABE /* XMRadarView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMRadarView.h; sourceTree = "<group>"; };
-		C1EDEF792A7508D6008F7ABE /* XMRadarView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMRadarView.m; sourceTree = "<group>"; };
+		C1EDEF712A74FD64008F7ABE /* UIViewController+Controller.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIViewController+Controller.m"; sourceTree = "<group>"; };
+		C1EDEF722A74FD64008F7ABE /* UIViewController+Controller.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIViewController+Controller.h"; sourceTree = "<group>"; };
+		C1EDEF742A74FD8A008F7ABE /* UIAlertController+AlertController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIAlertController+AlertController.h"; sourceTree = "<group>"; };
+		C1EDEF752A74FD8A008F7ABE /* UIAlertController+AlertController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIAlertController+AlertController.m"; sourceTree = "<group>"; };
+		C1EDEF782A7508D6008F7ABE /* RadarView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RadarView.h; sourceTree = "<group>"; };
+		C1EDEF792A7508D6008F7ABE /* RadarView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RadarView.m; sourceTree = "<group>"; };
 		C1EDEF7D2A750A03008F7ABE /* Masonry.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = Masonry.framework; sourceTree = "<group>"; };
-		C1EDEF7F2A7510C7008F7ABE /* XMSearchedDev.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMSearchedDev.h; sourceTree = "<group>"; };
-		C1EDEF802A7510C8008F7ABE /* XMSearchedDev.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMSearchedDev.m; sourceTree = "<group>"; };
+		C1EDEF7F2A7510C7008F7ABE /* SearchedDev.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SearchedDev.h; sourceTree = "<group>"; };
+		C1EDEF802A7510C8008F7ABE /* SearchedDev.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SearchedDev.m; sourceTree = "<group>"; };
 		C3FEE17E3469700105ED32F0 /* Pods-FunSDKDemo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FunSDKDemo.release.xcconfig"; path = "Target Support Files/Pods-FunSDKDemo/Pods-FunSDKDemo.release.xcconfig"; sourceTree = "<group>"; };
 		CF6A2E1E299CDD84005663A7 /* DayNightModelViewController.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DayNightModelViewController.mm; sourceTree = "<group>"; };
 		CF6A2E1F299CDD84005663A7 /* DayNightModelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DayNightModelViewController.h; sourceTree = "<group>"; };
@@ -3284,6 +3287,8 @@
 				1F9DE8F62C9135C300C9D065 /* SystemLowPowerWorkTimeManager.mm */,
 				1F9DE8FA2C9135C300C9D065 /* DevAovWorkModeManager.h */,
 				1F9DE8FB2C9135C300C9D065 /* DevAovWorkModeManager.mm */,
+				A1B2C3D4E5F60718293A4B02 /* DevAovPowerModeParamManager.h */,
+				A1B2C3D4E5F60718293A4B03 /* DevAovPowerModeParamManager.mm */,
 			);
 			path = JFAOVManager;
 			sourceTree = "<group>";
@@ -3304,10 +3309,10 @@
 			children = (
 				1F9DE9692C93084400C9D065 /* JFLeftSelectRightArrowCell.h */,
 				1F9DE96A2C93084400C9D065 /* JFLeftSelectRightArrowCell.m */,
-				1F9DE9592C92E83600C9D065 /* XMbottomTableViewCell.h */,
-				1F9DE95A2C92E83600C9D065 /* XMbottomTableViewCell.m */,
-				1F9DE9572C92E80800C9D065 /* XMTriggerCell.h */,
-				1F9DE9562C92E80800C9D065 /* XMTriggerCell.m */,
+				1F9DE9592C92E83600C9D065 /* BottomTableViewCell.h */,
+				1F9DE95A2C92E83600C9D065 /* BottomTableViewCell.m */,
+				1F9DE9572C92E80800C9D065 /* TriggerCell.h */,
+				1F9DE9562C92E80800C9D065 /* TriggerCell.m */,
 				1F9DE9402C92E5FA00C9D065 /* JFTopTitleBottomSliderCell.h */,
 				1F9DE93F2C92E5FA00C9D065 /* JFTopTitleBottomSliderCell.m */,
 				1F9DE93D2C92E5D700C9D065 /* JFLeftTitleRightSwitchCell.h */,
@@ -3331,8 +3336,8 @@
 			children = (
 				1F9DE9762C93175000C9D065 /* JFSegment */,
 				1F9DE96F2C93169E00C9D065 /* JFLineChartView */,
-				1F9DE96C2C93087700C9D065 /* XMResizeButton.h */,
-				1F9DE96D2C93087700C9D065 /* XMResizeButton.m */,
+				1F9DE96C2C93087700C9D065 /* ResizeButton.h */,
+				1F9DE96D2C93087700C9D065 /* ResizeButton.m */,
 				1F9DE9672C9306B700C9D065 /* JFNewAlarmSliderValueCell.h */,
 				1F9DE9662C9306B700C9D065 /* JFNewAlarmSliderValueCell.m */,
 				1F9DE9332C92DEEB00C9D065 /* DoorBellBatteryStateView.h */,
@@ -4434,8 +4439,8 @@
 			isa = PBXGroup;
 			children = (
 				1F95B36D2DFBCB2B00659C07 /* PlayBackView */,
-				0EDBDBC328853E07007ED584 /* XMFileListCell.h */,
-				0EDBDBC228853E07007ED584 /* XMFileListCell.m */,
+				0EDBDBC328853E07007ED584 /* FileListCell.h */,
+				0EDBDBC228853E07007ED584 /* FileListCell.m */,
 				96C6B4BA21BB6868000B32E7 /* PlayBackViewController.h */,
 				96C6B4BB21BB6868000B32E7 /* PlayBackViewController.mm */,
 			);
@@ -4493,14 +4498,14 @@
 		225F088A2C6B52D300DB7907 /* LowPowerCfgVC */ = {
 			isa = PBXGroup;
 			children = (
-				225F0D902C6B7C9D00DB7907 /* XMUISwitch */,
+				225F0D902C6B7C9D00DB7907 /* CustomUISwitch */,
 				225F088E2C6B591900DB7907 /* BaseStationCell */,
 				225F088B2C6B52DA00DB7907 /* SmartSecurityVC.h */,
 				225F088C2C6B52DA00DB7907 /* SmartSecurityVC.mm */,
 				225F08972C6B5BA400DB7907 /* PirTimeSectionViewController.h */,
 				225F08962C6B5BA400DB7907 /* PirTimeSectionViewController.m */,
-				225F089C2C6B5C8300DB7907 /* XMAlarmPeriodDetailController.h */,
-				225F089D2C6B5C8300DB7907 /* XMAlarmPeriodDetailController.m */,
+				225F089C2C6B5C8300DB7907 /* AlarmPeriodDetailController.h */,
+				225F089D2C6B5C8300DB7907 /* AlarmPeriodDetailController.m */,
 			);
 			path = LowPowerCfgVC;
 			sourceTree = "<group>";
@@ -4522,13 +4527,13 @@
 			path = BaseStationCell;
 			sourceTree = "<group>";
 		};
-		225F08922C6B59B800DB7907 /* XMItemSelectViewController */ = {
+		225F08922C6B59B800DB7907 /* ItemSelectViewController */ = {
 			isa = PBXGroup;
 			children = (
-				225F08942C6B59C000DB7907 /* XMItemSelectViewController.h */,
-				225F08932C6B59C000DB7907 /* XMItemSelectViewController.m */,
+				225F08942C6B59C000DB7907 /* ItemSelectViewController.h */,
+				225F08932C6B59C000DB7907 /* ItemSelectViewController.m */,
 			);
-			path = XMItemSelectViewController;
+			path = ItemSelectViewController;
 			sourceTree = "<group>";
 		};
 		225F08A82C6B72DE00DB7907 /* LocalSaveVideoEnableManager */ = {
@@ -4551,22 +4556,22 @@
 			path = HumanDetectManager;
 			sourceTree = "<group>";
 		};
-		225F08B02C6B7AB900DB7907 /* XMDataSourceItem */ = {
+		225F08B02C6B7AB900DB7907 /* DataSourceItem */ = {
 			isa = PBXGroup;
 			children = (
 				225F08B12C6B7AB900DB7907 /* OrderListItem.h */,
 				225F08B22C6B7AB900DB7907 /* OrderListItem.m */,
 			);
-			path = XMDataSourceItem;
+			path = DataSourceItem;
 			sourceTree = "<group>";
 		};
-		225F0D902C6B7C9D00DB7907 /* XMUISwitch */ = {
+		225F0D902C6B7C9D00DB7907 /* CustomUISwitch */ = {
 			isa = PBXGroup;
 			children = (
-				225F0D912C6B7C9D00DB7907 /* XMUISwitch.h */,
-				225F0D922C6B7C9D00DB7907 /* XMUISwitch.m */,
+				225F0D912C6B7C9D00DB7907 /* CustomUISwitch.h */,
+				225F0D922C6B7C9D00DB7907 /* CustomUISwitch.m */,
 			);
-			path = XMUISwitch;
+			path = CustomUISwitch;
 			sourceTree = "<group>";
 		};
 		225F0D972C6B80BA00DB7907 /* HumanRuleLimitAbilityManager */ = {
@@ -4735,13 +4740,13 @@
 			path = Manager;
 			sourceTree = "<group>";
 		};
-		22FE68C72B999EA8003EC7A3 /* XMDeviceOrientationManager */ = {
+		22FE68C72B999EA8003EC7A3 /* DeviceOrientationManager */ = {
 			isa = PBXGroup;
 			children = (
-				22FE68C82B999EA8003EC7A3 /* XMDeviceOrientationManager.m */,
-				22FE68C92B999EA8003EC7A3 /* XMDeviceOrientationManager.h */,
+				22FE68C82B999EA8003EC7A3 /* DeviceOrientationManager.m */,
+				22FE68C92B999EA8003EC7A3 /* DeviceOrientationManager.h */,
 			);
-			path = XMDeviceOrientationManager;
+			path = DeviceOrientationManager;
 			sourceTree = "<group>";
 		};
 		22FE68CB2B999EE5003EC7A3 /* Phone */ = {
@@ -4955,8 +4960,8 @@
 			children = (
 				6C6275CB227FD2E800E6C73F /* ExtralStateCtrlConfig.h */,
 				6C6275CC227FD2E800E6C73F /* ExtralStateCtrlConfig.mm */,
-				1F9DE95C2C93020400C9D065 /* XMFbExtraStateCtrlManager.h */,
-				1F9DE95D2C93020400C9D065 /* XMFbExtraStateCtrlManager.mm */,
+				1F9DE95C2C93020400C9D065 /* FbExtraStateCtrlManager.h */,
+				1F9DE95D2C93020400C9D065 /* FbExtraStateCtrlManager.mm */,
 			);
 			path = ExtraStateCtrlConfig;
 			sourceTree = "<group>";
@@ -5007,13 +5012,13 @@
 		6C9E26B822754CCE00769A23 /* Model */ = {
 			isa = PBXGroup;
 			children = (
-				225F08B02C6B7AB900DB7907 /* XMDataSourceItem */,
-				225F089A2C6B5C2A00DB7907 /* XMAlarmPeriodModel.h */,
-				225F08992C6B5C2900DB7907 /* XMAlarmPeriodModel.m */,
+				225F08B02C6B7AB900DB7907 /* DataSourceItem */,
+				225F089A2C6B5C2A00DB7907 /* AlarmPeriodModel.h */,
+				225F08992C6B5C2900DB7907 /* AlarmPeriodModel.m */,
 				6C9E26B922754CCE00769A23 /* FatModel */,
 			);
 			name = Model;
-			path = XMFunSDKDemo/Model;
+			path = FunSDKDemo/Model;
 			sourceTree = SOURCE_ROOT;
 		};
 		6C9E26B922754CCE00769A23 /* FatModel */ = {
@@ -5034,10 +5039,10 @@
 				6CD87DF12248BC740095B337 /* SensorListCell.m */,
 				6C21E52A224DE4D000F2F4EA /* UIColor+Util.h */,
 				6C21E526224DE4D000F2F4EA /* UIColor+Util.m */,
-				6C21E523224DE4CF00F2F4EA /* XMLinkWallSwitchCell.h */,
-				6C21E527224DE4D000F2F4EA /* XMLinkWallSwitchCell.m */,
-				6C21E525224DE4D000F2F4EA /* XMWallSwitchView.h */,
-				6C21E529224DE4D000F2F4EA /* XMWallSwitchView.m */,
+				6C21E523224DE4CF00F2F4EA /* LinkWallSwitchCell.h */,
+				6C21E527224DE4D000F2F4EA /* LinkWallSwitchCell.m */,
+				6C21E525224DE4D000F2F4EA /* WallSwitchView.h */,
+				6C21E529224DE4D000F2F4EA /* WallSwitchView.m */,
 				6C21E530224DE51000F2F4EA /* WZLBadge */,
 				6C21E543224DE6B500F2F4EA /* SensorDeviceModel.h */,
 				6C21E544224DE6B500F2F4EA /* SensorDeviceModel.m */,
@@ -5156,7 +5161,7 @@
 			children = (
 				291E429E21A3A1F8009A73BE /* FunSDKDemo.entitlements */,
 				1F6FF70C2ABD738600519A02 /* SwiftFile.swift */,
-				96C6B26A21BB6867000B32E7 /* XMFunSDKDemo */,
+				96C6B26A21BB6867000B32E7 /* FunSDKDemo */,
 				8221433B198F0FAC009AEEB3 /* Frameworks */,
 				8221433A198F0FAC009AEEB3 /* Products */,
 				1F6FF70B2ABD738400519A02 /* FunSDKDemo-Bridging-Header.h */,
@@ -5432,8 +5437,8 @@
 			children = (
 				96745B7B21DDFBED00DC7D66 /* CloudPhotoConfig.h */,
 				96745B7C21DDFBED00DC7D66 /* CloudPhotoConfig.mm */,
-				96745B8221DEEEDE00DC7D66 /* XMAlarmMsgResource.h */,
-				96745B8121DEEEDE00DC7D66 /* XMAlarmMsgResource.m */,
+				96745B8221DEEEDE00DC7D66 /* AlarmMsgResource.h */,
+				96745B8121DEEEDE00DC7D66 /* AlarmMsgResource.m */,
 			);
 			path = CloudPhotoConfg;
 			sourceTree = "<group>";
@@ -5572,7 +5577,7 @@
 			path = AnalyzerViewController;
 			sourceTree = "<group>";
 		};
-		96C6B26A21BB6867000B32E7 /* XMFunSDKDemo */ = {
+		96C6B26A21BB6867000B32E7 /* FunSDKDemo */ = {
 			isa = PBXGroup;
 			children = (
 				96C6B27521BB6867000B32E7 /* AppDelegate.h */,
@@ -5591,7 +5596,7 @@
 				96C6B3EF21BB6868000B32E7 /* ViewController */,
 				96EFBC2D21BB966A005EBA5A /* Supporting */,
 			);
-			path = XMFunSDKDemo;
+			path = FunSDKDemo;
 			sourceTree = "<group>";
 		};
 		96C6B26B21BB6867000B32E7 /* AccountManager */ = {
@@ -5646,7 +5651,7 @@
 				906554CB2E3B402700275DA0 /* Share */,
 				22DDAA102C4F4E53005F702E /* DataSafeService */,
 				22FE68CB2B999EE5003EC7A3 /* Phone */,
-				22FE68C72B999EA8003EC7A3 /* XMDeviceOrientationManager */,
+				22FE68C72B999EA8003EC7A3 /* DeviceOrientationManager */,
 				C1EDEF7B2A75092F008F7ABE /* vendor */,
 				C1E557C82A70C824006F5171 /* jfMacro */,
 				7A3D1EFD29F8F6250009B4A1 /* models */,
@@ -5751,10 +5756,10 @@
 				96C6B29E21BB6867000B32E7 /* UIView+Layout.m */,
 				1F43FE3C2563C837000FB5D2 /* UILabel+Nav.h */,
 				1F43FE3D2563C837000FB5D2 /* UILabel+Nav.m */,
-				C1EDEF722A74FD64008F7ABE /* UIViewController+XMController.h */,
-				C1EDEF712A74FD64008F7ABE /* UIViewController+XMController.m */,
-				C1EDEF742A74FD8A008F7ABE /* UIAlertController+XMAlertController.h */,
-				C1EDEF752A74FD8A008F7ABE /* UIAlertController+XMAlertController.m */,
+				C1EDEF722A74FD64008F7ABE /* UIViewController+Controller.h */,
+				C1EDEF712A74FD64008F7ABE /* UIViewController+Controller.m */,
+				C1EDEF742A74FD8A008F7ABE /* UIAlertController+AlertController.h */,
+				C1EDEF752A74FD8A008F7ABE /* UIAlertController+AlertController.m */,
 				908679D42DE9952100A6984A /* NSData+Archive.h */,
 				908679D52DE9952100A6984A /* NSData+Archive.m */,
 			);
@@ -5809,7 +5814,7 @@
 				1F04AB802CC24C6D007E143D /* PIDManager */,
 				22007D702C8EF54A0095D889 /* MultiLanguageManager.h */,
 				22007D712C8EF54A0095D889 /* MultiLanguageManager.mm */,
-				22D84DD92C69A32700C4374A /* XMStateDefine.h */,
+				22D84DD92C69A32700C4374A /* StateDefine.h */,
 				1F1DBCDA233069F60025C27A /* 配置说明-README.rtf */,
 				1F9DE8F02C9135C300C9D065 /* JFAOVManager */,
 				1F9DE9452C92E70D00C9D065 /* DetectionManager */,
@@ -6383,7 +6388,7 @@
 				1F2A78C82E18186F00A85755 /* deviceTransfer */,
 				C1D50C8F2A77489D002DA8A6 /* models */,
 				C1D50C882A77442E002DA8A6 /* presenter */,
-				C1EDEF772A7508D6008F7ABE /* XMRadarView */,
+				C1EDEF772A7508D6008F7ABE /* RadarView */,
 				C1EDEF6D2A74EB6D008F7ABE /* controllers */,
 				96C6B41821BB6868000B32E7 /* Cell */,
 				96C6B42521BB6868000B32E7 /* QuickConfigurationView */,
@@ -6433,7 +6438,7 @@
 				1F9DE97C2C93D82D00C9D065 /* AOVConfigViewController */,
 				1F9DE8AD2C91359100C9D065 /* JFAOV */,
 				225F08A82C6B72DE00DB7907 /* LocalSaveVideoEnableManager */,
-				225F08922C6B59B800DB7907 /* XMItemSelectViewController */,
+				225F08922C6B59B800DB7907 /* ItemSelectViewController */,
 				225F088A2C6B52D300DB7907 /* LowPowerCfgVC */,
 				22D125582C2AA3C600632D0D /* CameraLinkHomeVC */,
 				7ADBA8452C2A61AD00782CE2 /* LowPowerRecordConfigViewController */,
@@ -6719,8 +6724,8 @@
 			children = (
 				96C6B49F21BB6868000B32E7 /* CYGLKView.h */,
 				96C6B4A021BB6868000B32E7 /* CYGLKView.m */,
-				96C6B4A121BB6868000B32E7 /* XMPlayerVC.h */,
-				96C6B4A221BB6868000B32E7 /* XMPlayerVC.mm */,
+				96C6B4A121BB6868000B32E7 /* PlayerVC.h */,
+				96C6B4A221BB6868000B32E7 /* PlayerVC.mm */,
 			);
 			path = H265PlayViewController;
 			sourceTree = "<group>";
@@ -6997,20 +7002,20 @@
 		96EFBC3221BB966A005EBA5A /* DeviceImage */ = {
 			isa = PBXGroup;
 			children = (
-				96EFBC3321BB966A005EBA5A /* xmjp_beye.png */,
-				96EFBC3421BB966A005EBA5A /* xmjp_bob.png */,
-				96EFBC3521BB966A005EBA5A /* xmjp_bulb.png */,
-				96EFBC3621BB966A005EBA5A /* xmjp_bulbsocket.png */,
-				96EFBC3721BB966A005EBA5A /* xmjp_camera.png */,
-				96EFBC3821BB966A005EBA5A /* xmjp_car.png */,
-				96EFBC3921BB966A005EBA5A /* xmjp_cloudbox.png */,
-				96EFBC3A21BB966A005EBA5A /* xmjp_cloudbox_klok.png */,
-				96EFBC3B21BB966A005EBA5A /* xmjp_fbulb.png */,
-				96EFBC3C21BB966A005EBA5A /* xmjp_feye.png */,
-				96EFBC3D21BB966A005EBA5A /* xmjp_mov.png */,
-				96EFBC3E21BB966A005EBA5A /* xmjp_rotot.png */,
-				96EFBC3F21BB966A005EBA5A /* xmjp_seye.png */,
-				96EFBC4021BB966A005EBA5A /* xmjp_socket.png */,
+				96EFBC3321BB966A005EBA5A /* jp_beye.png */,
+				96EFBC3421BB966A005EBA5A /* jp_bob.png */,
+				96EFBC3521BB966A005EBA5A /* jp_bulb.png */,
+				96EFBC3621BB966A005EBA5A /* jp_bulbsocket.png */,
+				96EFBC3721BB966A005EBA5A /* jp_camera.png */,
+				96EFBC3821BB966A005EBA5A /* jp_car.png */,
+				96EFBC3921BB966A005EBA5A /* jp_cloudbox.png */,
+				96EFBC3A21BB966A005EBA5A /* jp_cloudbox_klok.png */,
+				96EFBC3B21BB966A005EBA5A /* jp_fbulb.png */,
+				96EFBC3C21BB966A005EBA5A /* jp_feye.png */,
+				96EFBC3D21BB966A005EBA5A /* jp_mov.png */,
+				96EFBC3E21BB966A005EBA5A /* jp_rotot.png */,
+				96EFBC3F21BB966A005EBA5A /* jp_seye.png */,
+				96EFBC4021BB966A005EBA5A /* jp_socket.png */,
 			);
 			path = DeviceImage;
 			sourceTree = "<group>";
@@ -7215,8 +7220,8 @@
 			children = (
 				C1E557E82A73872E006F5171 /* NSDate+Ex.h */,
 				C1E557E72A73872E006F5171 /* NSDate+Ex.m */,
-				C1EDEF7F2A7510C7008F7ABE /* XMSearchedDev.h */,
-				C1EDEF802A7510C8008F7ABE /* XMSearchedDev.m */,
+				C1EDEF7F2A7510C7008F7ABE /* SearchedDev.h */,
+				C1EDEF802A7510C8008F7ABE /* SearchedDev.m */,
 				C1E557E52A7386E1006F5171 /* TransferModel.h */,
 				C1E557E42A7386E1006F5171 /* TransferModel.mm */,
 				C1E557E02A736D51006F5171 /* BlueToothManager.h */,
@@ -7256,13 +7261,13 @@
 			path = controllers;
 			sourceTree = "<group>";
 		};
-		C1EDEF772A7508D6008F7ABE /* XMRadarView */ = {
+		C1EDEF772A7508D6008F7ABE /* RadarView */ = {
 			isa = PBXGroup;
 			children = (
-				C1EDEF782A7508D6008F7ABE /* XMRadarView.h */,
-				C1EDEF792A7508D6008F7ABE /* XMRadarView.m */,
+				C1EDEF782A7508D6008F7ABE /* RadarView.h */,
+				C1EDEF792A7508D6008F7ABE /* RadarView.m */,
 			);
-			path = XMRadarView;
+			path = RadarView;
 			sourceTree = "<group>";
 		};
 		C1EDEF7B2A75092F008F7ABE /* vendor */ = {
@@ -7324,7 +7329,7 @@
 			dependencies = (
 			);
 			name = FunSDKDemo;
-			productName = XMFamily;
+			productName = FunSDKDemo;
 			productReference = 964B8BDC1D766A82003FA9AD /* FunSDKDemo.app */;
 			productType = "com.apple.product-type.application";
 		};
@@ -7399,11 +7404,11 @@
 				96EFBCFE21BB966A005EBA5A /* VR-tow_sel.png in Resources */,
 				96EFBCFC21BB966A005EBA5A /* VR-rectangle_sel.png in Resources */,
 				96EFBCD221BB966A005EBA5A /* icon_funsdk.png in Resources */,
-				96EFBCC721BB966A005EBA5A /* xmjp_bulbsocket.png in Resources */,
+				96EFBCC721BB966A005EBA5A /* jp_bulbsocket.png in Resources */,
 				1FC0F14C23A0DBC40076F742 /* IntelPEA.plist in Resources */,
 				96EFBD1321BB966A005EBA5A /* talk_unselect.png in Resources */,
 				96EFBD0421BB966A005EBA5A /* VR_Ball_sel.png in Resources */,
-				96EFBCCF21BB966A005EBA5A /* xmjp_rotot.png in Resources */,
+				96EFBCCF21BB966A005EBA5A /* jp_rotot.png in Resources */,
 				96EFBD1921BB966A005EBA5A /* radar_search_sign.png in Resources */,
 				96EFBD1E21BB966A005EBA5A /* online.png in Resources */,
 				96DC95B4226DAFEA008FBF6B /* press_Doutalk_selected.png in Resources */,
@@ -7412,7 +7417,7 @@
 				96EFBD0C21BB966A005EBA5A /* press_talk_selected_en.png in Resources */,
 				1F9170372CCA7647003B70C1 /* MultilePlayViewController.xib in Resources */,
 				96EFBCEA21BB966A005EBA5A /* btn_stop.png in Resources */,
-				96EFBCC521BB966A005EBA5A /* xmjp_bob.png in Resources */,
+				96EFBCC521BB966A005EBA5A /* jp_bob.png in Resources */,
 				96EFBD1821BB966A005EBA5A /* radar_search_bg.png in Resources */,
 				96EFBD2321BB966A005EBA5A /* zh_CN.txt in Resources */,
 				96EFBCFD21BB966A005EBA5A /* VR-tow_nor.png in Resources */,
@@ -7425,8 +7430,8 @@
 				96EFBCD321BB966A005EBA5A /* icon_hide_nor.png in Resources */,
 				96EFBD2221BB966A005EBA5A /* en.txt in Resources */,
 				96EFBCD521BB966A005EBA5A /* Local_Settings.png in Resources */,
-				96EFBCCE21BB966A005EBA5A /* xmjp_mov.png in Resources */,
-				96EFBCC821BB966A005EBA5A /* xmjp_camera.png in Resources */,
+				96EFBCCE21BB966A005EBA5A /* jp_mov.png in Resources */,
+				96EFBCC821BB966A005EBA5A /* jp_camera.png in Resources */,
 				96EFBD2021BB966A005EBA5A /* sleepnotwakeup.png in Resources */,
 				96EFBCE021BB966A005EBA5A /* btn_minus_normal.png in Resources */,
 				96EFBCF221BB966A005EBA5A /* VR-ball bowl_nor.png in Resources */,
@@ -7444,15 +7449,15 @@
 				96EFBCE521BB966A005EBA5A /* btn_record.png in Resources */,
 				96EFBD3021BB966A005EBA5A /* PlayToolImage.plist in Resources */,
 				96EFBCE121BB966A005EBA5A /* btn_pause.png in Resources */,
-				96EFBCC921BB966A005EBA5A /* xmjp_car.png in Resources */,
-				96EFBCD021BB966A005EBA5A /* xmjp_seye.png in Resources */,
-				96EFBCCB21BB966A005EBA5A /* xmjp_cloudbox_klok.png in Resources */,
+				96EFBCC921BB966A005EBA5A /* jp_car.png in Resources */,
+				96EFBCD021BB966A005EBA5A /* jp_seye.png in Resources */,
+				96EFBCCB21BB966A005EBA5A /* jp_cloudbox_klok.png in Resources */,
 				96EFBD1A21BB966A005EBA5A /* sel.png in Resources */,
 				96EFBD0621BB966A005EBA5A /* VR_Wall_sel.png in Resources */,
 				1FB43A9F2C254EC8000FAFCE /* SerialPortViewController.xib in Resources */,
 				96EFBD0221BB966A005EBA5A /* VR_ball hat_sel.png in Resources */,
 				96EFBD1721BB966A005EBA5A /* QRCode.png in Resources */,
-				96EFBCCC21BB966A005EBA5A /* xmjp_fbulb.png in Resources */,
+				96EFBCCC21BB966A005EBA5A /* jp_fbulb.png in Resources */,
 				96EFBCF421BB966A005EBA5A /* VR-Ceiling_nor.png in Resources */,
 				96EFBCF321BB966A005EBA5A /* VR-ball bowl_sel.png in Resources */,
 				96EFBD0121BB966A005EBA5A /* VR_ball hat_nor.png in Resources */,
@@ -7462,7 +7467,7 @@
 				96EFBD0E21BB966A005EBA5A /* press_talk_sp.png in Resources */,
 				96EFBD1B21BB966A005EBA5A /* ic_sleep.png in Resources */,
 				96EFBCFF21BB966A005EBA5A /* VR_180_nor.png in Resources */,
-				96EFBCC421BB966A005EBA5A /* xmjp_beye.png in Resources */,
+				96EFBCC421BB966A005EBA5A /* jp_beye.png in Resources */,
 				96EFBCEB21BB966A005EBA5A /* btn_stop_select.png in Resources */,
 				96EFBCE421BB966A005EBA5A /* btn_plus_normal.png in Resources */,
 				1F1DBCD7233067AB0025C27A /* 文件说明-README.rtf in Resources */,
@@ -7481,16 +7486,16 @@
 				96EFBCDF21BB966A005EBA5A /* btn_minus_highlighted.png in Resources */,
 				96EFBD0021BB966A005EBA5A /* VR_180_sel.png in Resources */,
 				96EFBCF021BB966A005EBA5A /* 180_3R_sel.png in Resources */,
-				96EFBCCA21BB966A005EBA5A /* xmjp_cloudbox.png in Resources */,
-				96EFBCC621BB966A005EBA5A /* xmjp_bulb.png in Resources */,
+				96EFBCCA21BB966A005EBA5A /* jp_cloudbox.png in Resources */,
+				96EFBCC621BB966A005EBA5A /* jp_bulb.png in Resources */,
 				96EFBCD821BB966A005EBA5A /* btn_control_left.png in Resources */,
 				96EFBCF521BB966A005EBA5A /* VR-Ceiling_sel.png in Resources */,
 				96EFBCE621BB966A005EBA5A /* btn_recording.png in Resources */,
 				96EFBD1521BB966A005EBA5A /* nor.png in Resources */,
 				96EFBD2421BB966A005EBA5A /* SVProgressHUD.bundle in Resources */,
 				96EFBCD621BB966A005EBA5A /* btn_camera_normal.png in Resources */,
-				96EFBCD121BB966A005EBA5A /* xmjp_socket.png in Resources */,
-				96EFBCCD21BB966A005EBA5A /* xmjp_feye.png in Resources */,
+				96EFBCD121BB966A005EBA5A /* jp_socket.png in Resources */,
+				96EFBCCD21BB966A005EBA5A /* jp_feye.png in Resources */,
 				96EFBCF621BB966A005EBA5A /* VR-close_nor.png in Resources */,
 				96EFBD0B21BB966A005EBA5A /* press_talk_selected.png in Resources */,
 				96EFBCF821BB966A005EBA5A /* VR-cylinder_sel.png in Resources */,
@@ -7571,7 +7576,7 @@
 				96C6B50521BB6869000B32E7 /* UpgradeDataSource.m in Sources */,
 				1FF6AB682A3207620012A0CE /* ZXQRCodeMatrixUtil.m in Sources */,
 				1FF6ABDF2A3207620012A0CE /* ZXAI01320xDecoder.m in Sources */,
-				22FE68CA2B999EA8003EC7A3 /* XMDeviceOrientationManager.m in Sources */,
+				22FE68CA2B999EA8003EC7A3 /* DeviceOrientationManager.m in Sources */,
 				1FF6AB9A2A3207620012A0CE /* ZXPDF417Dimensions.m in Sources */,
 				1F9DE9522C92E70D00C9D065 /* DetectPetDetectionManager.mm in Sources */,
 				1F04AB892CC24D16007E143D /* JFPIDManager.mm in Sources */,
@@ -7587,11 +7592,11 @@
 				7ADC933D29F524250055A341 /* NSDictionary+Extension.m in Sources */,
 				1FF6AB662A3207620012A0CE /* ZXQRCode.m in Sources */,
 				6C21E541224DE51000F2F4EA /* UITabBarItem+WZLBadge.m in Sources */,
-				225F08952C6B59C000DB7907 /* XMItemSelectViewController.m in Sources */,
+				225F08952C6B59C000DB7907 /* ItemSelectViewController.m in Sources */,
 				1F71923A2ABD95F8008E3414 /* IPCHumanDetectionViewController.mm in Sources */,
 				96C6B58A21BB6869000B32E7 /* PasswordSaveViewController.m in Sources */,
 				1F9DE9202C91768D00C9D065 /* UIView+Additions.m in Sources */,
-				1F9DE95E2C93020400C9D065 /* XMFbExtraStateCtrlManager.mm in Sources */,
+				1F9DE95E2C93020400C9D065 /* FbExtraStateCtrlManager.mm in Sources */,
 				1FFE25032DE171D5000F6476 /* AddShareDeviceVC.mm in Sources */,
 				96C6B5B321BB6869000B32E7 /* ParamViewController.mm in Sources */,
 				225F08A12C6B5D4600DB7907 /* JFLeftTitleRightTitleArrowCell.m in Sources */,
@@ -7609,7 +7614,7 @@
 				1FF6AB872A3207620012A0CE /* ZXWhiteRectangleDetector.m in Sources */,
 				1FF6AB892A3207620012A0CE /* ZXMathUtils.m in Sources */,
 				1F1DBCCB2330663F0025C27A /* NotifyLightManager.mm in Sources */,
-				C1EDEF732A74FD64008F7ABE /* UIViewController+XMController.m in Sources */,
+				C1EDEF732A74FD64008F7ABE /* UIViewController+Controller.m in Sources */,
 				96C6B4EE21BB6869000B32E7 /* CommonConfig.mm in Sources */,
 				908679D32DE9938800A6984A /* LogUploadManager.mm in Sources */,
 				1FF6AC062A3207620012A0CE /* ZXVEventResultParser.m in Sources */,
@@ -7624,7 +7629,7 @@
 				96FF06A621E33695006CFBA3 /* CloudVideoDownloadViewController.mm in Sources */,
 				96E773F2225F2FAC008BA52D /* DoorUserNameViewController.mm in Sources */,
 				96C6B4FD21BB6869000B32E7 /* Storage.m in Sources */,
-				1F9DE95B2C92E83600C9D065 /* XMbottomTableViewCell.m in Sources */,
+				1F9DE95B2C92E83600C9D065 /* BottomTableViewCell.m in Sources */,
 				96C6B5AB21BB6869000B32E7 /* DownloadViewController.mm in Sources */,
 				1FF6AB852A3207620012A0CE /* ZXCharacterSetECI.m in Sources */,
 				1FF6ABC02A3207620012A0CE /* ZXDataMatrixVersion.m in Sources */,
@@ -7700,7 +7705,7 @@
 				1FF6ABE22A3207620012A0CE /* ZXAI01decoder.m in Sources */,
 				1FFE25142DE1FD44000F6476 /* DevMultilePlayViewController.mm in Sources */,
 				203BD11C21DF602D005B91E9 /* BuzzerConfig.mm in Sources */,
-				96C6B5C721BB6869000B32E7 /* XMPlayerVC.mm in Sources */,
+				96C6B5C721BB6869000B32E7 /* PlayerVC.mm in Sources */,
 				22007D722C8EF54A0095D889 /* MultiLanguageManager.mm in Sources */,
 				1FF6ABF02A3207620012A0CE /* ZXCode128Writer.m in Sources */,
 				1FFE251D2DE83B75000F6476 /* DevMultilePlayCloudVideoVC.mm in Sources */,
@@ -7748,7 +7753,7 @@
 				1F9DE8FF2C9135C300C9D065 /* JFAlarmNumberStatisticsManager.mm in Sources */,
 				96F810D12266D09000DFA6C5 /* DoorNotificationConfig.mm in Sources */,
 				1FC0F15623A0DBC40076F742 /* DisplayView.m in Sources */,
-				225F089B2C6B5C2A00DB7907 /* XMAlarmPeriodModel.m in Sources */,
+				225F089B2C6B5C2A00DB7907 /* AlarmPeriodModel.m in Sources */,
 				96E773E7225DC7B2008BA52D /* DoorUnlockViewController.mm in Sources */,
 				1FF6AB992A3207620012A0CE /* ZXPDF417BarcodeMatrix.m in Sources */,
 				1FF6AB4B2A3207620012A0CE /* ZXErrors.m in Sources */,
@@ -7767,7 +7772,7 @@
 				1FF6AB612A3207620012A0CE /* ZXAztecReader.m in Sources */,
 				6C21E545224DE6B500F2F4EA /* SensorDeviceModel.m in Sources */,
 				96C6B4EC21BB6869000B32E7 /* AlarmMessageConfig.mm in Sources */,
-				225F089E2C6B5C8300DB7907 /* XMAlarmPeriodDetailController.m in Sources */,
+				225F089E2C6B5C8300DB7907 /* AlarmPeriodDetailController.m in Sources */,
 				1FF6AB6F2A3207620012A0CE /* ZXQRCodeDecoder.m in Sources */,
 				22D125622C2AA41900632D0D /* GunBallManager.mm in Sources */,
 				90CF3F492EB20CCC002DED27 /* RetrievePasswordCodeVC.mm in Sources */,
@@ -7822,7 +7827,7 @@
 				1FF6AB502A3207620012A0CE /* ZXRGBLuminanceSource.m in Sources */,
 				1F7241D32328F2BE002A6EDA /* CapturePriorityManager.mm in Sources */,
 				CF6A2E26299E1F8B005663A7 /* SystemInfoManager.mm in Sources */,
-				1F9DE9582C92E80800C9D065 /* XMTriggerCell.m in Sources */,
+				1F9DE9582C92E80800C9D065 /* TriggerCell.m in Sources */,
 				1FF6AB862A3207620012A0CE /* ZXGlobalHistogramBinarizer.m in Sources */,
 				1F9DE9312C92DE9E00C9D065 /* JFLeftTitleRightImageTitleCell.m in Sources */,
 				1F9DE9352C92DEEB00C9D065 /* DoorBellBatteryStateView.m in Sources */,
@@ -7909,7 +7914,7 @@
 				1FF6AC1B2A3207620012A0CE /* ZXBookmarkDoCoMoResultParser.m in Sources */,
 				1F9DE8EB2C91359100C9D065 /* JFAOVLightSettingBlackLightView.m in Sources */,
 				96745B7D21DDFBED00DC7D66 /* CloudPhotoConfig.mm in Sources */,
-				96745B8321DEEEDE00DC7D66 /* XMAlarmMsgResource.m in Sources */,
+				96745B8321DEEEDE00DC7D66 /* AlarmMsgResource.m in Sources */,
 				96C6B4F121BB6869000B32E7 /* PictureFileDownloadConfig.mm in Sources */,
 				1F60551B22A647630043061E /* rscode.m in Sources */,
 				96C6B5B621BB6869000B32E7 /* RecordViewController.mm in Sources */,
@@ -7925,7 +7930,7 @@
 				1FF6ABDE2A3207620012A0CE /* ZXAI01393xDecoder.m in Sources */,
 				96C6B5A621BB6869000B32E7 /* PictureDownloadViewController.mm in Sources */,
 				96C6B59021BB6869000B32E7 /* UserInfoView.m in Sources */,
-				6C21E52F224DE4D000F2F4EA /* XMWallSwitchView.m in Sources */,
+				6C21E52F224DE4D000F2F4EA /* WallSwitchView.m in Sources */,
 				9099B0B02F2751F100E7111F /* NetWorkNetPubCfgDomainManager.mm in Sources */,
 				1F9DE8E92C91359100C9D065 /* JFAOVSmartSecurityVC.mm in Sources */,
 				1FC0F14423A0DBC40076F742 /* HumanDetectionForIPCViewController.mm in Sources */,
@@ -8014,7 +8019,7 @@
 				1FC0F0FF239F8F0F0076F742 /* LightBulbViewController.mm in Sources */,
 				1FF6ABFA2A3207620012A0CE /* ZXUPCEANWriter.m in Sources */,
 				906554CE2E3B402C00275DA0 /* SystemToShare.m in Sources */,
-				0EDBDBC428853E07007ED584 /* XMFileListCell.m in Sources */,
+				0EDBDBC428853E07007ED584 /* FileListCell.m in Sources */,
 				1FF6ABE02A3207620012A0CE /* ZXRSSExpandedCurrentParsingState.m in Sources */,
 				96C6B5CC21BB6869000B32E7 /* PlayView.m in Sources */,
 				1FC0F14523A0DBC40076F742 /* SmartAnalyticsViewController.mm in Sources */,
@@ -8022,7 +8027,7 @@
 				9036BEAE2DDD7C37005267FE /* CustomFunctionPopView.m in Sources */,
 				1FF6AC212A3207620012A0CE /* ZXCalendarParsedResult.m in Sources */,
 				22DDAA132C4F4E5C005F702E /* DataSafeService.m in Sources */,
-				C1EDEF812A7510C8008F7ABE /* XMSearchedDev.m in Sources */,
+				C1EDEF812A7510C8008F7ABE /* SearchedDev.m in Sources */,
 				1F9DE9542C92E70D00C9D065 /* DetectCarShapeDetectionManager.mm in Sources */,
 				2939951B21CA2504004FC87C /* WaterMarkConfig.mm in Sources */,
 				1F9DE9012C9135C300C9D065 /* DevLowElectrModeManager.mm in Sources */,
@@ -8045,7 +8050,7 @@
 				1F95B36F2DFBCB2B00659C07 /* MyProgressView.m in Sources */,
 				1F95B3702DFBCB2B00659C07 /* DateSelectView.m in Sources */,
 				96C6B50421BB6869000B32E7 /* UpgradeConfig.mm in Sources */,
-				6C21E52D224DE4D000F2F4EA /* XMLinkWallSwitchCell.m in Sources */,
+				6C21E52D224DE4D000F2F4EA /* LinkWallSwitchCell.m in Sources */,
 				1FF6ABAC2A3207620012A0CE /* ZXPDF417Detector.m in Sources */,
 				1FF6ABD92A3207620012A0CE /* ZXRSSExpandedDecodedInformation.m in Sources */,
 				225F08A72C6B728100DB7907 /* CircleWeekChoseCell.m in Sources */,
@@ -8166,6 +8171,7 @@
 				96C6B5D721BB6869000B32E7 /* VRFunctionView.mm in Sources */,
 				96C6B5B021BB6869000B32E7 /* EncodeViewController.mm in Sources */,
 				1F9DE9022C9135C300C9D065 /* DevAovWorkModeManager.mm in Sources */,
+				A1B2C3D4E5F60718293A4B01 /* DevAovPowerModeParamManager.mm in Sources */,
 				908679D92DE99DBA00A6984A /* CZUnReadMsgService.mm in Sources */,
 				1FB43A9A2C254EA8000FAFCE /* SerialPortManager.mm in Sources */,
 				7A1ECF1A29FB64B500B83559 /* SelectItemCell.m in Sources */,
@@ -8197,7 +8203,7 @@
 				1F71923F2AC15A36008E3414 /* SubscribeManager.mm in Sources */,
 				96C6B4F921BB6869000B32E7 /* PasswordConfig.mm in Sources */,
 				96C6B58C21BB6869000B32E7 /* RegisterView.m in Sources */,
-				C1EDEF762A74FD8A008F7ABE /* UIAlertController+XMAlertController.m in Sources */,
+				C1EDEF762A74FD8A008F7ABE /* UIAlertController+AlertController.m in Sources */,
 				90655CFD2EEAAE5E009C1D37 /* CellNetworkSwitchingVC.mm in Sources */,
 				90655CFE2EEAAE5E009C1D37 /* CellNetworkCard.m in Sources */,
 				1FF6AB5E2A3207620012A0CE /* ZXAztecEncoder.m in Sources */,
@@ -8213,14 +8219,14 @@
 				96C6B5BC21BB6869000B32E7 /* DeviceInfoEditViewController.mm in Sources */,
 				1FC0F14623A0DBC40076F742 /* IntelViewController.mm in Sources */,
 				1FF6AB9D2A3207620012A0CE /* ZXPDF417.m in Sources */,
-				1F9DE96E2C93087700C9D065 /* XMResizeButton.m in Sources */,
+				1F9DE96E2C93087700C9D065 /* ResizeButton.m in Sources */,
 				1FF6AB972A3207620012A0CE /* ZXPDF417Common.m in Sources */,
 				1F60551A22A647630043061E /* qrspec.m in Sources */,
 				1F9DE8E82C91359100C9D065 /* JFAOVSmartSecurityAffairManager.mm in Sources */,
 				1FF6AB782A3207620012A0CE /* ZXQRCodeAlignmentPattern.m in Sources */,
 				1FF6ABE72A3207620012A0CE /* ZXRSSExpandedPair.m in Sources */,
 				1FF6AC262A3207620012A0CE /* ZXCGImageLuminanceSource.m in Sources */,
-				C1EDEF7A2A7508D6008F7ABE /* XMRadarView.m in Sources */,
+				C1EDEF7A2A7508D6008F7ABE /* RadarView.m in Sources */,
 				7AEB789D29F0DD4B00E0C77D /* AddLANCameraViewController.mm in Sources */,
 				96C6B5A721BB6869000B32E7 /* PictureSearchViewController.mm in Sources */,
 				96C6B4D921BB6869000B32E7 /* LoginShowControl.m in Sources */,
@@ -8251,7 +8257,7 @@
 				96C6B4FE21BB6869000B32E7 /* StorageConfig.mm in Sources */,
 				1FF6AB812A3207620012A0CE /* ZXGridSampler.m in Sources */,
 				1F9DE9552C92E70D00C9D065 /* DetectVolumeDetectionManager.mm in Sources */,
-				225F0D932C6B7C9D00DB7907 /* XMUISwitch.m in Sources */,
+				225F0D932C6B7C9D00DB7907 /* CustomUISwitch.m in Sources */,
 				225F08912C6B592700DB7907 /* BaseStationSoundSettingCell.m in Sources */,
 				22D84DE12C69A49F00C4374A /* VideoVolumeOutputManager.mm in Sources */,
 				96C6B59B21BB6869000B32E7 /* SerialNumAddViewController.mm in Sources */,
@@ -8404,13 +8410,13 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = (
-					/Users/XM/Desktop/XMFamily/XMFamily/library,
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/library",
 					"$(inherited)",
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/XMFamily/library",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/library",
 				);
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
@@ -8419,7 +8425,7 @@
 				PROVISIONING_PROFILE = "56d49384-89a1-4772-819a-4bfdd8c69303";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				USER_HEADER_SEARCH_PATHS = /Users/XM/Desktop/XMFamily/XMFamily/library;
+				USER_HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/FunSDKDemo/Supporting/library";
 				VALIDATE_PRODUCT = NO;
 				VALID_ARCHS = "armv7 arm64 armv7s";
 			};
@@ -8473,13 +8479,13 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = (
-					/Users/XM/Desktop/XMFamily/XMFamily/library,
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/library",
 					"$(inherited)",
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/XMFamily/library",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/library",
 				);
 				ONLY_ACTIVE_ARCH = NO;
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
@@ -8488,7 +8494,7 @@
 				PROVISIONING_PROFILE = "56d49384-89a1-4772-819a-4bfdd8c69303";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				USER_HEADER_SEARCH_PATHS = /Users/XM/Desktop/XMFamily/XMFamily/library;
+				USER_HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/FunSDKDemo/Supporting/library";
 				VALIDATE_PRODUCT = YES;
 				VALID_ARCHS = "armv7 arm64 armv7s";
 			};
@@ -8524,13 +8530,13 @@
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)",
-					"$(PROJECT_DIR)/XMFunSDKDemo/Supporting/library",
-					"$(PROJECT_DIR)/XMFunSDKDemo/Supporting/Libraries",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/library",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/Libraries",
 				);
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_INPUT_FILETYPE = automatic;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "XMFunSDKDemo/Supporting/MobileVideo-Prefix.pch";
+				GCC_PREFIX_HEADER = "FunSDKDemo/Supporting/MobileVideo-Prefix.pch";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					"$(inherited)",
@@ -8538,23 +8544,23 @@
 				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/XMFunSDKDemo/Supporting/library",
-					"$(PROJECT_DIR)/XMFunSDKDemo/Supporting/Libraries",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/library",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/Libraries",
 				);
 				IBC_FLATTEN_NIBS = YES;
-				INFOPLIST_FILE = "$(SRCROOT)/XMFunSDKDemo/Supporting/MobileVideo-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				INFOPLIST_FILE = "$(SRCROOT)/FunSDKDemo/Supporting/MobileVideo-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_NO_PIE = YES;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/XMFamily/library",
-					"$(PROJECT_DIR)/XMFamily",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/library",
+					"$(PROJECT_DIR)/FunSDKDemo",
 					"$(PROJECT_DIR)",
-					"$(PROJECT_DIR)/XMFamily/Libraries/鱼眼库",
-					"$(PROJECT_DIR)/XMFunSDKDemo/Libraries/鱼眼库",
-					"$(PROJECT_DIR)/XMFunSDKDemo/Supporting/Libraries/鱼眼库",
-					"$(PROJECT_DIR)/XMFunSDKDemo/Supporting/Libraries",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/Libraries/鱼眼库",
+					"$(PROJECT_DIR)/FunSDKDemo/Libraries/鱼眼库",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/Libraries/鱼眼库",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/Libraries",
 				);
 				MARKETING_VERSION = 1.4.9;
 				ONLY_ACTIVE_ARCH = YES;
@@ -8563,8 +8569,8 @@
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
-					"-ld64",
 				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.XM.CSee;
 				PRODUCT_MODULE_NAME = FunSDKDemo;
 				PRODUCT_NAME = FunSDKDemo;
 				PROVISIONING_PROFILE = "584edf9c-a7bb-452c-9210-d75a6c0aa429";
@@ -8608,40 +8614,40 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 32D59RWC47;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 284QS8GKS9;
 				ENABLE_BITCODE = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)",
-					"$(PROJECT_DIR)/XMFunSDKDemo/Supporting/library",
-					"$(PROJECT_DIR)/XMFunSDKDemo/Supporting/Libraries",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/library",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/Libraries",
 				);
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_INPUT_FILETYPE = automatic;
 				GCC_OPTIMIZATION_LEVEL = 1;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "XMFunSDKDemo/Supporting/MobileVideo-Prefix.pch";
+				GCC_PREFIX_HEADER = "FunSDKDemo/Supporting/MobileVideo-Prefix.pch";
 				GCC_PREPROCESSOR_DEFINITIONS = "OS_IOS=1";
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/XMFunSDKDemo/Supporting/library",
-					"$(PROJECT_DIR)/XMFunSDKDemo/Supporting/Libraries",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/library",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/Libraries",
 				);
 				IBC_FLATTEN_NIBS = YES;
-				INFOPLIST_FILE = "$(SRCROOT)/XMFunSDKDemo/Supporting/MobileVideo-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				INFOPLIST_FILE = "$(SRCROOT)/FunSDKDemo/Supporting/MobileVideo-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_NO_PIE = YES;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/XMFamily/library",
-					"$(PROJECT_DIR)/XMFamily",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/library",
+					"$(PROJECT_DIR)/FunSDKDemo",
 					"$(PROJECT_DIR)",
-					"$(PROJECT_DIR)/XMFamily/Libraries/鱼眼库",
-					"$(PROJECT_DIR)/XMFunSDKDemo/Libraries/鱼眼库",
-					"$(PROJECT_DIR)/XMFunSDKDemo/Supporting/Libraries/鱼眼库",
-					"$(PROJECT_DIR)/XMFunSDKDemo/Supporting/Libraries",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/Libraries/鱼眼库",
+					"$(PROJECT_DIR)/FunSDKDemo/Libraries/鱼眼库",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/Libraries/鱼眼库",
+					"$(PROJECT_DIR)/FunSDKDemo/Supporting/Libraries",
 				);
 				MARKETING_VERSION = 1.4.9;
 				ONLY_ACTIVE_ARCH = NO;
@@ -8650,13 +8656,13 @@
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
-					"-ld64",
 				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.metfone.home;
 				PRODUCT_MODULE_NAME = FunSDKDemo;
 				PRODUCT_NAME = FunSDKDemo;
 				PROVISIONING_PROFILE = "584edf9c-a7bb-452c-9210-d75a6c0aa429";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = vinguys;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Metfone Home 2026";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
